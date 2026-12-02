@@ -340,12 +340,38 @@ function topicOf(w){
  return 'Khác';
 }
 function safeText(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+const viCache=JSON.parse(localStorage.getItem('viCache')||'{}');
+async function translateToVi(enText){
+ if(!enText)return 'Chưa có nghĩa';
+ if(viCache[enText])return viCache[enText];
+ try{
+  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q='+encodeURIComponent(enText));
+  const d=await r.json();
+  const vi=d[0].map(x=>x[0]).join('');
+  viCache[enText]=vi;
+  localStorage.setItem('viCache',JSON.stringify(viCache));
+  return vi;
+ }catch{return enText;}
+}
+let translateRunId=0;
+async function translateList(list){
+ const runId=++translateRunId;
+ for(let i=0;i<Math.min(120,list.length);i++){
+  if(runId!==translateRunId)return;
+  if(list[i].en && !list[i].translated){
+   list[i].m=await translateToVi(list[i].en);
+   list[i].translated=true;
+   if(i%8===0||i===list.length-1){renderVocabOnly();renderFlash();}
+  }
+ }
+}
 function mapDatasetItem(x,level,sys){
  const def=(x.full_definitions||[]).find(d=>d.pinyin)||((x.official_definitions||[])[0]||{});
  const official=(x.official_definitions||[])[0]||{};
  const en=(def.meanings||official.meanings||[]).filter(Boolean).slice(0,3).join('; ');
  const pos=official.pos||def.pos||'';
- return {l:level,c:x.word,p:official.pinyin||def.pinyin||'',h:'',m:en||'Chưa có nghĩa trong nguồn dữ liệu',en,t:posMap[pos]||'Khác',e:'',v:'',n:'',sys,topic:''};
+ const cached=viCache[en];
+ return {l:level,c:x.word,p:official.pinyin||def.pinyin||'',h:'',m:cached||en||'Chưa có nghĩa',en,translated:!!cached,t:posMap[pos]||'Khác',e:'',v:'',n:'',sys,topic:''};
 }
 async function fetchLevel(sys,level){
  const key=sys+'-'+level;
@@ -367,7 +393,7 @@ async function loadVocabulary(){
   const batches=await Promise.all(levels.map(n=>fetchLevel(sys,n)));
   loadedWords=batches.flat();
   loadedWords.forEach(w=>w.topic=topicOf(w));
-  status.textContent=`Đã tải ${loadedWords.length.toLocaleString('vi-VN')} mục từ · ${sys==='old'?'HSK 2.0':'HSK 3.0 đề cương 2025'} · HSK ${lvl}.`;
+  status.textContent=`Đã tải ${loadedWords.length.toLocaleString('vi-VN')} mục từ · ${sys==='old'?'HSK 2.0':'HSK 3.0 đề cương 2025'} · HSK ${lvl} (đang dịch tiếng Việt…).`;
   document.getElementById('vocabMeta').textContent=range==='cumulative'?'Đang xem từ vựng tích lũy từ HSK 1 đến cấp đã chọn.':'Đang xem các từ mới được xếp ở riêng cấp này.';
   renderVocab();renderFlash();
  }catch(err){
@@ -377,18 +403,26 @@ async function loadVocabulary(){
   renderVocab();renderFlash();
  }
 }
-function renderVocab(){
- if(!document.getElementById('wordResults')) return;
- levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;loadVocabulary()});
+function getFilteredRows(){
  const q=document.getElementById('wordSearch').value.trim().toLowerCase();
  const type=document.getElementById('wordType').value;
  const topic=document.getElementById('topicFilter').value;
- const rows=loadedWords.filter(w=>(!type||w.t===type)&&(!topic||w.topic===topic)&&((w.c+' '+w.p+' '+w.m+' '+w.t+' '+w.topic).toLowerCase().includes(q)));
+ return loadedWords.filter(w=>(!type||w.t===type)&&(!topic||w.topic===topic)&&((w.c+' '+w.p+' '+w.m+' '+(w.en||'')+' '+w.t+' '+w.topic).toLowerCase().includes(q)));
+}
+function renderVocabOnly(){
+ if(!document.getElementById('wordResults')) return;
+ const rows=getFilteredRows();
  document.getElementById('wordResults').innerHTML=rows.slice(0,300).map(w=>{
   const rad=characterHint(w.c);
-  return `<article class="tile wordcard"><span class="pill">${w.sys==='new'?'HSK 3.0':'HSK 2.0'} · HSK ${w.l} · ${safeText(w.t)}</span><div class="wordchar">${safeText(w.c)}</div><div class="pinyin">${safeText(w.p)}</div><b>Nghĩa tham khảo: ${safeText(w.m)}</b><div class="wordmeta"><span class="pill">${safeText(w.topic||'Khác')}</span></div><div class="example"><b>Ví dụ / ghi chú</b><div class="small">${w.e?safeText(w.e):'Hãy tự đặt câu với từ này trong phần sổ tay.'}</div></div><div class="explain">🧩 Cấu tạo chữ: ${safeText(rad)}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(w.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(w.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(w.c)}')">🔊 Nghe</button></div></article>`;
+  return `<article class="tile wordcard"><span class="pill">${w.sys==='new'?'HSK 3.0':'HSK 2.0'} · HSK ${w.l} · ${safeText(w.t)}</span><div class="wordchar">${safeText(w.c)}</div><div class="pinyin">${safeText(w.p)}</div><b>Nghĩa tiếng Việt: ${safeText(w.m)}</b><div class="wordmeta"><span class="pill">${safeText(w.topic||'Khác')}</span></div><div class="example"><b>Ví dụ / ghi chú</b><div class="small">${w.e?safeText(w.e):'Hãy tự đặt câu với từ này trong phần sổ tay.'}</div></div><div class="explain">🧩 Cấu tạo chữ: ${safeText(rad)}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(w.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(w.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(w.c)}')">🔊 Nghe</button></div></article>`;
  }).join('')||'<p class="muted">Không tìm thấy từ phù hợp.</p>';
  if(rows.length>300) document.getElementById('wordResults').insertAdjacentHTML('beforeend',`<p class="source-note">Đang hiển thị 300 kết quả đầu tiên. Hãy tìm cụ thể hơn để xem phần còn lại.</p>`);
+}
+function renderVocab(){
+ if(!document.getElementById('wordResults')) return;
+ levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;loadVocabulary()});
+ renderVocabOnly();
+ translateList(getFilteredRows());
 }
 function characterHint(word){
  const chars=[...String(word||'')];

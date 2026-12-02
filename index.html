@@ -496,7 +496,16 @@ const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='notes')renderNotes();if(id==='flash')renderFlash()}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function levelBar(id,active,fn){document.getElementById(id).innerHTML=[1,2,3,4,5].map(n=>`<button class="level ${n===active?'active':''}" data-n="${n}">HSK ${n}</button>`).join('');document.querySelectorAll('#'+id+' .level').forEach(b=>b.onclick=()=>fn(+b.dataset.n))}
-function renderVocab(){levelBar('vocabLevels',currentV,n=>{currentV=n;renderVocab()});let q=document.getElementById('wordSearch').value.toLowerCase(),type=document.getElementById('wordType').value;let a=vocab.filter(w=>w.l===currentV&&(!type||w.t===type)&&(w.c+w.p+w.h+w.m+w.t+w.e+w.v).toLowerCase().includes(q));document.getElementById('wordResults').innerHTML=a.map(w=>`<article class="tile wordcard"><span class="pill">HSK ${w.l} · ${w.t}</span><div class="wordchar">${w.c}</div><div class="pinyin">${w.p}</div><b>${w.m}</b><div class="explain">Hán Việt: ${w.h}</div><div class="example"><b>${w.e}</b><div class="small">${w.v}</div></div><div class="explain">💡 ${w.n}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${w.c}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${w.c}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${w.c}')">🔊 Nghe</button></div></article>`).join('')||'<p class="muted">Không tìm thấy từ phù hợp trong dữ liệu hiện có.</p>'}
+function renderVocab(){
+ levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;currentV=n;loadVocabulary();});
+ let q=document.getElementById('wordSearch').value.toLowerCase();
+ let type=document.getElementById('wordType').value;
+ let topic=document.getElementById('topicFilter')?document.getElementById('topicFilter').value:'';
+ let src=loadedWords.length?loadedWords:vocab.filter(w=>w.l===vocabLevel);
+ let a=src.filter(w=>(!type||w.t===type)&&(!topic||w.topic===topic)&&(w.c+w.p+(w.h||'')+w.m+(w.en||'')+w.t+(w.e||'')+(w.v||'')).toLowerCase().includes(q));
+ document.getElementById('wordResults').innerHTML=a.slice(0,250).map(w=>`<article class="tile wordcard"><span class="pill">HSK ${w.l} · ${safeText(w.t)}</span><div class="wordchar">${safeText(w.c)}</div><div class="pinyin">${safeText(w.p)}</div><b>${safeText(w.m)}</b><div class="explain">🧩 ${safeText(characterHint(w.c))}</div>${w.e?`<div class="example"><b>${safeText(w.e)}</b><div class="small">${safeText(w.v)}</div></div>`:''}${w.n?`<div class="explain">💡 ${safeText(w.n)}</div>`:''}<div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(w.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(w.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(w.c)}')">🔊 Nghe</button></div></article>`).join('')||'<p class="muted">Không tìm thấy từ phù hợp trong dữ liệu hiện có.</p>';
+ translateList(a.slice(0,120));
+}
 function renderGrammar(){levelBar('grammarLevels',currentG,n=>{currentG=n;renderGrammar()});let a=grammar.filter(x=>x.l===currentG);document.getElementById('grammarResults').innerHTML=a.map(x=>`<article class="tile"><span class="pill">HSK ${x.l}</span><h3>${x.n}</h3><div class="formula">${x.f}</div><p class="small">${x.d}</p><div class="example"><b>${x.e}</b><div class="pinyin">${x.p}</div><div class="small">${x.v}</div></div><p class="explain">⚠️ Lưu ý: ${x.tip}</p><button class="btn ghost" onclick="speak('${x.e}')">🔊 Nghe ví dụ</button></article>`).join('')}
 function renderRadicals(){let q=document.getElementById('radSearch').value.toLowerCase();let a=radicals.filter(r=>(r.c+r.n+r.m+r.d+r.e).toLowerCase().includes(q));document.getElementById('radResults').innerHTML=a.map(r=>`<article class="tile"><div class="radicalchar">${r.c}</div><h3>Bộ ${r.n} · ${r.m}</h3><span class="pill">${r.s} nét</span><p class="small">${r.d}</p><div class="example small">Ví dụ: ${r.e}</div></article>`).join('')}
 function renderCourse(){
@@ -555,6 +564,41 @@ document.getElementById('wordSearch').oninput=renderVocab;document.getElementByI
 // ===== ÁNH DƯƠNG CUTE: expanded learning layer =====
 let vocabSystem='new', vocabLevel=1, vocabRange='new', loadedWords=[], activeTopic='';
 let currentStudyTab='vocabulary', activeLesson={level:1,index:0,title:'Chào hỏi và giới thiệu bản thân'};
+
+const charRadicalLookup = {
+ '我':'bộ 戈 (Qua - binh khí)','你':'bộ 亻 (Nhân đứng - người)','他':'bộ 亻 (Nhân đứng)','她':'bộ 女 (Nữ - phụ nữ)',
+ '好':'bộ 女 (Nữ) + 子 (Tử)','学':'bộ 子 (Tử - con/học trò)','习':'bộ 乙 (Ất)','生':'bộ 生 (Sinh - sinh sống)',
+ '老':'bộ 老 (Lão - già)','师':'bộ 巾 (Cân - khăn)','是':'bộ 日 (Nhật - mặt trời)','不':'bộ 一 (Nhất)',
+ '有':'bộ 月 (Nguyệt)','没':'bộ 氵 (Thủy - nước)','很':'bộ 彳 (Xích - bước chân)','人':'bộ 人 (Nhân - người)',
+ '大':'bộ 大 (Đại - to lớn)','小':'bộ 小 (Tiểu - nhỏ bé)','多':'bộ 夕 (Tịch)','少':'bộ 小 (Tiểu)',
+ '吃':'bộ 口 (Khẩu - miệng)','喝':'bộ 口 (Khẩu - miệng)','水':'bộ 水 (Thủy - nước)','茶':'bộ 艹 (Thảo - cỏ cây)',
+ '饭':'bộ 饣 (Thực - ăn uống)','菜':'bộ 艹 (Thảo - cỏ cây)','买':'bộ 乙 (Ất)','卖':'bộ 十 (Thập)',
+ '钱':'bộ 钅 (Kim - kim loại)','书':'bộ 乙 (Ất)','写':'bộ 冖 (Mịch - che phủ)','读':'bộ 讠 (Ngôn - lời nói)',
+ '说':'bộ 讠 (Ngôn - lời nói)','话':'bộ 讠 (Ngôn - lời nói)','语':'bộ 讠 (Ngôn - lời nói)','请':'bộ 讠 (Ngôn - lời nói)',
+ '谢':'bộ 讠 (Ngôn - lời nói)','认':'bộ 讠 (Ngôn - lời nói)','识':'bộ 讠 (Ngôn - lời nói)','家':'bộ 宀 (Miên - mái nhà)',
+ '安':'bộ 宀 (Miên - mái nhà)','室':'bộ 宀 (Miên - mái nhà)','去':'bộ 厶 (Tư)','来':'bộ 木 (Mộc - cây gỗ)',
+ '回':'bộ 囗 (Vi - vây quanh)','国':'bộ 囗 (Vi - vây quanh)','在':'bộ 土 (Thổ - đất)','坐':'bộ 土 (Thổ - đất)',
+ '看':'bộ 目 (Mục - con mắt)','眼':'bộ 目 (Mục - con mắt)','睡':'bộ 目 (Mục - con mắt)','听':'bộ 口 (Khẩu - miệng)',
+ '想':'bộ 心 (Tâm - tâm trí)','爱':'bộ 爫 (Trảo) + 心 (Tâm)','忙':'bộ 忄 (Tâm đứng)','快':'bộ 忄 (Tâm đứng)',
+ '高':'bộ 高 (Cao)','兴':'bộ 八 (Bát)','冷':'bộ 冫 (Băng - nước đá)','热':'bộ 灬 (Hỏa - lửa)',
+ '今':'bộ 人 (Nhân)','天':'bộ 大 (Đại)','明':'bộ 日 (Nhật) + 月 (Nguyệt)','时':'bộ 日 (Nhật - thời gian)',
+ '年':'bộ 干 (Can)','月':'bộ 月 (Nguyệt)','日':'bộ 日 (Nhật)','星':'bộ 日 (Nhật)','期':'bộ 月 (Nguyệt)',
+ '工':'bộ 工 (Công)','作':'bộ 亻 (Nhân đứng)','医':'bộ 匚 (Phương)','院':'bộ 阝 (Phụ trái - gò đất)',
+ '校':'bộ 木 (Mộc - cây gỗ)','桌':'bộ 木 (Mộc - cây gỗ)','椅':'bộ 木 (Mộc - cây gỗ)','杯':'bộ 木 (Mộc)',
+ '车':'bộ 车 (Xa - xe cộ)','飞':'bộ 飞 (Phi - bay)','机':'bộ 木 (Mộc)','路':'bộ ⻊ (Túc - bàn chân)',
+ '跑':'bộ ⻊ (Túc - bàn chân)','走':'bộ 走 (Tẩu - đi)','进':'bộ 辶 (Sước - di chuyển)','远':'bộ 辶 (Sước)',
+ '近':'bộ 辶 (Sước)','这':'bộ 辶 (Sước)','那':'bộ 阝 (Ấp phải)','都':'bộ 阝 (Ấp phải)'
+};
+function characterHint(word){
+ const chars=[...String(word||'')].filter(ch=>/[一-龥]/.test(ch));
+ if(!chars.length) return 'Cụm phiên âm / cấu trúc cơ bản';
+ const hints=chars.map(ch=>charRadicalLookup[ch]?`${ch}: ${charRadicalLookup[ch]}`:`${ch}: ${chars.length>1?'chữ ghép':'chữ đơn'}`);
+ return hints.slice(0,2).join(' · ');
+}
+function renderVocabOnly(){
+ if(typeof renderVocab==='function') renderVocab();
+}
+
 const wordCache={};
 const levelLessonsCache={};
 const DATA_BASE='https://raw.githubusercontent.com/marpalo/hsk-vocabulary-dataset/main/data/';

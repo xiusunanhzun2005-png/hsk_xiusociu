@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ánh Dương Cute — Học tiếng Trung HSK 1–5</title>
+<style>
+:root{--bg:#faf8fc;--paper:#fff;--ink:#39364d;--muted:#817d91;--mint:#dff1e9;--pink:#f8e3eb;--lav:#eae5fa;--butter:#fff1d8;--line:#eeeaf2;--purple:#8175ad;--green:#6eaa92;--shadow:0 8px 28px #51466a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:linear-gradient(110deg,var(--mint),var(--pink),var(--lav));padding:22px clamp(16px,4vw,55px);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-weight:850;font-size:23px;letter-spacing:.3px;color:#625b89}.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:2px;color:#807a99}.topright{font-size:13px;color:#69647d}.hero{padding:27px clamp(16px,4vw,55px) 12px}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:0 0 8px}.hero p{margin:0;color:var(--muted)}.shell{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:18px clamp(14px,4vw,55px) 50px;max-width:1500px;margin:auto}.sidebar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px;height:max-content;position:sticky;top:12px;box-shadow:var(--shadow)}.navtitle{font-size:11px;letter-spacing:1.5px;color:#aaa3b6;font-weight:800;padding:12px 10px 5px}.nav{width:100%;text-align:left;background:transparent;color:#69647a;padding:11px 12px;border-radius:12px;margin:2px 0}.nav.active,.nav:hover{background:var(--lav);color:#5d5685;font-weight:750}.main{min-width:0}.page{display:none}.page.active{display:block}.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:4px 0 16px}.pagehead h2{margin:0;font-size:24px}.muted{color:var(--muted)}.small{font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.stat b{font-size:25px;color:var(--purple);display:block}.stat span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.tile h3{margin:4px 0 7px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--lav);font-size:11px;color:#665d91;font-weight:750}.mint{background:var(--mint)}.pink{background:var(--pink)}.butter{background:var(--butter)}.lav{background:var(--lav)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.field{border:1px solid var(--line);border-radius:11px;background:white;padding:10px 12px;color:var(--ink);min-width:0}.field.search{flex:1;min-width:190px}.btn{padding:10px 14px;border-radius:11px;background:var(--purple);color:white;font-weight:700}.btn.soft{background:var(--lav);color:#625b89}.btn.green{background:#dff1e9;color:#426e5e}.btn.ghost{background:#f7f5fa;color:#68627b;border:1px solid var(--line)}.levels{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.level{background:#f4f1f8;color:#777087;padding:8px 13px;border-radius:10px;font-weight:700}.level.active{background:#dcd5f2;color:#5c5487}.wordchar{font-size:29px;font-weight:850;color:#71699f}.pinyin{color:#a17eaa;font-weight:700}.wordcard{border-left:4px solid #b9dfcf}.example{background:#faf8fc;border-radius:12px;padding:10px;margin-top:10px}.example .zh{font-size:18px;font-weight:700}.explain{font-size:13px;color:#6f6b7c;margin-top:7px}.formula{background:#f8f4fa;border-radius:12px;padding:12px;font-weight:800;color:#655c8e;margin:10px 0}.radicalchar{font-size:32px;color:#766da2;font-weight:800}.progress{height:9px;border-radius:20px;background:#eeeaf3;overflow:hidden}.progress>i{height:100%;display:block;background:#8dbda8;width:0}.lessonrow{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.lessonrow:last-child{border:0}.lessonrow h4{margin:0}.check{accent-color:#8c80b6;width:17px;height:17px}.flash{background:linear-gradient(130deg,var(--mint),var(--lav));border-radius:20px;text-align:center;padding:32px 15px;min-height:200px;display:grid;place-content:center;cursor:pointer}.flash .front{font-size:48px;font-weight:850}.flash .back{font-size:22px}.option{display:block;width:100%;padding:12px;text-align:left;background:#faf9fc;border:1px solid var(--line);border-radius:11px;margin:8px 0;color:var(--ink)}.option:hover{background:var(--lav)}.notice{background:#fff7e8;border:1px solid #f2e5c8;padding:13px;border-radius:13px;font-size:13px;color:#786746}.footer{text-align:center;color:#aaa2b4;font-size:12px;padding:10px}.hidden{display:none!important}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.navtitle{display:none}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.grid3{grid-template-columns:1fr}.panel{padding:15px}.hero{padding-top:20px}}
+
+.bear-logo{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#fff8ed;box-shadow:0 4px 12px #795a3518;margin-right:7px;font-size:27px;vertical-align:middle}
+.brand{color:#75533f}.top{background:linear-gradient(110deg,#f7e6d8,#f9e4ed,#e9e4fa,#e0f2e9)}
+.hero{background:radial-gradient(circle at 88% 20%,#f6e6d9 0 65px,transparent 66px),radial-gradient(circle at 94% 38%,#eadff6 0 38px,transparent 39px)}
+.level-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
+.level-card{border:1px solid #eee7ed;border-radius:20px;padding:17px 12px;text-align:center;cursor:pointer;transition:.18s;min-height:130px}
+.level-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #5b4b6412}
+.level-card .big{font-size:31px;font-weight:900;display:block}
+.level-card .bear{font-size:23px}
+.level-card:nth-child(1){background:#e3f3eb}.level-card:nth-child(2){background:#fbe8ef}.level-card:nth-child(3){background:#eee9fb}.level-card:nth-child(4){background:#fff2dc}.level-card:nth-child(5){background:#e6effa}
+.toolbar .field{max-width:100%}
+.statusline{font-size:13px;color:#6e8d7c;background:#f0f8f3;padding:10px 12px;border-radius:12px;margin:10px 0}
+.wordmeta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.study-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.study-tab{background:#f4f0f8;padding:9px 13px;border-radius:12px;color:#675d80;font-weight:700}
+.study-tab.active{background:#dff1e9;color:#426e5e}
+.dialogue-line{padding:10px 12px;border-radius:12px;background:#faf8fc;margin:7px 0}
+.dialogue-line b{color:#74699a}
+.canvas-wrap{background:#fffdf9;border:2px dashed #d8cbbd;border-radius:16px;padding:10px;max-width:440px}
+#writeCanvas{width:100%;height:280px;display:block;touch-action:none;background-color:#fffdf9;background-image:linear-gradient(#eadfd4 1px,transparent 1px),linear-gradient(90deg,#eadfd4 1px,transparent 1px);background-size:50% 50%;border-radius:10px}
+.source-note{font-size:12px;color:#8a8292;line-height:1.5}
+@media(max-width:850px){.level-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.level-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="bear-logo">🧸</span> ÁNH DƯƠNG CUTE<small>CHINESE LEARNING • HSK 1–5</small></div>
+ <div class="topright">🌷 Góc học tiếng Trung nhỏ xinh của Ánh Dương</div>
+</header>
+<section class="hero">
+ <h1>你好! Chào mừng đến với Ánh Dương Cute</h1>
+ <p>Học nghe · nói · đọc · viết theo lộ trình HSK 1–5</p>
+</section>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="navtitle">HỌC TẬP</div>
+  <button class="nav active" data-page="home">🏡 Tổng quan</button>
+  <button class="nav" data-page="study">🧸 Phòng học</button>
+  <button class="nav" data-page="course">🧭 Lộ trình & bài học</button>
+  <button class="nav" data-page="vocab">📚 Từ vựng</button>
+  <button class="nav" data-page="grammar">✍️ Ngữ pháp</button>
+  <button class="nav" data-page="radicals">🌿 Bộ thủ</button>
+  <div class="navtitle">ÔN LUYỆN</div>
+  <button class="nav" data-page="flash">🃏 Flashcards</button>
+  <button class="nav" data-page="quiz">🎯 Kiểm tra</button>
+  <button class="nav" data-page="notes">📌 Sổ tay của tôi</button>
+ </aside>
+ <main class="main">
+  <section id="home" class="page active">
+   <div class="pagehead"><div><h2>Tổng quan học tập 🌸</h2><div class="muted">Chào bạn! Hôm nay mình học một chút nhé.</div></div><span class="pill">HSK 1–5 · Hai hệ thống</span></div>
+   <div class="stats">
+    <div class="stat"><b id="learnedCount">0</b><span>Từ đã đánh dấu học</span></div>
+    <div class="stat"><b id="lessonCount">0</b><span>Bài đã hoàn thành</span></div>
+    <div class="stat"><b id="savedCount">0</b><span>Từ trong sổ tay</span></div>
+    <div class="stat"><b id="quizBest">—</b><span>Điểm kiểm tra tốt nhất</span></div>
+   </div>
+   <div class="panel">
+    <h3>🌱 Tiến độ học từ vựng</h3><div class="progress"><i id="overallProgress"></i></div>
+    <p class="muted small" id="progressText">Bắt đầu đánh dấu từ đã học để theo dõi tiến độ.</p>
+   </div>
+
+   <div class="panel">
+    <div class="pagehead"><div><h3>🧸 Chọn cấp độ để bắt đầu</h3><p class="muted small">Mỗi ô mở ra lộ trình học riêng, có bài học và luyện đủ 4 kỹ năng.</p></div></div>
+    <div class="level-cards">
+     <button class="level-card" onclick="openLevel('old',1)"><span class="bear">🐻</span><span class="big">HSK 1</span><b>Làm quen</b><div class="small">Phát âm · câu cơ bản</div></button>
+     <button class="level-card" onclick="openLevel('old',2)"><span class="bear">🐻</span><span class="big">HSK 2</span><b>Sơ cấp</b><div class="small">Giao tiếp hằng ngày</div></button>
+     <button class="level-card" onclick="openLevel('old',3)"><span class="bear">🐻</span><span class="big">HSK 3</span><b>Sơ trung cấp</b><div class="small">Diễn đạt và kể chuyện</div></button>
+     <button class="level-card" onclick="openLevel('old',4)"><span class="bear">🐻</span><span class="big">HSK 4</span><b>Trung cấp</b><div class="small">Đọc hiểu · lập luận</div></button>
+     <button class="level-card" onclick="openLevel('old',5)"><span class="bear">🐻</span><span class="big">HSK 5</span><b>Trung cao cấp</b><div class="small">Văn bản · diễn đạt sâu</div></button>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="tile mint"><h3>📖 Học theo giáo trình</h3><p class="small muted">Đi từ phát âm, từ vựng nền tảng đến cấu trúc nâng cao theo từng cấp.</p><button class="btn" onclick="go('course')">Mở lộ trình</button></div>
+    <div class="tile pink"><h3>🧠 Ôn tập chủ động</h3><p class="small muted">Lật flashcard, kiểm tra nghĩa từ và ghi lại từ cần học lại.</p><button class="btn soft" onclick="go('flash')">Ôn ngay</button></div>
+   </div>
+   <div class="panel" style="margin-top:16px"><h3>📌 Ghi nhớ khi học</h3><p class="muted small">Học chữ Hán cùng Pinyin, thanh điệu, nghĩa và câu ví dụ. Với mỗi từ mới, hãy tự đặt thêm một câu của riêng mình. Bộ thủ giúp nhận diện cấu tạo chữ nhưng không phải lúc nào cũng cho biết chính xác nghĩa hoặc cách đọc.</p></div>
+  </section>
+
+  <section id="course" class="page">
+   <div class="pagehead"><div><h2>Lộ trình & bài học</h2><p class="muted">Chọn hệ thống HSK, sau đó chọn cấp độ và học theo chủ đề.</p></div></div>
+   <div class="panel">
+    <b>Hệ thống chương trình</b>
+    <div class="levels" id="systemTabs">
+     <button class="level active" data-system="both">So sánh cả hai</button>
+     <button class="level" data-system="old">HSK 2.0</button>
+     <button class="level" data-system="new">HSK 3.0</button>
+    </div>
+    <div id="systemInfo" class="notice"></div>
+   </div>
+   <div class="levels" id="courseLevels"></div>
+   <div class="panel"><div class="pagehead"><div><h3 id="courseTitle">HSK 1 · Bài học nền tảng</h3><p class="muted small" id="courseDesc"></p></div></div><div id="lessonList"></div></div>
+  </section>
+
+  <section id="vocab" class="page">
+   <div class="pagehead"><div><h2>Kho từ vựng 📚</h2><p class="muted">Tra cứu, lọc theo cấp độ, xem ví dụ và đánh dấu đã học.</p></div></div>
+   <div class="panel">
+    <div class="toolbar">
+     <select id="vocabSystem" class="field"><option value="old">HSK 2.0 (bộ cũ)</option><option value="new">HSK 3.0 (đề cương thi 2025)</option></select>
+     <select id="vocabRange" class="field"><option value="new">Từ mới của cấp này</option><option value="cumulative">Tất cả từ đến cấp này</option></select>
+     <select id="topicFilter" class="field"><option value="">Tất cả chủ đề</option><option>Con người & gia đình</option><option>Thời gian & số lượng</option><option>Học tập & công việc</option><option>Ăn uống</option><option>Đi lại & địa điểm</option><option>Sức khỏe & cơ thể</option><option>Cảm xúc & tính cách</option><option>Thiên nhiên & thời tiết</option><option>Xã hội & công nghệ</option><option>Khác</option></select>
+    </div>
+    <div class="levels" id="vocabLevels"></div>
+    <div class="toolbar"><input id="wordSearch" class="field search" placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Anh/Việt..."><select id="wordType" class="field"><option value="">Tất cả loại từ</option><option>Danh từ</option><option>Động từ</option><option>Tính từ</option><option>Đại từ</option><option>Phó từ</option><option>Liên từ</option><option>Khác</option></select></div>
+    <div id="vocabStatus" class="statusline">Chọn hệ HSK và cấp độ để tải danh sách từ.</div>
+    <div id="vocabMeta" class="small muted"></div>
+    <div id="wordResults" class="grid"></div>
+    <p class="source-note">Nguồn danh mục: HSK 2.0 và đề cương thi HSK 3.0 công bố 11/2025. Dữ liệu từ vựng được tải theo cấp khi có kết nối Internet; nghĩa Anh là dữ liệu từ điển tham khảo, không thay thế phần giải nghĩa tiếng Việt của giáo viên. Dữ liệu bộ từ: chinese-typing-practice.com/data (CC BY 4.0); phần từ điển CC-CEDICT (CC BY-SA 4.0).</p>
+   </div>
+  </section>
+
+  <section id="grammar" class="page">
+   <div class="pagehead"><div><h2>Ngữ pháp từ cơ bản đến nâng cao ✍️</h2><p class="muted">Công thức · Giải thích · Ví dụ · Lưu ý lỗi thường gặp.</p></div></div>
+   <div class="panel"><div class="levels" id="grammarLevels"></div><div id="grammarResults" class="grid"></div></div>
+  </section>
+
+  <section id="radicals" class="page">
+   <div class="pagehead"><div><h2>Bộ thủ & cấu tạo chữ 🌿</h2><p class="muted">Tra cứu các bộ thủ thường gặp, ý nghĩa gợi nhớ và ví dụ chữ có chứa bộ.</p></div></div>
+   <div class="notice">Bản hiện tại giải thích nhóm bộ thủ thường gặp trước; chưa phải bảng 214 bộ thủ hoàn chỉnh. Phần gợi nhớ chỉ nêu liên hệ nghĩa phổ biến, không khẳng định đó là nguồn gốc lịch sử của mọi chữ.</div>
+   <div class="panel" style="margin-top:14px"><input id="radSearch" class="field search" placeholder="Tìm bộ thủ, tên Hán Việt hoặc ý nghĩa..."><div id="radResults" class="grid"></div></div>
+  </section>
+
+  <section id="flash" class="page">
+   <div class="pagehead"><div><h2>Flashcards 🃏</h2><p class="muted">Nhấn thẻ để lật. Đánh dấu từ khó để ôn lại trong sổ tay.</p></div></div>
+   <div class="panel">
+    <div class="toolbar"><select id="flashLevel" class="field"><option value="all">Tất cả cấp độ</option><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option></select><span class="pill" id="flashCounter">1 / 1</span></div>
+    <div class="flash" id="flashCard" role="button" tabindex="0"><div class="front" id="flashFront">你好</div><div class="pinyin" id="flashPinyin">nǐ hǎo</div><div class="back hidden" id="flashBack">Xin chào</div><div class="small muted" style="margin-top:15px">Nhấn để lật thẻ</div></div>
+    <div class="toolbar" style="justify-content:center"><button class="btn ghost" id="prevFlash">← Trước</button><button class="btn soft" id="markHard">☆ Từ cần ôn</button><button class="btn" id="nextFlash">Tiếp →</button></div>
+   </div>
+  </section>
+
+  <section id="quiz" class="page">
+   <div class="pagehead"><div><h2>Kiểm tra kiến thức 🎯</h2><p class="muted">Bài kiểm tra ngắn từ vựng. Chọn cấp độ rồi bắt đầu.</p></div></div>
+   <div class="panel">
+    <div class="toolbar"><select class="field" id="quizLevel"><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option></select><button class="btn" id="startQuiz">Bắt đầu bài kiểm tra</button></div>
+    <div id="quizArea" class="muted">Bài kiểm tra gồm 5 câu hỏi trắc nghiệm.</div>
+   </div>
+  </section>
+
+
+  <section id="study" class="page">
+   <div class="pagehead"><div><h2>Phòng học của Gấu Nâu 🧸</h2><p class="muted">Một bài học đi theo trình tự: từ mới → ngữ pháp → nghe → nói → đọc → viết → hội thoại → kiểm tra.</p></div></div>
+   <div class="panel">
+    <div class="toolbar"><select id="studySystem" class="field"><option value="old">HSK 2.0</option><option value="new">HSK 3.0 (2025)</option></select><select id="studyLevel" class="field"><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option></select></div>
+    <div id="studyLessonTitle"><h3>Chọn một bài học ở phần Lộ trình</h3></div>
+    <div class="study-tabs" id="studyTabs">
+     <button class="study-tab active" data-tab="vocabulary">📚 Từ vựng</button><button class="study-tab" data-tab="grammar">✍️ Ngữ pháp</button><button class="study-tab" data-tab="listening">🎧 Nghe</button><button class="study-tab" data-tab="speaking">🗣️ Nói</button><button class="study-tab" data-tab="reading">📖 Đọc</button><button class="study-tab" data-tab="writing">✏️ Viết</button><button class="study-tab" data-tab="dialogue">💬 Hội thoại</button><button class="study-tab" data-tab="test">🎯 Kiểm tra</button>
+    </div>
+    <div id="studyContent"></div>
+   </div>
+  </section>
+  <section id="notes" class="page">
+   <div class="pagehead"><div><h2>Sổ tay của tôi 📌</h2><p class="muted">Các từ bạn đã đánh dấu cần ôn lại sẽ được lưu trên thiết bị này.</p></div></div>
+   <div class="panel"><div id="notesList"></div><button class="btn ghost" id="clearNotes">Xóa toàn bộ sổ tay</button></div>
+  </section>
+ </main>
+</div>
+<div class="footer">ÁNH DƯƠNG CUTE 🧸 · Học đều mỗi ngày · Tiến độ lưu trên thiết bị</div>
+
+<script>
+const vocab=[
+{l:1,c:"我",p:"wǒ",h:"ngã",m:"tôi, mình",t:"Đại từ",e:"我是学生。",v:"Tôi là sinh viên.",n:"Dùng để tự xưng."},
+{l:1,c:"你",p:"nǐ",h:"nhĩ",m:"bạn",t:"Đại từ",e:"你好吗？",v:"Bạn khỏe không?",n:"Đại từ ngôi thứ hai."},
+{l:1,c:"他",p:"tā",h:"tha",m:"anh ấy",t:"Đại từ",e:"他是我的朋友。",v:"Anh ấy là bạn của tôi.",n:"他 chỉ nam giới; 她 chỉ nữ giới."},
+{l:1,c:"我们",p:"wǒmen",h:"ngã môn",m:"chúng tôi, chúng ta",t:"Đại từ",e:"我们学习汉语。",v:"Chúng tôi học tiếng Trung.",n:"们 thường tạo số nhiều cho đại từ chỉ người."},
+{l:1,c:"是",p:"shì",h:"thị",m:"là",t:"Động từ",e:"她是老师。",v:"Cô ấy là giáo viên.",n:"Dùng nối chủ ngữ với danh từ chỉ thân phận/định danh."},
+{l:1,c:"不",p:"bù",h:"bất",m:"không",t:"Phó từ",e:"我不是老师。",v:"Tôi không phải giáo viên.",n:"不 phủ định; trước thanh 4 thường đọc bú trong phát âm tự nhiên."},
+{l:1,c:"有",p:"yǒu",h:"hữu",m:"có",t:"Động từ",e:"我有一本书。",v:"Tôi có một quyển sách.",n:"Phủ định thường dùng 没有, không dùng 不有."},
+{l:1,c:"喜欢",p:"xǐhuan",h:"hỉ hoan",m:"thích",t:"Động từ",e:"我喜欢喝茶。",v:"Tôi thích uống trà.",n:"喜欢 + danh từ/động từ."},
+{l:1,c:"学生",p:"xuésheng",h:"học sinh",m:"học sinh, sinh viên",t:"Danh từ",e:"我是大学生。",v:"Tôi là sinh viên đại học.",n:"大学生 là sinh viên đại học."},
+{l:1,c:"老师",p:"lǎoshī",h:"lão sư",m:"giáo viên",t:"Danh từ",e:"老师好！",v:"Em chào thầy/cô!",n:"Cách gọi lịch sự dành cho giáo viên."},
+{l:1,c:"什么",p:"shénme",h:"thậm ma",m:"cái gì, gì",t:"Đại từ",e:"你叫什么名字？",v:"Bạn tên là gì?",n:"Từ để hỏi, thường nằm đúng vị trí thành phần được hỏi."},
+{l:1,c:"今天",p:"jīntiān",h:"kim thiên",m:"hôm nay",t:"Danh từ",e:"今天很热。",v:"Hôm nay rất nóng.",n:"Từ chỉ thời gian thường đứng trước động từ."},
+{l:2,c:"因为",p:"yīnwèi",h:"nhân vị",m:"bởi vì",t:"Liên từ",e:"因为下雨，所以我不去。",v:"Vì trời mưa nên tôi không đi.",n:"Thường kết hợp với 所以 để nêu kết quả."},
+{l:2,c:"所以",p:"suǒyǐ",h:"sở dĩ",m:"cho nên, vì vậy",t:"Liên từ",e:"我很累，所以想休息。",v:"Tôi mệt nên muốn nghỉ ngơi.",n:"Giới thiệu kết quả."},
+{l:2,c:"已经",p:"yǐjīng",h:"dĩ kinh",m:"đã",t:"Phó từ",e:"我已经吃饭了。",v:"Tôi ăn cơm rồi.",n:"Thường đi cùng 了 để nhấn mạnh hoàn tất/thay đổi."},
+{l:2,c:"正在",p:"zhèngzài",h:"chính tại",m:"đang",t:"Phó từ",e:"她正在看书。",v:"Cô ấy đang đọc sách.",n:"Đứng trước động từ để nhấn mạnh hành động đang diễn ra."},
+{l:2,c:"觉得",p:"juéde",h:"giác đắc",m:"cảm thấy, cho rằng",t:"Động từ",e:"我觉得汉语很有意思。",v:"Tôi thấy tiếng Trung rất thú vị.",n:"Dùng nêu cảm nhận hoặc ý kiến cá nhân."},
+{l:2,c:"可能",p:"kěnéng",h:"khả năng",m:"có thể, có lẽ",t:"Phó từ",e:"他可能明天来。",v:"Có lẽ ngày mai anh ấy đến.",n:"Biểu thị phỏng đoán, khả năng."},
+{l:2,c:"比较",p:"bǐjiào",h:"tỷ giảo",m:"khá, tương đối; so sánh",t:"Phó từ",e:"今天比较冷。",v:"Hôm nay khá lạnh.",n:"Làm phó từ mức độ hoặc động từ so sánh."},
+{l:3,c:"提高",p:"tígāo",h:"đề cao",m:"nâng cao",t:"Động từ",e:"我想提高汉语水平。",v:"Tôi muốn nâng cao trình độ tiếng Trung.",n:"Thường kết hợp với 水平、效率、能力."},
+{l:3,c:"习惯",p:"xíguàn",h:"tập quán",m:"thói quen; quen với",t:"Động từ",e:"我习惯早起。",v:"Tôi quen dậy sớm.",n:"习惯 + danh từ/động từ; 习惯于 cũng diễn tả quen với."},
+{l:3,c:"终于",p:"zhōngyú",h:"chung vu",m:"cuối cùng",t:"Phó từ",e:"我终于完成了作业。",v:"Cuối cùng tôi đã hoàn thành bài tập.",n:"Nhấn mạnh kết quả đạt được sau chờ đợi/nỗ lực."},
+{l:3,c:"认真",p:"rènzhēn",h:"nhận chân",m:"nghiêm túc, chăm chỉ",t:"Tính từ",e:"她学习很认真。",v:"Cô ấy học rất chăm chỉ.",n:"Có thể làm vị ngữ với 很."},
+{l:3,c:"环境",p:"huánjìng",h:"hoàn cảnh",m:"môi trường",t:"Danh từ",e:"我们应该保护环境。",v:"Chúng ta nên bảo vệ môi trường.",n:"环境保护 là bảo vệ môi trường."},
+{l:4,c:"安排",p:"ānpái",h:"an bài",m:"sắp xếp, bố trí",t:"Động từ",e:"我安排好了明天的工作。",v:"Tôi đã sắp xếp xong công việc ngày mai.",n:"Có thể dùng làm danh từ: 工作安排."},
+{l:4,c:"责任",p:"zérèn",h:"trách nhiệm",m:"trách nhiệm",t:"Danh từ",e:"每个人都有自己的责任。",v:"Mỗi người đều có trách nhiệm của mình.",n:"承担责任: gánh vác trách nhiệm."},
+{l:4,c:"适合",p:"shìhé",h:"thích hợp",m:"phù hợp",t:"Động từ",e:"这份工作很适合你。",v:"Công việc này rất phù hợp với bạn.",n:"适合 + người/vật; không dùng trực tiếp với mệnh đề dài."},
+{l:4,c:"丰富",p:"fēngfù",h:"phong phú",m:"phong phú",t:"Tính từ",e:"她有丰富的经验。",v:"Cô ấy có kinh nghiệm phong phú.",n:"丰富的经验: kinh nghiệm phong phú."},
+{l:5,c:"趋势",p:"qūshì",h:"khu thế",m:"xu hướng",t:"Danh từ",e:"这是未来的发展趋势。",v:"Đây là xu hướng phát triển trong tương lai.",n:"常见搭配: 发展趋势."},
+{l:5,c:"效率",p:"xiàolǜ",h:"hiệu suất",m:"hiệu suất, hiệu quả",t:"Danh từ",e:"我们要提高工作效率。",v:"Chúng ta cần nâng cao hiệu suất công việc.",n:"工作效率: hiệu suất công việc."},
+{l:5,c:"维持",p:"wéichí",h:"duy trì",m:"duy trì",t:"Động từ",e:"维持良好的关系很重要。",v:"Duy trì mối quan hệ tốt rất quan trọng.",n:"Nhấn mạnh giữ trạng thái hiện có."},
+{l:5,c:"现象",p:"xiànxiàng",h:"hiện tượng",m:"hiện tượng",t:"Danh từ",e:"这是一个值得关注的现象。",v:"Đây là một hiện tượng đáng chú ý.",n:"Có thể kết hợp với 社会、自然."}
+];
+const grammar=[
+{l:1,n:"Câu với 是",f:"Chủ ngữ + 是 + Danh từ",d:"是 dùng để xác định hoặc giới thiệu thân phận, nghề nghiệp, quốc tịch hay quan hệ. Không dùng 是 trực tiếp để nối chủ ngữ với tính từ chỉ đặc điểm thông thường.",e:"我是越南人。",p:"Wǒ shì Yuènán rén.",v:"Tôi là người Việt Nam.",tip:"Đúng: 我很忙。 Sai trong nghĩa 'tôi bận': 我是忙。"},
+{l:1,n:"Phủ định với 不 và 没(有)",f:"不 + động từ/tính từ  |  没(有) + động từ / 有",d:"不 thường phủ định thói quen, ý muốn, hiện tại hoặc tương lai. 没(有) thường phủ định hành động chưa xảy ra/đã không xảy ra và phủ định sự sở hữu.",e:"我不喝咖啡。 / 我没有钱。",p:"Wǒ bù hē kāfēi. / Wǒ méiyǒu qián.",v:"Tôi không uống cà phê. / Tôi không có tiền.",tip:"Không nói 不有; phủ định 有 dùng 没有."},
+{l:1,n:"Câu hỏi với 吗",f:"Câu trần thuật + 吗？",d:"Thêm 吗 ở cuối câu để biến câu khẳng định thành câu hỏi có/không. Trật tự từ bên trong câu giữ nguyên.",e:"你是学生吗？",p:"Nǐ shì xuésheng ma?",v:"Bạn là sinh viên phải không?",tip:"Không thêm 吗 nếu câu đã có từ nghi vấn như 谁、什么、哪儿."},
+{l:1,n:"Câu hỏi với 什么 / 谁 / 哪儿",f:"Chủ ngữ + thành phần câu + từ nghi vấn",d:"Từ nghi vấn tiếng Trung thường đứng đúng vị trí của thông tin cần hỏi, không đảo lên đầu câu như tiếng Việt/tiếng Anh.",e:"你叫什么名字？ / 他是谁？",p:"Nǐ jiào shénme míngzi? / Tā shì shéi?",v:"Bạn tên là gì? / Anh ấy là ai?",tip:"Không cần thêm 吗 vào câu hỏi đã có từ nghi vấn."},
+{l:1,n:"Lượng từ 个 và cấu trúc số lượng",f:"Số từ + lượng từ + danh từ",d:"Danh từ tiếng Trung thường cần lượng từ khi đi với số đếm. 个 là lượng từ phổ biến nhưng không thay thế được mọi lượng từ.",e:"我有一个朋友。 / 一本书",p:"Wǒ yǒu yí ge péngyou. / yì běn shū",v:"Tôi có một người bạn. / Một quyển sách.",tip:"Quyển sách dùng 本; người thường dùng 个."},
+{l:2,n:"Đang làm gì với 在 / 正在",f:"Chủ ngữ + 在/正在 + Động từ (+ tân ngữ)",d:"在 và 正在 đứng trước động từ để nhấn mạnh hành động đang diễn ra. 正在 thường nhấn mạnh tính đang tiếp diễn hơn.",e:"我正在做作业。",p:"Wǒ zhèngzài zuò zuòyè.",v:"Tôi đang làm bài tập.",tip:"了 không phải dấu hiệu bắt buộc của thì quá khứ; tiếng Trung không chia động từ theo thì như tiếng Anh."},
+{l:2,n:"So sánh với 比",f:"A + 比 + B + tính từ",d:"Đặt đối tượng so sánh B sau 比. Tính từ đứng sau B để nêu mức độ khác biệt.",e:"今天比昨天冷。",p:"Jīntiān bǐ zuótiān lěng.",v:"Hôm nay lạnh hơn hôm qua.",tip:"Tránh đặt 很 trước tính từ trong câu so sánh 比 cơ bản."},
+{l:2,n:"Bởi vì… cho nên",f:"因为 + nguyên nhân，所以 + kết quả",d:"因为 giới thiệu nguyên nhân; 所以 giới thiệu kết quả. Trong văn nói có thể lược một vế nếu quan hệ đã rõ.",e:"因为下雨，所以我没去。",p:"Yīnwèi xiàyǔ, suǒyǐ wǒ méi qù.",v:"Vì trời mưa nên tôi đã không đi.",tip:"Không cần lặp thêm 因为/所以 nhiều lần trong cùng một cặp quan hệ."},
+{l:2,n:"Bổ ngữ kết quả 完",f:"Động từ + 完",d:"完 đứng sau động từ để biểu thị hành động đã làm xong. Có thể thêm 了 để nhấn mạnh hoàn tất.",e:"我写完作业了。",p:"Wǒ xiě wán zuòyè le.",v:"Tôi làm xong bài tập rồi.",tip:"完 là bổ ngữ kết quả, không phải động từ chính trong cấu trúc này."},
+{l:3,n:"Nếu… thì với 如果…就",f:"如果 + điều kiện，(那么) + 就 + kết quả",d:"如果 đưa ra giả thiết/điều kiện; 就 dẫn vào kết quả tương ứng.",e:"如果明天下雨，我就不去。",p:"Rúguǒ míngtiān xiàyǔ, wǒ jiù bú qù.",v:"Nếu ngày mai trời mưa thì tôi sẽ không đi.",tip:"那么 có thể xuất hiện để nhấn mạnh phần kết quả nhưng không bắt buộc."},
+{l:3,n:"Tuy… nhưng với 虽然…但是",f:"虽然 + ý nhượng bộ，但是 + ý chính",d:"Vế sau nêu thông tin trái với điều người nghe có thể dự đoán từ vế trước.",e:"虽然很累，但是我还要学习。",p:"Suīrán hěn lèi, dànshì wǒ hái yào xuéxí.",v:"Tuy rất mệt nhưng tôi vẫn phải học.",tip:"Trong một số câu có thể lược 但是, nhưng không nên ghép quá nhiều liên từ."},
+{l:3,n:"Ngày càng với 越来越",f:"Chủ ngữ + 越来越 + tính từ/động từ tâm lý",d:"Diễn tả mức độ hoặc tình trạng thay đổi tăng dần theo thời gian.",e:"我的汉语越来越好了。",p:"Wǒ de Hànyǔ yuèláiyuè hǎo le.",v:"Tiếng Trung của tôi ngày càng tốt.",tip:"Không dùng 越来越 để diễn tả một đặc điểm cố định không thay đổi."},
+{l:3,n:"除了…以外",f:"除了 A 以外，还/也 + B",d:"Cấu trúc này có thể mang nghĩa bổ sung hoặc loại trừ tùy từ xuất hiện ở vế sau. 还/也 thường báo hiệu bổ sung; 都 thường báo hiệu loại trừ.",e:"除了汉语以外，我还学英语。",p:"Chúle Hànyǔ yǐwài, wǒ hái xué Yīngyǔ.",v:"Ngoài tiếng Trung, tôi còn học tiếng Anh.",tip:"Để ý 还 và 都 vì chúng làm thay đổi quan hệ nghĩa."},
+{l:4,n:"Không những… mà còn",f:"不仅/不但 + A，而且/还 + B",d:"Dùng để bổ sung thông tin và nhấn mạnh đối tượng có thêm đặc điểm hoặc hành động khác.",e:"她不仅聪明，而且很努力。",p:"Tā bùjǐn cōngming, érqiě hěn nǔlì.",v:"Cô ấy không những thông minh mà còn rất chăm chỉ.",tip:"Hai vế nên song song về cấu trúc để câu cân đối."},
+{l:4,n:"Câu bị động với 被",f:"Đối tượng chịu tác động + 被 + tác nhân + động từ",d:"Đưa đối tượng chịu tác động lên đầu câu. Tác nhân có thể lược bỏ khi không quan trọng hoặc đã rõ.",e:"我的手机被弟弟拿走了。",p:"Wǒ de shǒujī bèi dìdi názǒu le.",v:"Điện thoại của tôi bị em trai lấy đi.",tip:"Câu 被 thường dùng khi muốn nhấn mạnh sự tác động/kết quả, không phải cách chuyển mọi câu chủ động."},
+{l:4,n:"无论…都",f:"无论 + điều kiện/lựa chọn + 都 + kết quả",d:"Khẳng định kết quả không thay đổi dù điều kiện hoặc lựa chọn có khác nhau.",e:"无论多忙，我都要运动。",p:"Wúlùn duō máng, wǒ dōu yào yùndòng.",v:"Dù bận đến đâu tôi cũng sẽ vận động.",tip:"都 thường đứng trước động từ/tính từ ở vế kết quả."},
+{l:5,n:"即使…也",f:"即使 + tình huống giả định， 也 + kết quả",d:"Nhấn mạnh kết quả vẫn không đổi ngay cả khi tình huống giả định xảy ra.",e:"即使遇到困难，我也不会放弃。",p:"Jíshǐ yùdào kùnnan, wǒ yě bú huì fàngqì.",v:"Cho dù gặp khó khăn, tôi cũng sẽ không bỏ cuộc.",tip:"即使 thiên về giả định; 虽然 thường nêu sự thật đã biết."},
+{l:5,n:"既然…就",f:"既然 + sự thật/tiền đề， 就 + kết luận",d:"Người nói xem tiền đề là điều đã xác lập, từ đó đưa ra kết luận hoặc hành động hợp lý.",e:"既然决定了，就认真做下去。",p:"Jìrán juédìng le, jiù rènzhēn zuò xiàqu.",v:"Đã quyết định rồi thì hãy nghiêm túc làm tiếp.",tip:"Vế đầu thường là điều người nói và người nghe đều có thể thừa nhận."},
+{l:5,n:"与其…不如",f:"与其 + lựa chọn A，不如 + lựa chọn B",d:"Đặt hai phương án cạnh nhau và cho rằng phương án B đáng chọn hơn.",e:"与其担心，不如开始行动。",p:"Yǔqí dānxīn, bùrú kāishǐ xíngdòng.",v:"Thay vì lo lắng, chi bằng bắt đầu hành động.",tip:"Hai vế nên là hai hành động/phương án có thể so sánh."}
+];
+const radicals=[
+{c:"一",n:"Nhất",m:"một, nét ngang",s:1,d:"Một nét ngang. Là bộ thủ cơ bản và có thể xuất hiện ở phần trên hoặc giữa chữ.",e:"三 (ba), 上 (trên), 下 (dưới)."},
+{c:"丨",n:"Cổn",m:"nét sổ",s:1,d:"Một nét sổ thẳng, thường là thành phần cấu tạo của chữ.",e:"中 (giữa), 申 (trình bày)."},
+{c:"丶",n:"Chủ",m:"nét chấm",s:1,d:"Một nét chấm nhỏ, thường nằm phía trên hoặc bên trong chữ.",e:"主 (chủ), 玉 (ngọc)."},
+{c:"丿",n:"Phiệt",m:"nét phẩy",s:1,d:"Nét phẩy nghiêng từ trên phải xuống dưới trái.",e:"人 (người), 乃 (bèn)."},
+{c:"乙",n:"Ất",m:"nét cong",s:1,d:"Nét cong gấp khúc; cũng là một bộ thủ độc lập.",e:"九 (chín), 也 (cũng)."},
+{c:"亅",n:"Quyết",m:"nét móc",s:1,d:"Nét sổ có móc ở cuối.",e:"了 (xong), 事 (việc)."},
+{c:"人 / 亻",n:"Nhân",m:"người",s:2,d:"Liên quan đến con người, hành động và quan hệ xã hội. Khi đứng bên trái thường biến thành 亻.",e:"你 (bạn), 他 (anh ấy), 休 (nghỉ)."},
+{c:"口",n:"Khẩu",m:"miệng",s:3,d:"Gợi nghĩa liên quan đến miệng, lời nói, âm thanh hoặc ăn uống.",e:"吃 (ăn), 喝 (uống), 叫 (gọi)."},
+{c:"土",n:"Thổ",m:"đất",s:3,d:"Liên quan đến đất, nền móng, địa hình hoặc vật chất từ đất.",e:"地 (đất), 坐 (ngồi), 城 (thành)."},
+{c:"女",n:"Nữ",m:"phụ nữ",s:3,d:"Thường gặp trong chữ chỉ phụ nữ, gia đình hoặc một số khái niệm liên quan.",e:"妈 (mẹ), 姐 (chị), 妹 (em gái)."},
+{c:"子",n:"Tử",m:"con, trẻ nhỏ",s:3,d:"Liên quan đến con cái, trẻ em hoặc thế hệ sau.",e:"孩 (trẻ), 孙 (cháu), 孔 (lỗ)."},
+{c:"宀",n:"Miên",m:"mái nhà",s:3,d:"Hình mái nhà; thường gợi ý nghĩa về nơi ở, không gian trong nhà.",e:"家 (nhà), 安 (yên), 室 (phòng)."},
+{c:"山",n:"Sơn",m:"núi",s:3,d:"Liên quan đến núi non, địa hình và cảnh quan.",e:"岛 (đảo), 岩 (đá), 峰 (đỉnh)."},
+{c:"巾",n:"Cân",m:"khăn",s:3,d:"Liên quan đến khăn, vải hoặc vật dụng bằng vải.",e:"帽 (mũ), 布 (vải), 帮 (giúp)."},
+{c:"彳",n:"Xích",m:"bước chân trái",s:3,d:"Thường gợi nghĩa về đi lại, hành vi hoặc quá trình.",e:"往 (đi về), 很 (rất), 得 (được)."},
+{c:"心 / 忄",n:"Tâm",m:"tim, tâm trí",s:4,d:"Liên quan đến cảm xúc, suy nghĩ và trạng thái tinh thần. 忄 thường nằm bên trái.",e:"想 (nghĩ), 忙 (bận), 怕 (sợ)."},
+{c:"手 / 扌",n:"Thủ",m:"tay",s:4,d:"Liên quan đến thao tác bằng tay, hành động cầm nắm hoặc tác động.",e:"打 (đánh), 找 (tìm), 拿 (cầm)."},
+{c:"水 / 氵",n:"Thủy",m:"nước",s:4,d:"Liên quan đến nước, chất lỏng, dòng chảy. 氵 thường ở bên trái.",e:"河 (sông), 海 (biển), 洗 (rửa)."},
+{c:"火 / 灬",n:"Hỏa",m:"lửa",s:4,d:"Liên quan đến lửa, nhiệt hoặc sự đốt nóng. 灬 thường nằm dưới chữ.",e:"热 (nóng), 照 (chiếu), 然 (như vậy)."},
+{c:"木",n:"Mộc",m:"cây, gỗ",s:4,d:"Liên quan đến cây cối, gỗ và đồ vật làm từ gỗ.",e:"林 (rừng), 树 (cây), 桌 (bàn)."},
+{c:"日",n:"Nhật",m:"mặt trời, ngày",s:4,d:"Liên quan đến mặt trời, ánh sáng, ngày tháng và thời gian.",e:"明 (sáng), 时 (thời gian), 晚 (tối)."},
+{c:"月",n:"Nguyệt",m:"trăng; dạng bộ nhục",s:4,d:"Có thể là mặt trăng trong một số chữ; trong nhiều chữ chỉ bộ phận cơ thể, hình 月 là dạng biến thể của 肉 (nhục).",e:"期 (kỳ hạn), 朋 (bạn); 胖 (béo), 腿 (chân)."},
+{c:"目",n:"Mục",m:"mắt",s:5,d:"Liên quan đến mắt, nhìn và thị giác.",e:"看 (nhìn), 眼 (mắt), 睛 (con ngươi)."},
+{c:"石",n:"Thạch",m:"đá",s:5,d:"Liên quan đến đá, khoáng vật và vật liệu cứng.",e:"矿 (mỏ), 破 (vỡ), 硬 (cứng)."},
+{c:"禾",n:"Hòa",m:"lúa",s:5,d:"Liên quan đến cây lương thực, nông nghiệp và ngũ cốc.",e:"秋 (mùa thu), 种 (trồng/loại), 租 (thuê)."},
+{c:"竹 / ⺮",n:"Trúc",m:"tre",s:6,d:"Liên quan đến tre, vật dụng hoặc đồ vật xưa làm bằng tre. ⺮ thường ở trên.",e:"笔 (bút), 笑 (cười), 筷 (đũa)."},
+{c:"糸 / 纟",n:"Mịch",m:"tơ, sợi",s:6,d:"Liên quan đến sợi, vải, dây hoặc sự liên kết. 纟 là dạng giản thể thường ở bên trái.",e:"红 (đỏ), 纸 (giấy), 级 (cấp)."},
+{c:"言 / 讠",n:"Ngôn",m:"lời nói",s:7,d:"Liên quan đến lời nói, ngôn ngữ, giao tiếp. 讠 là dạng giản thể.",e:"说 (nói), 语 (ngôn ngữ), 话 (lời)."},
+{c:"贝",n:"Bối",m:"vỏ sò, tiền của",s:4,d:"Trong chữ cổ, vỏ sò từng được dùng làm vật trao đổi nên thường liên quan đến tiền bạc, giá trị.",e:"贵 (đắt/quý), 费 (phí), 购 (mua)."},
+{c:"走",n:"Tẩu",m:"đi, chạy",s:7,d:"Liên quan đến đi lại, di chuyển hoặc hành động chạy.",e:"起 (đứng dậy), 越 (vượt qua), 赶 (đuổi/kịp)."},
+{c:"辶",n:"Sước",m:"di chuyển, đường đi",s:3,d:"Thường nằm bên trái-dưới hoặc bao quanh một phần chữ; gợi nghĩa về đi, đến, đường.",e:"这 (này), 进 (vào), 远 (xa)."},
+{c:"金 / 钅",n:"Kim",m:"kim loại",s:8,d:"Liên quan đến kim loại, dụng cụ kim loại hoặc tiền tệ. 钅 là dạng giản thể.",e:"钱 (tiền), 银 (bạc), 铁 (sắt)."},
+{c:"雨",n:"Vũ",m:"mưa",s:8,d:"Liên quan đến thời tiết và hiện tượng khí tượng.",e:"雪 (tuyết), 雷 (sấm), 雾 (sương mù)."},
+{c:"食 / 饣",n:"Thực",m:"ăn, thức ăn",s:9,d:"Liên quan đến đồ ăn và hoạt động ăn uống. 饣 là dạng giản thể.",e:"饭 (cơm), 饿 (đói), 饱 (no)."},
+{c:"艹",n:"Thảo",m:"cỏ, cây",s:3,d:"Thường ở trên đầu chữ, gợi nghĩa về thực vật và cây cỏ.",e:"花 (hoa), 茶 (trà), 草 (cỏ)."}
+];
+const courseInfo={
+1:"Làm quen phát âm, Pinyin, thanh điệu, chữ Hán cơ bản, chào hỏi và giới thiệu bản thân.",
+2:"Mở rộng giao tiếp đời sống: thời gian, gia đình, mua sắm, ăn uống và hoạt động thường ngày.",
+3:"Tăng khả năng diễn đạt: trải nghiệm, kế hoạch, cảm nhận, miêu tả và câu phức.",
+4:"Trung cấp: giáo dục, công việc, xã hội, môi trường, quan điểm và cấu trúc liên kết.",
+5:"Trung cao cấp: chủ đề trừu tượng, lập luận, thành ngữ, sắc thái và đọc hiểu dài hơn."
+};
+const lessons={
+1:["Pinyin: thanh mẫu và vận mẫu","Bốn thanh điệu và thanh nhẹ","Quy tắc biến điệu cơ bản","Nét cơ bản và thứ tự viết chữ","Chào hỏi và giới thiệu bản thân","Đại từ, 是 và câu phủ định","Số đếm, ngày tháng và thời gian","Gia đình, trường học và nghề nghiệp"],
+2:["Ôn Pinyin và phát âm khó","Mua sắm và tiền tệ","Ăn uống và gọi món","Địa điểm, phương hướng và giao thông","So sánh với 比","Đang diễn ra: 在 / 正在","Nguyên nhân – kết quả: 因为…所以","Bổ ngữ kết quả và 了"],
+3:["Kể lại trải nghiệm","Sức khỏe và thói quen","Học tập và công việc","如果…就 và 虽然…但是","越来越 và 除了…以外","Bổ ngữ xu hướng cơ bản","Diễn đạt ý kiến và cảm xúc","Đọc đoạn văn theo chủ đề"],
+4:["Xã hội và môi trường","Truyền thông và công nghệ","Công việc và trách nhiệm","不仅…而且 và 无论…都","Câu bị động với 被","Bổ ngữ và kết cấu phức","Liên kết đoạn văn","Đọc hiểu và tóm tắt"],
+5:["Xu hướng xã hội và kinh tế","Văn hóa và tư duy","Lập luận và phản biện","即使…也 và 既然…就","与其…不如 và sắc thái lựa chọn","Thành ngữ và kết hợp từ","Đọc hiểu văn bản dài","Viết đoạn văn có lập luận"]
+};
+let currentV=1,currentG=1,currentCourse=1,system="both",flashIndex=0,flipped=false,quizData=[],quizIndex=0,quizScore=0;
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='notes')renderNotes();if(id==='flash')renderFlash()}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function levelBar(id,active,fn){document.getElementById(id).innerHTML=[1,2,3,4,5].map(n=>`<button class="level ${n===active?'active':''}" data-n="${n}">HSK ${n}</button>`).join('');document.querySelectorAll('#'+id+' .level').forEach(b=>b.onclick=()=>fn(+b.dataset.n))}
+function renderVocab(){levelBar('vocabLevels',currentV,n=>{currentV=n;renderVocab()});let q=document.getElementById('wordSearch').value.toLowerCase(),type=document.getElementById('wordType').value;let a=vocab.filter(w=>w.l===currentV&&(!type||w.t===type)&&(w.c+w.p+w.h+w.m+w.t+w.e+w.v).toLowerCase().includes(q));document.getElementById('wordResults').innerHTML=a.map(w=>`<article class="tile wordcard"><span class="pill">HSK ${w.l} · ${w.t}</span><div class="wordchar">${w.c}</div><div class="pinyin">${w.p}</div><b>${w.m}</b><div class="explain">Hán Việt: ${w.h}</div><div class="example"><b>${w.e}</b><div class="small">${w.v}</div></div><div class="explain">💡 ${w.n}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${w.c}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${w.c}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${w.c}')">🔊 Nghe</button></div></article>`).join('')||'<p class="muted">Không tìm thấy từ phù hợp trong dữ liệu hiện có.</p>'}
+function renderGrammar(){levelBar('grammarLevels',currentG,n=>{currentG=n;renderGrammar()});let a=grammar.filter(x=>x.l===currentG);document.getElementById('grammarResults').innerHTML=a.map(x=>`<article class="tile"><span class="pill">HSK ${x.l}</span><h3>${x.n}</h3><div class="formula">${x.f}</div><p class="small">${x.d}</p><div class="example"><b>${x.e}</b><div class="pinyin">${x.p}</div><div class="small">${x.v}</div></div><p class="explain">⚠️ Lưu ý: ${x.tip}</p><button class="btn ghost" onclick="speak('${x.e}')">🔊 Nghe ví dụ</button></article>`).join('')}
+function renderRadicals(){let q=document.getElementById('radSearch').value.toLowerCase();let a=radicals.filter(r=>(r.c+r.n+r.m+r.d+r.e).toLowerCase().includes(q));document.getElementById('radResults').innerHTML=a.map(r=>`<article class="tile"><div class="radicalchar">${r.c}</div><h3>Bộ ${r.n} · ${r.m}</h3><span class="pill">${r.s} nét</span><p class="small">${r.d}</p><div class="example small">Ví dụ: ${r.e}</div></article>`).join('')}
+function renderCourse(){
+ document.getElementById('systemInfo').textContent=system==='old'
+ ?'HSK 2.0: danh sách truyền thống, tổng cộng 2.500 từ đến HSK 5. HSK 1–5 là các cấp đầu của hệ 6 cấp.'
+ :system==='new'
+ ?'HSK 3.0: website dùng đề cương thi công bố 11/2025; tổng cộng 3.600 mục từ đến HSK 5. Không nhầm với tiêu chuẩn năng lực riêng năm 2021.'
+ :'HSK 2.0 và HSK 3.0 có danh sách và phân cấp khác nhau. Hãy chọn một hệ để học nhất quán.';
+ document.querySelectorAll('#systemTabs .level').forEach(b=>b.classList.toggle('active',b.dataset.system===system));
+ document.getElementById('courseLevels').innerHTML=[1,2,3,4,5].map(n=>`<button class="level ${n===currentCourse?'active':''}" data-c="${n}">HSK ${n}</button>`).join('');
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{currentCourse=+b.dataset.c;renderCourse()});
+ document.getElementById('courseTitle').textContent=`HSK ${currentCourse} · ${['','Nền tảng','Sơ cấp mở rộng','Sơ trung cấp','Trung cấp','Trung cao cấp'][currentCourse]}`;
+ document.getElementById('courseDesc').textContent=courseInfo[currentCourse];
+ document.getElementById('lessonList').innerHTML=lessons[currentCourse].map((l,i)=>`<div class="lessonrow"><div><h4>${String(i+1).padStart(2,'0')}. ${l}</h4><div class="small muted">Bài học · HSK ${currentCourse}</div><button class="btn soft" style="margin-top:7px" onclick="openStudyLesson(${currentCourse},${i})">Mở bài học →</button></div><label><input class="check" type="checkbox" ${get('doneLessons',[]).includes(currentCourse+'-'+i)?'checked':''} onchange="toggleLesson('${currentCourse}-${i}',this.checked)"> Hoàn thành</label></div>`).join('');
+}
+document.querySelectorAll('#systemTabs .level').forEach(b=>b.onclick=()=>{system=b.dataset.system;renderCourse()});
+function markLearned(c){let a=get('learned',[]);if(!a.includes(c))a.push(c);set('learned',a);updateStats();renderVocab()}
+function saveWord(c){let a=get('notes',[]);if(!a.includes(c))a.push(c);set('notes',a);updateStats();alert('Đã thêm vào sổ tay!')}
+function toggleLesson(id,on){let a=get('doneLessons',[]);a=on?[...new Set([...a,id])]:a.filter(x=>x!==id);set('doneLessons',a);updateStats()}
+function renderNotes(){let a=get('notes',[]);document.getElementById('notesList').innerHTML=a.length?a.map(c=>{let w=vocab.find(x=>x.c===c);return `<div class="lessonrow"><div><b>${c}</b> <span class="pinyin">${w?.p||''}</span><div class="small muted">${w?.m||''}</div></div><button class="btn ghost" onclick="removeNote('${c}')">Bỏ</button></div>`}).join(''):'<p class="muted">Sổ tay đang trống. Nhấn ☆ Cần ôn ở phần từ vựng để lưu từ.</p>'}
+function removeNote(c){set('notes',get('notes',[]).filter(x=>x!==c));renderNotes();updateStats()}
+document.getElementById('clearNotes').onclick=()=>{if(confirm('Xóa toàn bộ từ trong sổ tay?')){set('notes',[]);renderNotes();updateStats()}}
+function updateStats(){let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.round(a.length/vocab.length*100);document.getElementById('learnedCount').textContent=a.length;document.getElementById('lessonCount').textContent=d.length;document.getElementById('savedCount').textContent=n.length;document.getElementById('quizBest').textContent=get('bestScore',null)===null?'—':get('bestScore')+'/5';document.getElementById('overallProgress').style.width=p+'%';document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length}/${vocab.length} từ trong bộ dữ liệu mẫu (${p}%).`}
+function speak(t){if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';speechSynthesis.cancel();speechSynthesis.speak(u)}else alert('Trình duyệt chưa hỗ trợ đọc văn bản.')}
+function flashWords(){let l=document.getElementById('flashLevel').value;let src=loadedWords.length?loadedWords:vocab;return src.filter(w=>l==='all'||w.l===+l)}
+function renderFlash(){let a=flashWords();if(!a.length)return;flashIndex=(flashIndex+a.length)%a.length;let w=a[flashIndex];document.getElementById('flashFront').textContent=w.c;document.getElementById('flashPinyin').textContent=w.p;document.getElementById('flashBack').textContent=w.m+' · '+w.h;document.getElementById('flashBack').classList.toggle('hidden',!flipped);document.getElementById('flashFront').classList.toggle('hidden',flipped);document.getElementById('flashPinyin').classList.toggle('hidden',flipped);document.getElementById('flashCounter').textContent=(flashIndex+1)+' / '+a.length}
+document.getElementById('flashCard').onclick=()=>{flipped=!flipped;renderFlash()};document.getElementById('nextFlash').onclick=()=>{flashIndex++;flipped=false;renderFlash()};document.getElementById('prevFlash').onclick=()=>{flashIndex=Math.max(0,flashIndex-1);flipped=false;renderFlash()};document.getElementById('flashLevel').onchange=()=>{flashIndex=0;flipped=false;renderFlash()};document.getElementById('markHard').onclick=()=>{let w=flashWords()[flashIndex];if(w)saveWord(w.c)}
+function startQuiz(){let l=+document.getElementById('quizLevel').value;quizData=vocab.filter(w=>w.l===l).sort(()=>Math.random()-.5).slice(0,5);quizIndex=0;quizScore=0;showQuestion()}
+function showQuestion(){let area=document.getElementById('quizArea');if(quizIndex>=quizData.length){let best=Math.max(get('bestScore',0),quizScore);set('bestScore',best);updateStats();area.innerHTML=`<h3>Hoàn thành! 🌷</h3><p>Bạn đúng <b>${quizScore}/${quizData.length}</b> câu.</p><button class="btn" onclick="startQuiz()">Làm lại</button>`;return}let w=quizData[quizIndex],others=vocab.filter(x=>x.l===w.l&&x.c!==w.c).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...others].sort(()=>Math.random()-.5);area.innerHTML=`<div class="pill">Câu ${quizIndex+1}/${quizData.length}</div><h2 style="font-size:38px">${w.c}</h2><div class="pinyin">${w.p}</div><p>Từ này có nghĩa là gì?</p>${opts.map(o=>`<button class="option" data-answer="${o.c}">${o.m}</button>`).join('')}<p id="quizFeedback" class="small muted"></p>`;area.querySelectorAll('.option').forEach(b=>b.onclick=()=>{area.querySelectorAll('.option').forEach(x=>x.disabled=true);let ok=b.dataset.answer===w.c;if(ok){quizScore++;b.style.background='#e2f3e9'}else{b.style.background='#fae5eb';area.querySelectorAll('.option').forEach(x=>{if(x.dataset.answer===w.c)x.style.background='#e2f3e9'})}document.getElementById('quizFeedback').textContent=ok?'Chính xác!':'Đáp án đúng: '+w.m;let next=document.createElement('button');next.className='btn';next.textContent='Câu tiếp theo →';next.onclick=()=>{quizIndex++;showQuestion()};area.append(next)})}
+document.getElementById('startQuiz').onclick=startQuiz;
+document.getElementById('wordSearch').oninput=renderVocab;document.getElementById('wordType').onchange=renderVocab;document.getElementById('radSearch').oninput=renderRadicals;
+
+
+// ===== ÁNH DƯƠNG CUTE: expanded learning layer =====
+let vocabSystem='old', vocabLevel=1, vocabRange='new', loadedWords=[], activeTopic='';
+let currentStudyTab='vocabulary', activeLesson={level:1,index:0,title:'Chào hỏi và giới thiệu bản thân'};
+const wordCache={};
+const DATA_BASE='https://raw.githubusercontent.com/marpalo/hsk-vocabulary-dataset/main/data/';
+const posMap={noun:'Danh từ',verb:'Động từ',adjective:'Tính từ',adverb:'Phó từ',pronoun:'Đại từ',conjunction:'Liên từ',preposition:'Giới từ',particle:'Trợ từ',numeral:'Số từ',measure_word:'Lượng từ',interjection:'Thán từ'};
+const topicRules=[
+ ['Con người & gia đình',/family|father|mother|parent|sister|brother|friend|person|people|teacher|student|child|man|woman|name|husband|wife|aunt|uncle|grand|doctor|colleague|marry|born|age|self|you|he|she|we|they|我|你|他|她|人|家|爸|妈|姐|哥|弟|妹|朋友|老师|学生|孩子|名字/],
+ ['Thời gian & số lượng',/time|day|week|month|year|today|tomorrow|yesterday|hour|minute|morning|evening|night|date|number|hundred|thousand|first|last|early|late|now|always|often|never|次|点|年|月|日|天|星期|早|晚|昨天|今天|明天|分钟|小时/],
+ ['Học tập & công việc',/study|learn|school|university|class|book|write|read|exam|test|work|job|office|company|teacher|student|language|word|paper|computer|study|学习|学校|大学|书|写|读|考试|工作|公司|办公室|语言|汉语|中文/],
+ ['Ăn uống',/eat|drink|food|meal|rice|water|tea|coffee|fruit|vegetable|meat|fish|bread|milk|restaurant|hungry|thirsty|饭|吃|喝|水|茶|咖啡|水果|菜|肉|鱼|面|牛奶|餐厅|饭店/],
+ ['Đi lại & địa điểm',/go|come|walk|run|travel|car|bus|train|plane|airport|station|road|street|city|country|home|house|room|hotel|school|near|far|left|right|上|下|里|外|前|后|去|来|走|车|飞机|火车|地铁|机场|车站|路|城市|国家|房间|家|远|近/],
+ ['Sức khỏe & cơ thể',/health|body|head|eye|ear|mouth|hand|foot|leg|heart|sick|ill|pain|hospital|medicine|doctor|tired|sleep|身体|头|眼|耳|口|手|脚|腿|心|生病|疼|医院|药|医生|累|睡觉/],
+ ['Cảm xúc & tính cách',/happy|sad|angry|love|like|hate|afraid|worry|hope|think|feel|believe|interesting|beautiful|good|bad|clever|kind|认真|高兴|快乐|难过|生气|喜欢|爱|怕|担心|希望|觉得|认为|漂亮|好|坏/],
+ ['Thiên nhiên & thời tiết',/weather|rain|snow|wind|sun|moon|sky|cloud|hot|cold|warm|cool|tree|flower|grass|mountain|river|sea|animal|nature|rain|天气|雨|雪|风|太阳|月亮|天空|云|热|冷|树|花|草|山|河|海|自然/],
+ ['Xã hội & công nghệ',/society|social|internet|phone|mobile|technology|news|media|information|message|network|environment|culture|economy|development|internet|电脑|手机|网络|新闻|媒体|信息|社会|环境|文化|经济|发展/]
+];
+function topicOf(w){
+ const s=(w.word+' '+(w.en||'')).toLowerCase();
+ for(const [name,re] of topicRules) if(re.test(s)) return name;
+ return 'Khác';
+}
+function safeText(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function mapDatasetItem(x,level,sys){
+ const def=(x.full_definitions||[]).find(d=>d.pinyin)||((x.official_definitions||[])[0]||{});
+ const official=(x.official_definitions||[])[0]||{};
+ const en=(def.meanings||official.meanings||[]).filter(Boolean).slice(0,3).join('; ');
+ const pos=official.pos||def.pos||'';
+ return {l:level,c:x.word,p:official.pinyin||def.pinyin||'',h:'',m:en||'Chưa có nghĩa trong nguồn dữ liệu',en,t:posMap[pos]||'Khác',e:'',v:'',n:'',sys,topic:''};
+}
+async function fetchLevel(sys,level){
+ const key=sys+'-'+level;
+ if(wordCache[key]) return wordCache[key];
+ const file=(sys==='old'?'hsk20':'hsk30')+'-words-'+level+'.json';
+ const response=await fetch(DATA_BASE+file);
+ if(!response.ok) throw new Error('Không tải được danh sách '+file);
+ const data=await response.json();
+ const mapped=(data.items||[]).map(x=>mapDatasetItem(x,level,sys));
+ wordCache[key]=mapped;
+ return mapped;
+}
+async function loadVocabulary(){
+ const status=document.getElementById('vocabStatus');
+ status.textContent='Đang tải dữ liệu từ vựng…';
+ const sys=vocabSystem, lvl=vocabLevel, range=vocabRange;
+ try{
+  const levels=range==='cumulative'?Array.from({length:lvl},(_,i)=>i+1):[lvl];
+  const batches=await Promise.all(levels.map(n=>fetchLevel(sys,n)));
+  loadedWords=batches.flat();
+  loadedWords.forEach(w=>w.topic=topicOf(w));
+  status.textContent=`Đã tải ${loadedWords.length.toLocaleString('vi-VN')} mục từ · ${sys==='old'?'HSK 2.0':'HSK 3.0 đề cương 2025'} · HSK ${lvl}.`;
+  document.getElementById('vocabMeta').textContent=range==='cumulative'?'Đang xem từ vựng tích lũy từ HSK 1 đến cấp đã chọn.':'Đang xem các từ mới được xếp ở riêng cấp này.';
+  renderVocab();renderFlash();
+ }catch(err){
+  loadedWords=vocab.filter(w=>w.l===lvl).map(w=>({...w,topic:topicOf({word:w.c,en:w.m})}));
+  status.textContent='Không kết nối được kho dữ liệu trực tuyến. Đang hiển thị bộ từ mẫu có sẵn; hãy mở lại khi có Internet.';
+  document.getElementById('vocabMeta').textContent='Bộ từ mẫu không đại diện cho toàn bộ danh sách thi.';
+  renderVocab();renderFlash();
+ }
+}
+function renderVocab(){
+ if(!document.getElementById('wordResults')) return;
+ levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;loadVocabulary()});
+ const q=document.getElementById('wordSearch').value.trim().toLowerCase();
+ const type=document.getElementById('wordType').value;
+ const topic=document.getElementById('topicFilter').value;
+ const rows=loadedWords.filter(w=>(!type||w.t===type)&&(!topic||w.topic===topic)&&((w.c+' '+w.p+' '+w.m+' '+w.t+' '+w.topic).toLowerCase().includes(q)));
+ document.getElementById('wordResults').innerHTML=rows.slice(0,300).map(w=>{
+  const rad=characterHint(w.c);
+  return `<article class="tile wordcard"><span class="pill">${w.sys==='new'?'HSK 3.0':'HSK 2.0'} · HSK ${w.l} · ${safeText(w.t)}</span><div class="wordchar">${safeText(w.c)}</div><div class="pinyin">${safeText(w.p)}</div><b>Nghĩa tham khảo: ${safeText(w.m)}</b><div class="wordmeta"><span class="pill">${safeText(w.topic||'Khác')}</span></div><div class="example"><b>Ví dụ / ghi chú</b><div class="small">${w.e?safeText(w.e):'Hãy tự đặt câu với từ này trong phần sổ tay.'}</div></div><div class="explain">🧩 Cấu tạo chữ: ${safeText(rad)}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(w.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(w.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(w.c)}')">🔊 Nghe</button></div></article>`;
+ }).join('')||'<p class="muted">Không tìm thấy từ phù hợp.</p>';
+ if(rows.length>300) document.getElementById('wordResults').insertAdjacentHTML('beforeend',`<p class="source-note">Đang hiển thị 300 kết quả đầu tiên. Hãy tìm cụ thể hơn để xem phần còn lại.</p>`);
+}
+function characterHint(word){
+ const chars=[...String(word||'')];
+ const hints={
+  '氵':'Bộ Thủy: thường gợi liên hệ với nước/chất lỏng.',
+  '扌':'Bộ Thủ: thường gợi hành động dùng tay.',
+  '亻':'Bộ Nhân đứng: thường liên quan đến người.',
+  '女':'Bộ Nữ: thường xuất hiện trong một số chữ liên quan đến nữ giới/quan hệ.',
+  '口':'Bộ Khẩu: có thể liên quan đến miệng, lời nói hoặc âm thanh.',
+  '心':'Bộ Tâm; dạng 忄: thường gợi cảm xúc/tâm trạng.',
+  '忄':'Bộ Tâm đứng: thường gợi cảm xúc/tâm trạng.',
+  '木':'Bộ Mộc: thường liên quan cây/gỗ.',
+  '艹':'Bộ Thảo: thường liên quan thực vật.',
+  '日':'Bộ Nhật: có thể liên quan mặt trời/ngày/ánh sáng.',
+  '月':'Có thể là bộ Nguyệt hoặc dạng 月 của bộ Nhục trong chữ chỉ cơ thể.',
+  '讠':'Bộ Ngôn giản thể: thường liên quan lời nói/ngôn ngữ.',
+  '辶':'Bộ Sước: thường gợi đi lại/di chuyển.',
+  '宀':'Bộ Miên: mái nhà/không gian trong nhà.',
+  '贝':'Bộ Bối: trong nhiều chữ gợi tiền bạc/giá trị.',
+  '钅':'Bộ Kim giản thể: thường liên quan kim loại.',
+  '饣':'Bộ Thực giản thể: thường liên quan ăn uống/thức ăn.',
+  '火':'Bộ Hỏa: thường liên quan lửa/nhiệt.',
+  '灬':'Dạng chân của bộ Hỏa trong nhiều chữ.',
+  '目':'Bộ Mục: thường liên quan mắt/thị giác.',
+  '禾':'Bộ Hòa: thường liên quan lúa/ngũ cốc.',
+  '竹':'Bộ Trúc: thường liên quan tre/vật dụng tre.',
+  '纟':'Bộ Mịch giản thể: thường liên quan sợi/dệt/kết nối.'
+ };
+ const found=chars.map(ch=>hints[ch]).filter(Boolean);
+ return found.length?found.join(' '):'Chưa xác định bộ thủ nổi bật tự động. Hãy tra chữ riêng trong từ điển chữ Hán; không phải mọi thành phần đều là bộ thủ.';
+}
+function openLevel(sys,level){system=sys;currentCourse=level;renderCourse();go('course');}
+function openStudyLesson(level,index){
+ activeLesson={level,index,title:lessons[level][index]||'Bài học'};
+ document.getElementById('studySystem').value=system==='new'?'new':'old';
+ document.getElementById('studyLevel').value=String(level);
+ document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p class="small muted">Hoàn thành lần lượt các hoạt động bên dưới nhé.</p>`;
+ go('study');renderStudy();
+}
+function renderStudy(){
+ document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentStudyTab));
+ const box=document.getElementById('studyContent'), level=activeLesson.level;
+ const samples={
+  1:{zh:'你好！我叫安娜。我是学生。我学习汉语。',py:'Nǐ hǎo! Wǒ jiào Ānnà. Wǒ shì xuésheng. Wǒ xuéxí Hànyǔ.',vi:'Xin chào! Tôi tên Anna. Tôi là sinh viên. Tôi học tiếng Trung.'},
+  2:{zh:'你周末做什么？我常常和朋友去看电影。',py:'Nǐ zhōumò zuò shénme? Wǒ chángcháng hé péngyou qù kàn diànyǐng.',vi:'Cuối tuần bạn làm gì? Tôi thường đi xem phim với bạn.'},
+  3:{zh:'我以前不太喜欢运动，但是现在每天都散步。',py:'Wǒ yǐqián bú tài xǐhuan yùndòng, dànshì xiànzài měitiān dōu sànbù.',vi:'Trước đây tôi không thích vận động lắm, nhưng bây giờ ngày nào tôi cũng đi bộ.'},
+  4:{zh:'随着科技的发展，人们获取信息的方式发生了很大变化。',py:'Suízhe kējì de fāzhǎn, rénmen huòqǔ xìnxī de fāngshì fāshēng le hěn dà biànhuà.',vi:'Cùng với sự phát triển của công nghệ, cách con người tiếp nhận thông tin đã thay đổi rất nhiều.'},
+  5:{zh:'面对复杂的问题，我们需要收集信息、分析原因，并提出合理的解决办法。',py:'Miànduì fùzá de wèntí, wǒmen xūyào shōují xìnxī, fēnxī yuányīn, bìng tíchū hélǐ de jiějué bànfǎ.',vi:'Khi đối mặt với vấn đề phức tạp, chúng ta cần thu thập thông tin, phân tích nguyên nhân và đề xuất giải pháp hợp lý.'}
+ };
+ const s=samples[level]||samples[1];
+ if(currentStudyTab==='vocabulary'){
+  box.innerHTML=`<h3>📚 Từ vựng trọng tâm</h3><p class="muted small">Mở kho từ vựng để tải đầy đủ danh sách theo cấp và chủ đề.</p><button class="btn" onclick="go('vocab');document.getElementById('vocabSystem').value=document.getElementById('studySystem').value;vocabSystem=document.getElementById('vocabSystem').value;vocabLevel=${level};loadVocabulary()">Mở kho từ HSK ${level}</button><div class="example"><b>${s.zh}</b><div class="pinyin">${s.py}</div><div>${s.vi}</div><button class="btn ghost" onclick="speak('${s.zh}')">🔊 Nghe câu mẫu</button></div>`;
+ }else if(currentStudyTab==='grammar'){
+  box.innerHTML=`<h3>✍️ Ngữ pháp cần chú ý</h3><div class="formula">${level===1?'Chủ ngữ + 是 + Danh từ':'Chủ ngữ + trạng ngữ + động từ + thành phần bổ sung'}</div><p>${level===1?'是 dùng để giới thiệu/định danh; không dùng trực tiếp trước tính từ trong câu miêu tả thông thường.':'Chú ý trật tự trạng ngữ, động từ và bổ ngữ; đọc cả câu để hiểu quan hệ ý nghĩa.'}</p><div class="example">${s.zh}<div class="small">${s.vi}</div></div>`;
+ }else if(currentStudyTab==='listening'){
+  box.innerHTML=`<h3>🎧 Luyện nghe</h3><p>Nghe câu mẫu 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo nhịp.</p><div class="example"><div class="zh">${s.zh}</div><div class="pinyin">${s.py}</div><div class="small">${s.vi}</div></div><button class="btn" onclick="speak('${s.zh}')">▶ Phát âm tiếng Trung</button><p class="source-note">Âm thanh dùng giọng đọc tiếng Trung có sẵn trong trình duyệt/thiết bị, không phải file MP3 của giáo trình.</p>`;
+ }else if(currentStudyTab==='speaking'){
+  box.innerHTML=`<h3>🗣️ Luyện nói</h3><p>Đọc to câu mẫu, sau đó tự thay tên, địa điểm hoặc thông tin của mình.</p><div class="example"><div class="zh">${s.zh}</div><div class="pinyin">${s.py}</div></div><button class="btn" onclick="speak('${s.zh}')">🔊 Nghe mẫu</button><button class="btn soft" onclick="startSpeakingPractice()">🎙️ Thử nói bằng micro</button><div id="speechResult" class="statusline">Nếu trình duyệt hỗ trợ nhận dạng giọng nói, nội dung bạn nói sẽ hiện ở đây.</div>`;
+ }else if(currentStudyTab==='reading'){
+  box.innerHTML=`<h3>📖 Đọc hiểu</h3><p>${s.zh}</p><div class="pinyin">${s.py}</div><p>${s.vi}</p><div class="example"><b>Câu hỏi:</b> ${level===1?'Người nói đang học ngôn ngữ gì?':'Ý chính của đoạn văn là gì?' }<br><button class="btn soft" onclick="document.getElementById('readAnswer').textContent='Hãy dựa vào câu chữ Hán phía trên để trả lời bằng tiếng Trung hoặc tiếng Việt.'">Gợi ý</button><p id="readAnswer" class="small muted"></p></div>`;
+ }else if(currentStudyTab==='writing'){
+  box.innerHTML=`<h3>✏️ Tập viết chữ Hán</h3><p>Viết theo ô vuông, chú ý cân đối nét và thứ tự nét. Đây là bảng luyện viết tự do, chưa tự chấm đúng thứ tự nét.</p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div><p class="small muted">Chữ gợi ý: <b>${[...s.zh][0]}</b> · ${s.py.split(' ')[0]}</p>`;
+  initWritingCanvas();
+ }else if(currentStudyTab==='dialogue'){
+  const lines=level===1?[['A','你好！你叫什么名字？'],['B','我叫安娜。你呢？'],['A','我叫大卫。认识你很高兴！'],['B','我也很高兴！']]:[['A','你觉得学习汉语最难的是什么？'],['B','我觉得听力和声调比较难。'],['A','那你平时怎么练习？'],['B','我每天听短文，也跟着录音读。']];
+  box.innerHTML=`<h3>💬 Hội thoại mẫu</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who==='A'?'A':'B'}:</b> ${line} <button class="btn ghost" onclick="speak('${line}')">🔊</button></div>`).join('')}<p class="small muted">Đổi vai A/B và đọc lại hội thoại. Sau đó thử thay thông tin bằng câu của riêng bạn.</p>`;
+ }else{
+  box.innerHTML=`<h3>🎯 Kiểm tra nhanh</h3><p>Chọn nghĩa đúng của từ 你好.</p><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chưa đúng, hãy thử lại nhé.</p>')">Tạm biệt</button><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chính xác! 你好 nghĩa là xin chào.</p>')">Xin chào</button><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chưa đúng, hãy thử lại nhé.</p>')">Cảm ơn</button>`;
+ }
+}
+function startSpeakingPractice(){
+ const out=document.getElementById('speechResult');
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){out.textContent='Thiết bị/trình duyệt chưa hỗ trợ nhận dạng giọng nói. Bạn vẫn có thể nghe mẫu rồi tự ghi âm bằng ứng dụng ghi âm.';return;}
+ const rec=new SR();rec.lang='zh-CN';rec.interimResults=false;rec.maxAlternatives=1;
+ out.textContent='Đang nghe… hãy nói câu tiếng Trung.';
+ rec.onresult=e=>out.textContent='Nhận dạng: '+e.results[0][0].transcript;
+ rec.onerror=()=>out.textContent='Không nhận được giọng nói. Hãy kiểm tra quyền micro và thử lại.';
+ rec.start();
+}
+let writingCtx=null,writingCanvas=null,writingDown=false;
+function initWritingCanvas(){
+ writingCanvas=document.getElementById('writeCanvas');if(!writingCanvas)return;
+ writingCtx=writingCanvas.getContext('2d');writingCtx.lineWidth=9;writingCtx.lineCap='round';writingCtx.lineJoin='round';writingCtx.strokeStyle='#6f5b55';
+ const pos=e=>{const r=writingCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*writingCanvas.width/r.width,y:(e.clientY-r.top)*writingCanvas.height/r.height};};
+ writingCanvas.onpointerdown=e=>{writingDown=true;writingCanvas.setPointerCapture(e.pointerId);const p=pos(e);writingCtx.beginPath();writingCtx.moveTo(p.x,p.y);};
+ writingCanvas.onpointermove=e=>{if(!writingDown)return;const p=pos(e);writingCtx.lineTo(p.x,p.y);writingCtx.stroke();};
+ writingCanvas.onpointerup=()=>writingDown=false;writingCanvas.onpointercancel=()=>writingDown=false;
+}
+function clearWriting(){if(writingCtx&&writingCanvas)writingCtx.clearRect(0,0,writingCanvas.width,writingCanvas.height);}
+function downloadWriting(){if(!writingCanvas)return;const a=document.createElement('a');a.download='anh-duong-bai-viet.png';a.href=writingCanvas.toDataURL('image/png');a.click();}
+function openStudyTab(tab){currentStudyTab=tab;renderStudy();}
+document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.onclick=()=>openStudyTab(b.dataset.tab));
+document.getElementById('studySystem').onchange=()=>{system=document.getElementById('studySystem').value==='new'?'new':'old';};
+document.getElementById('studyLevel').onchange=()=>{activeLesson.level=+document.getElementById('studyLevel').value;renderStudy();};
+document.getElementById('vocabSystem').onchange=()=>{vocabSystem=document.getElementById('vocabSystem').value;loadVocabulary();};
+document.getElementById('vocabRange').onchange=()=>{vocabRange=document.getElementById('vocabRange').value;loadVocabulary();};
+document.getElementById('topicFilter').onchange=renderVocab;
+document.getElementById('wordSearch').oninput=renderVocab;
+document.getElementById('wordType').onchange=renderVocab;
+document.getElementById('radSearch').oninput=renderRadicals;
+function updateStats(){
+ let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.min(100,Math.round(a.length/2500*100));
+ document.getElementById('learnedCount').textContent=a.length;
+ document.getElementById('lessonCount').textContent=d.length;
+ document.getElementById('savedCount').textContent=n.length;
+ document.getElementById('quizBest').textContent=get('bestScore',null)===null?'—':get('bestScore')+'/5';
+ document.getElementById('overallProgress').style.width=p+'%';
+ document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length} từ. Tiến độ tính theo mốc tham khảo 2.500 từ HSK 2.0 đến HSK 5.`;
+}
+renderCourse();renderVocab();renderGrammar();renderRadicals();renderFlash();updateStats();loadVocabulary();
+
+</script>
+</body>
+</html>

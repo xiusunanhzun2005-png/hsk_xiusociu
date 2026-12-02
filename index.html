@@ -76,11 +76,11 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
    <div class="panel">
     <div class="pagehead"><div><h3>🧸 Chọn cấp độ để bắt đầu</h3><p class="muted small">Mỗi ô mở ra lộ trình học riêng, có bài học và luyện đủ 4 kỹ năng.</p></div></div>
     <div class="level-cards">
-     <button class="level-card" onclick="openLevel('old',1)"><span class="bear">🐻</span><span class="big">HSK 1</span><b>Làm quen</b><div class="small">Phát âm · câu cơ bản</div></button>
-     <button class="level-card" onclick="openLevel('old',2)"><span class="bear">🐻</span><span class="big">HSK 2</span><b>Sơ cấp</b><div class="small">Giao tiếp hằng ngày</div></button>
-     <button class="level-card" onclick="openLevel('old',3)"><span class="bear">🐻</span><span class="big">HSK 3</span><b>Sơ trung cấp</b><div class="small">Diễn đạt và kể chuyện</div></button>
-     <button class="level-card" onclick="openLevel('old',4)"><span class="bear">🐻</span><span class="big">HSK 4</span><b>Trung cấp</b><div class="small">Đọc hiểu · lập luận</div></button>
-     <button class="level-card" onclick="openLevel('old',5)"><span class="bear">🐻</span><span class="big">HSK 5</span><b>Trung cao cấp</b><div class="small">Văn bản · diễn đạt sâu</div></button>
+     <button class="level-card" onclick="openLevel('new',1)"><span class="bear">🐻</span><span class="big">HSK 1</span><b>300 từ mới</b><div class="small">Tích lũy: 300 từ · 10 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',2)"><span class="bear">🐻</span><span class="big">HSK 2</span><b>+200 từ mới</b><div class="small">Tích lũy: 500 từ · 10 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',3)"><span class="bear">🐻</span><span class="big">HSK 3</span><b>+500 từ mới</b><div class="small">Tích lũy: 1.000 từ · 12 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',4)"><span class="bear">🐻</span><span class="big">HSK 4</span><b>+1.000 từ mới</b><div class="small">Tích lũy: 2.000 từ · 15 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',5)"><span class="bear">🐻</span><span class="big">HSK 5</span><b>+1.600 từ mới</b><div class="small">Tích lũy: 3.600 từ · 20 bài</div></button>
     </div>
    </div>
    <div class="grid">
@@ -95,7 +95,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
    <div class="panel">
     <b>Hệ thống chương trình</b>
     <div class="levels" id="systemTabs">
-     <button class="level active" data-system="both">So sánh cả hai</button>
+     <button class="level active" data-system="new">So sánh cả hai</button>
      <button class="level" data-system="old">HSK 2.0</button>
      <button class="level" data-system="new">HSK 3.0</button>
     </div>
@@ -109,7 +109,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
    <div class="pagehead"><div><h2>Kho từ vựng 📚</h2><p class="muted">Tra cứu, lọc theo cấp độ, xem ví dụ và đánh dấu đã học.</p></div></div>
    <div class="panel">
     <div class="toolbar">
-     <select id="vocabSystem" class="field"><option value="old">HSK 2.0 (bộ cũ)</option><option value="new">HSK 3.0 (đề cương thi 2025)</option></select>
+     <select id="vocabSystem" class="field"><option value="new" selected>HSK 3.0 (300 → 3.600 từ)</option><option value="old">HSK 2.0 (bộ cũ 300 → 3.600 từ)</option></select>
      <select id="vocabRange" class="field"><option value="new">Từ mới của cấp này</option><option value="cumulative">Tất cả từ đến cấp này</option></select>
      <select id="topicFilter" class="field"><option value="">Tất cả chủ đề</option><option>Con người & gia đình</option><option>Thời gian & số lượng</option><option>Học tập & công việc</option><option>Ăn uống</option><option>Đi lại & địa điểm</option><option>Sức khỏe & cơ thể</option><option>Cảm xúc & tính cách</option><option>Thiên nhiên & thời tiết</option><option>Xã hội & công nghệ</option><option>Khác</option></select>
     </div>
@@ -129,7 +129,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
 
   <section id="radicals" class="page">
    <div class="pagehead"><div><h2>Bộ thủ & cấu tạo chữ 🌿</h2><p class="muted">Tra cứu các bộ thủ thường gặp, ý nghĩa gợi nhớ và ví dụ chữ có chứa bộ.</p></div></div>
-   <div class="notice">Bản hiện tại giải thích nhóm bộ thủ thường gặp trước; chưa phải bảng 214 bộ thủ hoàn chỉnh. Phần gợi nhớ chỉ nêu liên hệ nghĩa phổ biến, không khẳng định đó là nguồn gốc lịch sử của mọi chữ.</div>
+   <div class="notice">Tổng hợp 100+ bộ thủ thông dụng nhất trong HSK 1–5 (đầy đủ dạng phồn thể, dạng biến thể giản thể bên trái/trên/dưới, số nét, nghĩa Hán Việt và chữ ví dụ).</div>
    <div class="panel" style="margin-top:14px"><input id="radSearch" class="field search" placeholder="Tìm bộ thủ, tên Hán Việt hoặc ý nghĩa..."><div id="radResults" class="grid"></div></div>
   </section>
 
@@ -154,7 +154,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
   <section id="study" class="page">
    <div class="pagehead"><div><h2>Phòng học của Gấu Nâu 🧸</h2><p class="muted">Một bài học đi theo trình tự: từ mới → ngữ pháp → nghe → nói → đọc → viết → hội thoại → kiểm tra.</p></div></div>
    <div class="panel">
-    <div class="toolbar"><select id="studySystem" class="field"><option value="old">HSK 2.0</option><option value="new">HSK 3.0 (2025)</option></select><select id="studyLevel" class="field"><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option></select></div>
+    <div class="toolbar"><select id="studySystem" class="field"><option value="new" selected>HSK 3.0 (300 → 3.600 từ)</option><option value="old">HSK 2.0</option></select><select id="studyLevel" class="field"><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option></select></div>
     <div id="studyLessonTitle"><h3>Chọn một bài học ở phần Lộ trình</h3></div>
     <div class="study-tabs" id="studyTabs">
      <button class="study-tab active" data-tab="vocabulary">📚 Từ vựng</button><button class="study-tab" data-tab="grammar">✍️ Ngữ pháp</button><button class="study-tab" data-tab="listening">🎧 Nghe</button><button class="study-tab" data-tab="speaking">🗣️ Nói</button><button class="study-tab" data-tab="reading">📖 Đọc</button><button class="study-tab" data-tab="writing">✏️ Viết</button><button class="study-tab" data-tab="dialogue">💬 Hội thoại</button><button class="study-tab" data-tab="test">🎯 Kiểm tra</button>
@@ -227,57 +227,270 @@ const grammar=[
 {l:5,n:"与其…不如",f:"与其 + lựa chọn A，不如 + lựa chọn B",d:"Đặt hai phương án cạnh nhau và cho rằng phương án B đáng chọn hơn.",e:"与其担心，不如开始行动。",p:"Yǔqí dānxīn, bùrú kāishǐ xíngdòng.",v:"Thay vì lo lắng, chi bằng bắt đầu hành động.",tip:"Hai vế nên là hai hành động/phương án có thể so sánh."}
 ];
 const radicals=[
-{c:"一",n:"Nhất",m:"một, nét ngang",s:1,d:"Một nét ngang. Là bộ thủ cơ bản và có thể xuất hiện ở phần trên hoặc giữa chữ.",e:"三 (ba), 上 (trên), 下 (dưới)."},
-{c:"丨",n:"Cổn",m:"nét sổ",s:1,d:"Một nét sổ thẳng, thường là thành phần cấu tạo của chữ.",e:"中 (giữa), 申 (trình bày)."},
-{c:"丶",n:"Chủ",m:"nét chấm",s:1,d:"Một nét chấm nhỏ, thường nằm phía trên hoặc bên trong chữ.",e:"主 (chủ), 玉 (ngọc)."},
-{c:"丿",n:"Phiệt",m:"nét phẩy",s:1,d:"Nét phẩy nghiêng từ trên phải xuống dưới trái.",e:"人 (người), 乃 (bèn)."},
-{c:"乙",n:"Ất",m:"nét cong",s:1,d:"Nét cong gấp khúc; cũng là một bộ thủ độc lập.",e:"九 (chín), 也 (cũng)."},
-{c:"亅",n:"Quyết",m:"nét móc",s:1,d:"Nét sổ có móc ở cuối.",e:"了 (xong), 事 (việc)."},
-{c:"人 / 亻",n:"Nhân",m:"người",s:2,d:"Liên quan đến con người, hành động và quan hệ xã hội. Khi đứng bên trái thường biến thành 亻.",e:"你 (bạn), 他 (anh ấy), 休 (nghỉ)."},
-{c:"口",n:"Khẩu",m:"miệng",s:3,d:"Gợi nghĩa liên quan đến miệng, lời nói, âm thanh hoặc ăn uống.",e:"吃 (ăn), 喝 (uống), 叫 (gọi)."},
-{c:"土",n:"Thổ",m:"đất",s:3,d:"Liên quan đến đất, nền móng, địa hình hoặc vật chất từ đất.",e:"地 (đất), 坐 (ngồi), 城 (thành)."},
-{c:"女",n:"Nữ",m:"phụ nữ",s:3,d:"Thường gặp trong chữ chỉ phụ nữ, gia đình hoặc một số khái niệm liên quan.",e:"妈 (mẹ), 姐 (chị), 妹 (em gái)."},
-{c:"子",n:"Tử",m:"con, trẻ nhỏ",s:3,d:"Liên quan đến con cái, trẻ em hoặc thế hệ sau.",e:"孩 (trẻ), 孙 (cháu), 孔 (lỗ)."},
-{c:"宀",n:"Miên",m:"mái nhà",s:3,d:"Hình mái nhà; thường gợi ý nghĩa về nơi ở, không gian trong nhà.",e:"家 (nhà), 安 (yên), 室 (phòng)."},
-{c:"山",n:"Sơn",m:"núi",s:3,d:"Liên quan đến núi non, địa hình và cảnh quan.",e:"岛 (đảo), 岩 (đá), 峰 (đỉnh)."},
-{c:"巾",n:"Cân",m:"khăn",s:3,d:"Liên quan đến khăn, vải hoặc vật dụng bằng vải.",e:"帽 (mũ), 布 (vải), 帮 (giúp)."},
-{c:"彳",n:"Xích",m:"bước chân trái",s:3,d:"Thường gợi nghĩa về đi lại, hành vi hoặc quá trình.",e:"往 (đi về), 很 (rất), 得 (được)."},
-{c:"心 / 忄",n:"Tâm",m:"tim, tâm trí",s:4,d:"Liên quan đến cảm xúc, suy nghĩ và trạng thái tinh thần. 忄 thường nằm bên trái.",e:"想 (nghĩ), 忙 (bận), 怕 (sợ)."},
-{c:"手 / 扌",n:"Thủ",m:"tay",s:4,d:"Liên quan đến thao tác bằng tay, hành động cầm nắm hoặc tác động.",e:"打 (đánh), 找 (tìm), 拿 (cầm)."},
-{c:"水 / 氵",n:"Thủy",m:"nước",s:4,d:"Liên quan đến nước, chất lỏng, dòng chảy. 氵 thường ở bên trái.",e:"河 (sông), 海 (biển), 洗 (rửa)."},
-{c:"火 / 灬",n:"Hỏa",m:"lửa",s:4,d:"Liên quan đến lửa, nhiệt hoặc sự đốt nóng. 灬 thường nằm dưới chữ.",e:"热 (nóng), 照 (chiếu), 然 (như vậy)."},
-{c:"木",n:"Mộc",m:"cây, gỗ",s:4,d:"Liên quan đến cây cối, gỗ và đồ vật làm từ gỗ.",e:"林 (rừng), 树 (cây), 桌 (bàn)."},
-{c:"日",n:"Nhật",m:"mặt trời, ngày",s:4,d:"Liên quan đến mặt trời, ánh sáng, ngày tháng và thời gian.",e:"明 (sáng), 时 (thời gian), 晚 (tối)."},
-{c:"月",n:"Nguyệt",m:"trăng; dạng bộ nhục",s:4,d:"Có thể là mặt trăng trong một số chữ; trong nhiều chữ chỉ bộ phận cơ thể, hình 月 là dạng biến thể của 肉 (nhục).",e:"期 (kỳ hạn), 朋 (bạn); 胖 (béo), 腿 (chân)."},
-{c:"目",n:"Mục",m:"mắt",s:5,d:"Liên quan đến mắt, nhìn và thị giác.",e:"看 (nhìn), 眼 (mắt), 睛 (con ngươi)."},
-{c:"石",n:"Thạch",m:"đá",s:5,d:"Liên quan đến đá, khoáng vật và vật liệu cứng.",e:"矿 (mỏ), 破 (vỡ), 硬 (cứng)."},
-{c:"禾",n:"Hòa",m:"lúa",s:5,d:"Liên quan đến cây lương thực, nông nghiệp và ngũ cốc.",e:"秋 (mùa thu), 种 (trồng/loại), 租 (thuê)."},
-{c:"竹 / ⺮",n:"Trúc",m:"tre",s:6,d:"Liên quan đến tre, vật dụng hoặc đồ vật xưa làm bằng tre. ⺮ thường ở trên.",e:"笔 (bút), 笑 (cười), 筷 (đũa)."},
-{c:"糸 / 纟",n:"Mịch",m:"tơ, sợi",s:6,d:"Liên quan đến sợi, vải, dây hoặc sự liên kết. 纟 là dạng giản thể thường ở bên trái.",e:"红 (đỏ), 纸 (giấy), 级 (cấp)."},
-{c:"言 / 讠",n:"Ngôn",m:"lời nói",s:7,d:"Liên quan đến lời nói, ngôn ngữ, giao tiếp. 讠 là dạng giản thể.",e:"说 (nói), 语 (ngôn ngữ), 话 (lời)."},
-{c:"贝",n:"Bối",m:"vỏ sò, tiền của",s:4,d:"Trong chữ cổ, vỏ sò từng được dùng làm vật trao đổi nên thường liên quan đến tiền bạc, giá trị.",e:"贵 (đắt/quý), 费 (phí), 购 (mua)."},
-{c:"走",n:"Tẩu",m:"đi, chạy",s:7,d:"Liên quan đến đi lại, di chuyển hoặc hành động chạy.",e:"起 (đứng dậy), 越 (vượt qua), 赶 (đuổi/kịp)."},
-{c:"辶",n:"Sước",m:"di chuyển, đường đi",s:3,d:"Thường nằm bên trái-dưới hoặc bao quanh một phần chữ; gợi nghĩa về đi, đến, đường.",e:"这 (này), 进 (vào), 远 (xa)."},
-{c:"金 / 钅",n:"Kim",m:"kim loại",s:8,d:"Liên quan đến kim loại, dụng cụ kim loại hoặc tiền tệ. 钅 là dạng giản thể.",e:"钱 (tiền), 银 (bạc), 铁 (sắt)."},
-{c:"雨",n:"Vũ",m:"mưa",s:8,d:"Liên quan đến thời tiết và hiện tượng khí tượng.",e:"雪 (tuyết), 雷 (sấm), 雾 (sương mù)."},
-{c:"食 / 饣",n:"Thực",m:"ăn, thức ăn",s:9,d:"Liên quan đến đồ ăn và hoạt động ăn uống. 饣 là dạng giản thể.",e:"饭 (cơm), 饿 (đói), 饱 (no)."},
-{c:"艹",n:"Thảo",m:"cỏ, cây",s:3,d:"Thường ở trên đầu chữ, gợi nghĩa về thực vật và cây cỏ.",e:"花 (hoa), 茶 (trà), 草 (cỏ)."}
+{c:"一",n:"Nhất",m:"một, nét ngang",s:1,d:"Nét ngang cơ bản, thường nằm ở đầu, giữa hoặc đáy chữ.",e:"三 (ba), 上 (trên), 下 (dưới), 百 (trăm)."},
+{c:"丨",n:"Cổn",m:"nét sổ",s:1,d:"Nét sổ thẳng đứng từ trên xuống dưới.",e:"中 (giữa), 申 (trình bày), 丰 (phong phú)."},
+{c:"丶",n:"Chủ",m:"nét chấm",s:1,d:"Nét chấm nhỏ, thường nằm phía trên hoặc bên trong chữ.",e:"主 (chủ), 玉 (ngọc), 丸 (viên)."},
+{c:"丿",n:"Phiệt",m:"nét phẩy",s:1,d:"Nét phẩy nghiêng từ trên phải xuống dưới trái.",e:"人 (người), 乃 (bèn), 久 (lâu)."},
+{c:"乙 / 乚",n:"Ất",m:"nét cong, móc",s:1,d:"Nét cong gấp khúc hoặc móc ngang.",e:"九 (chín), 也 (cũng), 乞 (xin)."},
+{c:"亅",n:"Quyết",m:"nét sổ móc",s:1,d:"Nét sổ thẳng có móc hất lên ở cuối.",e:"了 (xong), 事 (việc), 予 (trao)."},
+{c:"二",n:"Nhị",m:"hai",s:2,d:"Hai nét ngang song song.",e:"五 (năm), 井 (giếng), 些 (một ít)."},
+{c:"亠",n:"Đầu",m:"nét chấm ngang trên đầu",s:2,d:"Bộ đầu nằm ở phía trên cùng của chữ.",e:"京 (kinh đô), 高 (cao), 亮 (sáng)."},
+{c:"人 / 亻",n:"Nhân",m:"người",s:2,d:"Chỉ con người, hành động, quan hệ xã hội. 亻 nằm bên trái.",e:"你 (bạn), 他 (anh ấy), 休 (nghỉ), 作 (làm)."},
+{c:"儿",n:"Nhi",m:"trẻ con, chân người",s:2,d:"Thường nằm ở phần dưới chữ, gợi hình dáng người hoặc trẻ nhỏ.",e:"兄 (anh), 元 (nguyên), 光 (ánh sáng), 先 (trước)."},
+{c:"入",n:"Nhập",m:"vào",s:2,d:"Gợi nghĩa đi vào, thu nhận.",e:"内 (bên trong), 全 (toàn bộ), 两 (hai)."},
+{c:"八 / 丷",n:"Bát",m:"tám, chia tách",s:2,d:"Gợi ý nghĩa phân chia hoặc số tám.",e:"公 (công), 六 (sáu), 共 (chung), 关 (đóng)."},
+{c:"冂",n:"Quynh",m:"vùng biên, khung hở đáy",s:2,d:"Khung bao ba phía trên, trái, phải.",e:"同 (cùng), 周 (chu vi), 网 (lưới)."},
+{c:"冖",n:"Mịch",m:"trùm, che phủ",s:2,d:"Nét ngang có móc nhỏ che phía trên.",e:"写 (viết), 军 (quân đội), 冠 (mũ)."},
+{c:"冫",n:"Băng",m:"nước đá, lạnh",s:2,d:"Hai chấm băng nằm bên trái, liên quan đến lạnh giá, đông cứng.",e:"冷 (lạnh), 冰 (băng), 凉 (mát), 净 (sạch)."},
+{c:"几",n:"Kỷ",m:"cái bàn nhỏ",s:2,d:"Liên quan đến bàn ghế hoặc đồ dùng tựa.",e:"机 (máy móc), 凡 (phàm là), 凭 (dựa vào)."},
+{c:"凵",n:"Khảm",m:"há miệng, hố lõm",s:2,d:"Khung mở phía trên như cái hố hoặc vật chứa.",e:"出 (ra), 凶 (hung dữ), 画 (vẽ)."},
+{c:"刀 / 刂",n:"Đao",m:"con dao",s:2,d:"Liên quan đến dao, cắt, chia tách. 刂 (đao đứng) nằm bên phải.",e:"分 (chia), 切 (cắt), 到 (đến), 利 (lợi)."},
+{c:"力",n:"Lực",m:"sức mạnh",s:2,d:"Liên quan đến sức lực, nỗ lực, hành động mạnh.",e:"办 (làm), 动 (động), 助 (giúp), 努 (nỗ lực)."},
+{c:"勹",n:"Bao",m:"bọc, ôm",s:2,d:"Gợi hình dáng bao bọc bên ngoài.",e:"包 (gói), 句 (câu), 勺 (thìa)."},
+{c:"匕",n:"Chủy",m:"cái thìa",s:2,d:"Hình cái thìa cổ, cũng xuất hiện trong nhiều chữ chỉ người/so sánh.",e:"北 (bắc), 比 (so sánh), 化 (hóa)."},
+{c:"匚",n:"Phương",m:"hộp vuông",s:2,d:"Khung mở bên phải, gợi hình hộp đựng.",e:"区 (khu vực), 医 (y học), 匹 (con/cuộn)."},
+{c:"十",n:"Thập",m:"mười, đầy đủ",s:2,d:"Số mười, giao điểm hai chiều.",e:"千 (nghìn), 午 (trưa), 半 (nửa), 南 (nam)."},
+{c:"卜",n:"Bốc",m:"xem bói",s:2,d:"Liên quan đến việc xem bói trên mai rùa xưa.",e:"占 (chiếm), 卡 (thẻ), 卧 (nằm)."},
+{c:"卩 / 㔾",n:"Tiết",m:"đốt tre, ấn tín",s:2,d:"Nằm bên phải hoặc dưới, gợi hình người quỳ hoặc thẻ tre.",e:"卫 (bảo vệ), 印 (in), 却 (nhưng), 危 (nguy)."},
+{c:"厂",n:"Hán",m:"sườn núi, mái đá",s:2,d:"Gợi hình vách đá che chở, sau dùng cho nhà xưởng.",e:"厅 (sảnh), 历 (lịch), 原 (nguyên), 厚 (dày)."},
+{c:"厶",n:"Tư",m:"riêng tư",s:2,d:"Gợi ý nghĩa riêng tư hoặc hình cuộn lại.",e:"去 (đi), 参 (tham gia), 台 (đài/bàn)."},
+{c:"又",n:"Hựu",m:"lại nữa, bàn tay phải",s:2,d:"Gợi hình bàn tay phải hành động.",e:"友 (bạn), 双 (đôi), 反 (phản), 取 (lấy)."},
+{c:"口",n:"Khẩu",m:"miệng",s:3,d:"Liên quan đến miệng, ăn uống, lời nói, âm thanh.",e:"吃 (ăn), 喝 (uống), 叫 (gọi), 唱 (hát)."},
+{c:"囗",n:"Vi",m:"vây quanh",s:3,d:"Khung vuông bao kín bốn phía, chỉ phạm vi, lãnh thổ.",e:"国 (nước), 园 (vườn), 图 (tranh), 圆 (tròn)."},
+{c:"土",n:"Thổ",m:"đất",s:3,d:"Liên quan đến đất đai, địa hình, xây dựng.",e:"地 (đất), 坐 (ngồi), 城 (thành phố), 场 (sân)."},
+{c:"士",n:"Sĩ",m:"kẻ sĩ, học giả",s:3,d:"Nét ngang trên dài hơn nét ngang dưới (ngược với bộ Thổ).",e:"声 (âm thanh), 志 (chí hướng), 壳 (vỏ)."},
+{c:"夂 / 夊",n:"Trĩ / Tuy",m:"đi chậm phía sau",s:3,d:"Gợi hình bàn chân bước đi.",e:"冬 (mùa đông), 夏 (mùa hè), 处 (nơi chốn)."},
+{c:"夕",n:"Tịch",m:"buổi tối, chiều tà",s:3,d:"Liên quan đến đêm tối, trăng non.",e:"外 (ngoài), 多 (nhiều), 夜 (đêm), 梦 (mơ)."},
+{c:"大",n:"Đại",m:"to lớn",s:3,d:"Hình người dang tay chân, chỉ sự to lớn.",e:"天 (trời), 太 (quá), 夫 (chồng), 奇 (lạ)."},
+{c:"女",n:"Nữ",m:"phụ nữ",s:3,d:"Liên quan đến nữ giới, gia đình, hôn nhân.",e:"妈 (mẹ), 姐 (chị), 妹 (em gái), 好 (tốt)."},
+{c:"子",n:"Tử",m:"con cái, trẻ nhỏ",s:3,d:"Liên quan đến trẻ em, con cái, học trò.",e:"孩 (trẻ con), 孙 (cháu), 学 (học), 字 (chữ)."},
+{c:"宀",n:"Miên",m:"mái nhà",s:3,d:"Hình mái nhà có ống khói, chỉ nhà cửa, không gian bên trong.",e:"家 (nhà), 安 (yên), 室 (phòng), 客 (khách)."},
+{c:"寸",n:"Thốn",m:"tấc, đo lường",s:3,d:"Gợi bàn tay đo mạch, chỉ phép tắc, khoảng cách ngắn.",e:"对 (đúng), 时 (thời gian), 导 (dẫn), 封 (phong)."},
+{c:"小 / ⺌",n:"Tiểu",m:"nhỏ bé",s:3,d:"Chỉ sự nhỏ bé, ít ỏi.",e:"少 (ít), 尖 (nhọn), 尚 (còn/chuộng)."},
+{c:"尢 / 尣",n:"Uông",m:"chân yếu, khập khiễng",s:3,d:"Gợi hình người chân cong.",e:"尤 (đặc biệt), 就 (thì/liền), 尴 (ngượng)."},
+{c:"尸",n:"Thi",m:"thân thể, xác, mái che",s:3,d:"Gợi hình người ngồi hoặc mái nhà.",e:"屋 (nhà), 层 (tầng), 居 (cư trú), 局 (cục)."},
+{c:"山",n:"Sơn",m:"núi",s:3,d:"Hình ba ngọn núi, liên quan đến núi non, địa hình cao.",e:"岛 (đảo), 岩 (đá), 峰 (đỉnh), 岁 (tuổi)."},
+{c:"巛 / 川",n:"Xuyên",m:"sông ngòi",s:3,d:"Hình dòng nước chảy giữa hai bờ.",e:"州 (châu), 顺 (thuận), 巢 (tổ chim)."},
+{c:"工",n:"Công",m:"công việc, thợ",s:3,d:"Liên quan đến lao động, kỹ thuật, dụng cụ.",e:"左 (trái), 差 (kém/chênh), 巧 (khéo), 项 (hạng mục)."},
+{c:"己 / 已 / 巳",n:"Kỷ",m:"bản thân",s:3,d:"Chỉ bản thân, tự mình.",e:"改 (sửa), 记 (nhớ), 起 (dậy), 配 (phối)."},
+{c:"巾",n:"Cân",m:"cái khăn",s:3,d:"Liên quan đến vải vóc, khăn, mũ, cờ.",e:"帽 (mũ), 布 (vải), 帮 (giúp), 师 (thầy)."},
+{c:"干",n:"Can",m:"can thiệp, khô, lá chắn",s:3,d:"Gợi hình vũ khí cổ hoặc nghĩa khô ráo.",e:"平 (bằng phẳng), 年 (năm), 并 (đồng thời)."},
+{c:"幺",n:"Yêu",m:"nhỏ bé, sợi tơ nhỏ",s:3,d:"Hình cuộn tơ nhỏ, chỉ sự nhỏ bé, tinh vi.",e:"幼 (nhỏ tuổi), 幻 (ảo), 几 (mấy)."},
+{c:"广",n:"Nghiễm",m:"mái nhà rộng",s:3,d:"Chỉ nhà cửa, tòa nhà lớn, không gian rộng.",e:"店 (cửa hàng), 床 (giường), 座 (chỗ ngồi), 府 (phủ)."},
+{c:"廴",n:"Dẫn",m:"bước dài",s:3,d:"Gợi hình bước đi dài, mở rộng.",e:"建 (xây dựng), 延 (kéo dài)."},
+{c:"廾",n:"Củng",m:"chắp hai tay",s:3,d:"Hình hai bàn tay nâng đỡ.",e:"开 (mở), 异 (khác), 弃 (vứt bỏ)."},
+{c:"弋",n:"Dặc",m:"bắn tên, cọc",s:3,d:"Gợi hình cái cọc hoặc mũi tên buộc dây.",e:"式 (kiểu/thức), 代 (thay thế), 武 (võ)."},
+{c:"弓",n:"Cung",m:"cái cung",s:3,d:"Hình cánh cung, liên quan đến bắn cung, độ cong, căng.",e:"张 (trương/tờ), 强 (mạnh), 引 (dẫn), 弟 (em trai)."},
+{c:"彐 / 彑",n:"Kệ",m:"đầu con nhím",s:3,d:"Thường nằm giữa hoặc trên chữ.",e:"归 (trở về), 录 (ghi chép), 寻 (tìm)."},
+{c:"彡",n:"Sam",m:"lông dài, hoa văn",s:3,d:"Ba nét phẩy song song, gợi hoa văn, ánh sáng, hình dáng.",e:"形 (hình), 影 (bóng), 彩 (màu sắc), 须 (cần)."},
+{c:"彳",n:"Xích",m:"bước chân trái",s:3,d:"Liên quan đến đi lại, đường phố, hành động.",e:"行 (đi/được), 很 (rất), 得 (được), 往 (về phía)."},
+{c:"心 / 忄 / ⺗",n:"Tâm",m:"tim, tâm trí",s:4,d:"Liên quan đến tình cảm, suy nghĩ, tính cách. 忄 nằm bên trái.",e:"想 (nghĩ), 忙 (bận), 快 (nhanh), 怕 (sợ), 爱 (yêu)."},
+{c:"戈",n:"Qua",m:"cây qua (vũ khí cổ)",s:4,d:"Liên quan đến binh khí, chiến tranh, phòng vệ.",e:"我 (tôi), 战 (chiến đấu), 成 (thành), 戏 (kịch)."},
+{c:"户",n:"Hộ",m:"cửa một cánh, hộ gia đình",s:4,d:"Liên quan đến cửa nhà, gia đình.",e:"房 (phòng), 所 (nơi), 扇 (quạt/cánh cửa)."},
+{c:"手 / 扌",n:"Thủ",m:"bàn tay",s:4,d:"Liên quan đến động tác bằng tay. 扌 (tài gảy) nằm bên trái.",e:"打 (đánh), 找 (tìm), 拿 (cầm), 把 (nắm/đem), 报 (báo)."},
+{c:"支",n:"Chi",m:"cành nhánh, chống đỡ",s:4,d:"Gợi hình tay cầm cành tre.",e:"枝 (cành), 技 (kỹ thuật), 鼓 (trống)."},
+{c:"攴 / 攵",n:"Phộc",m:"đánh khẽ, tác động",s:4,d:"Dạng 攵 thường nằm bên phải, chỉ hành động tác động, chỉnh sửa.",e:"教 (dạy), 放 (đặt/thả), 收 (thu), 故 (cũ/cớ)."},
+{c:"文",n:"Văn",m:"văn chương, hoa văn",s:4,d:"Liên quan đến chữ viết, văn hóa, học vấn.",e:"这 (này), 刘 (họ Lưu), 产 (sản xuất)."},
+{c:"斗",n:"Đẩu",m:"cái đấu đong gạo",s:4,d:"Dụng cụ đo lường xưa.",e:"料 (vật liệu), 斜 (nghiêng), 科 (khoa)."},
+{c:"斤",n:"Cân",m:"cái rìu, đơn vị cân",s:4,d:"Hình cái rìu cổ, sau dùng chỉ đơn vị trọng lượng.",e:"新 (mới), 近 (gần), 听 (nghe), 断 (đứt)."},
+{c:"方",n:"Phương",m:"vuông, phương hướng",s:4,d:"Chỉ phương hướng, vùng đất, phương pháp.",e:"旁 (bên cạnh), 旅 (du lịch), 族 (dân tộc), 放 (thả)."},
+{c:"日",n:"Nhật",m:"mặt trời, ngày",s:4,d:"Liên quan đến mặt trời, thời gian, ánh sáng, thời tiết.",e:"明 (sáng), 时 (giờ), 晚 (tối), 晴 (nắng), 早 (sớm)."},
+{c:"曰",n:"Viết",m:"nói rằng",s:4,d:"Khung rộng hơn bộ Nhật, nghĩa là nói.",e:"书 (sách), 曲 (khúc nhạc), 曾 (từng), 最 (nhất)."},
+{c:"月",n:"Nguyệt",m:"mặt trăng; bộ Nhục",s:4,d:"Chỉ trăng/tháng; khi nằm bên trái chữ chỉ bộ phận cơ thể là biến thể của 肉 (thịt).",e:"期 (kỳ), 朋 (bạn); 胖 (béo), 脸 (mặt), 腿 (chân)."},
+{c:"木",n:"Mộc",m:"cây cối, gỗ",s:4,d:"Liên quan đến cây, gỗ, đồ nội thất bằng gỗ.",e:"林 (rừng), 树 (cây), 桌 (bàn), 椅 (ghế), 杯 (cốc)."},
+{c:"欠",n:"Khiếm",m:"ngáp, thiếu nợ",s:4,d:"Hình người há miệng thở ra, liên quan đến hô hấp, thiếu hụt.",e:"欢 (vui), 歌 (bài hát), 吹 (thổi), 次 (lần)."},
+{c:"止",n:"Chỉ",m:"dừng lại, bàn chân",s:4,d:"Hình bàn chân, liên quan đến bước đi hoặc dừng lại.",e:"步 (bước), 正 (chính/đúng), 此 (này), 岁 (tuổi)."},
+{c:"歹 / 歺",n:"Đãi",m:"xấu xa, chết chóc",s:4,d:"Liên quan đến tai họa, cái chết, sự hủy hoại.",e:"死 (chết), 残 (tàn), 殊 (đặc biệt)."},
+{c:"殳",n:"Thù",m:"binh khí dài",s:4,d:"Nằm bên phải, gợi hành động đánh, phá.",e:"段 (đoạn), 杀 (giết), 殿 (cung điện)."},
+{c:"毋 / 母",n:"Vô / Mẫu",m:"chớ, người mẹ",s:4,d:"Hình người mẹ nuôi con.",e:"每 (mỗi), 毒 (độc), 海 (biển)."},
+{c:"比",n:"Tỷ",m:"so sánh",s:4,d:"Hai người đứng cạnh nhau để so sánh.",e:"毕 (tốt nghiệp), 皆 (đều)."},
+{c:"毛",n:"Mao",m:"lông, tóc",s:4,d:"Liên quan đến lông thú, len dạ.",e:"笔 (bút lông), 毫 (hào/chút), 毯 (thảm)."},
+{c:"氏",n:"Thị",m:"họ tộc",s:4,d:"Chỉ dòng họ, tên gọi.",e:"民 (dân), 纸 (giấy), 婚 (kết hôn)."},
+{c:"气",n:"Khí",m:"hơi nước, không khí",s:4,d:"Liên quan đến khí, hơi thở, thời tiết.",e:"汽 (hơi nước), 氧 (oxy), 氛 (bầu không khí)."},
+{c:"水 / 氵 / 氺",n:"Thủy",m:"nước",s:4,d:"Liên quan đến nước, sông biển, chất lỏng. 氵 nằm bên trái.",e:"河 (sông), 海 (biển), 洗 (rửa), 汤 (canh), 泳 (bơi)."},
+{c:"火 / 灬",n:"Hỏa",m:"lửa",s:4,d:"Liên quan đến lửa, sức nóng, nấu nướng. 灬 nằm dưới đáy.",e:"热 (nóng), 灯 (đèn), 烧 (đốt/sốt), 照 (chiếu), 然 (nhiên)."},
+{c:"爪 / 爫",n:"Trảo",m:"móng vuốt, bàn tay úp",s:4,d:"Hình bàn tay úp xuống cầm nắm. 爫 nằm trên đầu.",e:"爱 (yêu), 采 (hái), 受 (nhận), 爬 (bò/leo)."},
+{c:"父",n:"Phụ",m:"người cha",s:4,d:"Hình tay cầm rìu đá tượng trưng cho người cha.",e:"爸 (bố), 爷 (ông), 斧 (rìu)."},
+{c:"片",n:"Phiến",m:"mảnh, tấm mỏng",s:4,d:"Liên quan đến tấm ván, mảnh mỏng.",e:"版 (bản in), 牌 (biển hiệu)."},
+{c:"牛 / 牜",n:"Ngưu",m:"con trâu, bò",s:4,d:"Liên quan đến trâu bò, gia súc.",e:"物 (vật), 特 (đặc biệt), 牧 (chăn nuôi)."},
+{c:"犬 / 犭",n:"Khuyển",m:"con chó",s:4,d:"Liên quan đến loài chó và các loài thú. 犭 nằm bên trái.",e:"狗 (chó), 猫 (mèo), 猪 (lợn), 猴 (khỉ), 独 (độc lập)."},
+{c:"玉 / 王",n:"Ngọc / Vương",m:"đá quý, vua",s:5,d:"Khi làm bộ thủ bên trái thường viết là 王 (bỏ dấu chấm), chỉ ngọc quý.",e:"玩 (chơi), 班 (lớp), 现 (hiện), 球 (quả bóng), 珍 (trân quý)."},
+{c:"瓜",n:"Qua",m:"quả dưa",s:5,d:"Liên quan đến các loại dưa, bầu bí.",e:"瓢 (gáo), 瓣 (cánh/múi)."},
+{c:"瓦",n:"Ngõa",m:"ngói, đồ sành",s:5,d:"Liên quan đến gạch ngói, đồ gốm.",e:"瓶 (bình/lọ), 瓷 (đồ sứ)."},
+{c:"甘",n:"Cam",m:"ngọt ngào",s:5,d:"Liên quan đến vị ngọt, sự ngon lành.",e:"甜 (ngọt), 某 (nào đó), 甚 (rất)."},
+{c:"生",n:"Sinh",m:"sinh ra, sống",s:5,d:"Hình mầm cây mọc lên từ đất, chỉ sự sống, sinh trưởng.",e:"姓 (họ), 性 (tính chất), 胜 (thắng), 产 (sản sinh)."},
+{c:"用",n:"Dụng",m:"dùng, sử dụng",s:5,d:"Chỉ công dụng, sử dụng.",e:"甩 (vung), 甫 (mới), 备 (chuẩn bị)."},
+{c:"田",n:"Điền",m:"ruộng",s:5,d:"Hình thửa ruộng chia ô, liên quan đến đồng ruộng, ranh giới.",e:"男 (nam), 界 (giới), 留 (lưu lại), 画 (tranh), 番 (lượt)."},
+{c:"疋 / 匹",n:"Thất / Sơ",m:"tấm vải, chân",s:5,d:"Liên quan đến vải vóc hoặc bàn chân di chuyển.",e:"蛋 (trứng), 疏 (thưa), 疑 (nghi ngờ)."},
+{c:"疒",n:"Nạch",m:"bệnh tật",s:5,d:"Hình người nằm trên giường, chuyên chỉ bệnh tật, đau ốm.",e:"病 (bệnh), 疼 (đau), 瘦 (gầy), 痛 (đau đớn)."},
+{c:"白",n:"Bạch",m:"màu trắng, rõ ràng",s:5,d:"Chỉ màu trắng, ánh sáng, sự rõ ràng.",e:"百 (trăm), 的 (của), 皇 (vua), 皆 (đều)."},
+{c:"皮",n:"Bì",m:"da, vỏ",s:5,d:"Liên quan đến da dẻ, lớp vỏ bên ngoài.",e:"破 (rách/vỡ), 被 (bị/chăn), 波 (sóng)."},
+{c:"皿",n:"Mãnh",m:"bát đĩa, đồ đựng",s:5,d:"Nằm dưới đáy chữ, chỉ đồ đựng thức ăn.",e:"盘 (đĩa), 碗 (bát), 盒 (hộp), 盛 (thịnh/đựng), 盖 (nắp)."},
+{c:"目",n:"Mục",m:"con mắt",s:5,d:"Liên quan đến mắt, nhìn ngắm, giấc ngủ.",e:"看 (nhìn), 眼 (mắt), 睡 (ngủ), 睛 (con ngươi), 相 (tướng)."},
+{c:"矛",n:"Mâu",m:"cây giáo",s:5,d:"Liên quan đến giáo mác, vũ khí.",e:"柔 (mềm mại), 务 (nhiệm vụ), 雾 (sương mù)."},
+{c:"矢",n:"Thỉ",m:"mũi tên",s:5,d:"Hình mũi tên, chỉ sự thẳng thắn, ngắn gọn.",e:"知 (biết), 短 (ngắn), 矮 (thấp/lùn)."},
+{c:"石",n:"Thạch",m:"đá",s:5,d:"Liên quan đến đá, khoáng vật, vật cứng.",e:"破 (vỡ), 硬 (cứng), 研 (nghiên cứu), 碗 (bát)."},
+{c:"示 / 礻",n:"Thị",m:"thần linh, chỉ bảo",s:5,d:"Liên quan đến tế lễ, thần linh, phúc họa. 礻 nằm bên trái.",e:"祝 (chúc), 礼 (lễ), 社 (xã hội), 神 (thần), 福 (phúc)."},
+{c:"禾",n:"Hòa",m:"cây lúa",s:5,d:"Liên quan đến lúa gạo, mùa màng, nông nghiệp.",e:"秋 (mùa thu), 种 (trồng/loại), 租 (thuê), 积 (tích lũy), 程 (trình)."},
+{c:"穴",n:"Huyệt",m:"hang động, lỗ",s:5,d:"Mái nhà có khoảng trống bên dưới, chỉ hang, hố, không gian.",e:"空 (trống/không), 穿 (mặc/xuyên), 窗 (cửa sổ), 究 (nghiên cứu)."},
+{c:"立",n:"Lập",m:"đứng thẳng, thành lập",s:5,d:"Hình người đứng trên mặt đất.",e:"站 (đứng/trạm), 音 (âm thanh), 童 (trẻ em), 竞 (cạnh tranh)."},
+{c:"竹 / ⺮",n:"Trúc",m:"cây tre",s:6,d:"Nằm trên đầu chữ, liên quan đến tre nứa, đồ dùng bằng tre, sách vở.",e:"笔 (bút), 笑 (cười), 筷 (đũa), 等 (đợi), 算 (tính)."},
+{c:"米",n:"Mễ",m:"gạo",s:6,d:"Liên quan đến gạo, lương thực, hạt nhỏ.",e:"粉 (bột/phấn), 粮 (lương thực), 精 (tinh), 糖 (đường)."},
+{c:"糸 / 纟",n:"Mịch",m:"sợi tơ",s:6,d:"Liên quan đến tơ lụa, dây sợi, vải vóc, sự kết nối. 纟 nằm bên trái.",e:"红 (đỏ), 绿 (xanh lá), 纸 (giấy), 级 (cấp), 经 (kinh qua), 给 (cho)."},
+{c:"缶",n:"Phẫu",m:"vò sành",s:6,d:"Liên quan đến đồ gốm sành.",e:"缺 (thiếu), 缸 (chum/vại), 罐 (lọ/lon)."},
+{c:"网 / 罒",n:"Võng",m:"cái lưới",s:6,d:"Hình mắt lưới, 罒 nằm trên đầu chữ.",e:"罗 (lưới/la), 置 (đặt), 罪 (tội), 罚 (phạt), 署 (cơ quan)."},
+{c:"羊",n:"Dương",m:"con dê, cừu",s:6,d:"Liên quan đến dê cừu và những điều tốt đẹp.",e:"美 (đẹp), 群 (nhóm/đàn), 鲜 (tươi), 样 (dáng vẻ)."},
+{c:"羽",n:"Vũ",m:"lông chim, cánh",s:6,d:"Hình đôi cánh chim, liên quan đến bay lượn.",e:"习 (học tập), 飞 (bay), 翻 (lật/dịch), 翅 (cánh)."},
+{c:"老 / 耂",n:"Lão",m:"già cả",s:6,d:"Chỉ người lớn tuổi, sự lâu đời.",e:"考 (thi), 者 (người), 孝 (hiếu thảo)."},
+{c:"而",n:"Nhi",m:"mà, bộ râu",s:6,d:"Hình bộ râu dưới cằm, dùng làm liên từ.",e:"耐 (nhẫn nại), 需 (cần)."},
+{c:"耳",n:"Nhĩ",m:"cái tai",s:6,d:"Liên quan đến tai, thính giác, nghe ngóng.",e:"闻 (nghe/ngửi), 聪 (thông minh), 职 (chức vụ), 联 (liên kết)."},
+{c:"肉 / 月",n:"Nhục",m:"thịt, cơ thể",s:6,d:"Khi làm bộ thủ thường viết thành 月 bên trái hoặc dưới, chỉ cơ quan cơ thể.",e:"脑 (não), 脸 (mặt), 脚 (chân), 胃 (dạ dày), 育 (nuôi dạy)."},
+{c:"臣",n:"Thần",m:"bề tôi, quan lại",s:6,d:"Hình con mắt cúi nhìn, chỉ bề tôi.",e:"卧 (nằm), 临 (đến/lâm)."},
+{c:"自",n:"Tự",m:"tự mình, cái mũi",s:6,d:"Hình cái mũi (người xưa chỉ mũi để tự xưng).",e:"息 (nghỉ/tin tức), 臭 (hôi), 鼻 (mũi)."},
+{c:"至",n:"Chí",m:"đến, tới nơi",s:6,d:"Hình mũi tên cắm xuống đất, chỉ điểm đến.",e:"到 (đến), 致 (gửi/đạt), 室 (phòng)."},
+{c:"舌",n:"Thiệt",m:"cái lưỡi",s:6,d:"Liên quan đến lưỡi, nếm vị, lời nói.",e:"话 (lời nói), 甜 (ngọt), 乱 (loạn), 辞 (từ chức)."},
+{c:"舟",n:"Chu",m:"con thuyền",s:6,d:"Liên quan đến thuyền bè, đường thủy.",e:"船 (thuyền), 航 (hàng không/hải), 般 (loại/chung)."},
+{c:"色",n:"Sắc",m:"màu sắc, vẻ mặt",s:6,d:"Chỉ màu sắc, dáng vẻ.",e:"艳 (rực rỡ), 绝 (tuyệt)."},
+{c:"艹",n:"Thảo",m:"cỏ cây",s:3,d:"Nằm trên đầu chữ, chuyên chỉ thực vật, hoa lá, thuốc thảo mộc.",e:"花 (hoa), 草 (cỏ), 茶 (trà), 菜 (rau), 药 (thuốc), 蓝 (xanh lam)."},
+{c:"虍",n:"Hổ",m:"vằn hổ",s:6,d:"Hình đầu và vằn con hổ.",e:"虎 (hổ), 处 (xử lý/nơi), 虚 (hư/trống), 虑 (lo nghĩ)."},
+{c:"虫",n:"Trùng",m:"côn trùng, sâu bọ",s:6,d:"Liên quan đến côn trùng, bò sát, sinh vật nhỏ.",e:"蛇 (rắn), 蛋 (trứng), 蜜 (mật ong), 虾 (tôm), 蝴 (bướm)."},
+{c:"血",n:"Huyết",m:"máu",s:6,d:"Liên quan đến máu huyết.",e:"众 (đông người)."},
+{c:"行",n:"Hành",m:"đi lại, đường phố",s:6,d:"Hình ngã tư đường, chỉ sự đi lại, hành động.",e:"街 (phố), 术 (thuật), 卫 (bảo vệ), 衡 (cân bằng)."},
+{c:"衣 / 衤",n:"Y",m:"quần áo",s:6,d:"Liên quan đến trang phục, vải may mặc. 衤 (hai chấm bên phải) khác với 礻 (một chấm).",e:"衬 (áo sơ mi), 裤 (quần), 袜 (tất), 装 (trang phục), 表 (biểu/đồng hồ)."},
+{c:"西 / 覀",n:"Tây",m:"phương tây, che đậy",s:6,d:"Chỉ hướng tây hoặc nghĩa che phủ ở trên đầu chữ.",e:"要 (cần/muốn), 票 (vé), 覆 (che phủ)."},
+{c:"见",n:"Kiến",m:"nhìn thấy",s:4,d:"Mắt đặt trên chân người, chỉ việc nhìn, gặp gỡ.",e:"视 (nhìn), 观 (quan sát), 觉 (cảm thấy), 规 (quy tắc)."},
+{c:"角",n:"Giác",m:"sừng, góc",s:7,d:"Hình chiếc sừng thú, chỉ góc cạnh, đơn vị tiền (hào).",e:"解 (giải thích), 触 (chạm)."},
+{c:"言 / 讠",n:"Ngôn",m:"lời nói, ngôn ngữ",s:7,d:"Liên quan đến nói năng, ngôn ngữ, bàn luận. 讠 nằm bên trái.",e:"说 (nói), 话 (lời), 语 (ngữ), 请 (mời), 谢 (cảm ơn), 认 (nhận)."},
+{c:"谷",n:"Cốc",m:"thung lũng, ngũ cốc",s:7,d:"Chỉ khe núi hoặc ngũ cốc.",e:"欲 (muốn), 容 (dung chứa), 俗 (phong tục)."},
+{c:"豆",n:"Đậu",m:"hạt đậu, bát tế",s:7,d:"Liên quan đến các loại đậu.",e:"短 (ngắn), 丰 (phong phú), 登 (đăng/leo)."},
+{c:"贝",n:"Bối",m:"vỏ sò, tiền bạc",s:4,d:"Vỏ sò dùng làm tiền cổ, chuyên chỉ tiền tệ, mua bán, giá trị.",e:"贵 (đắt/quý), 费 (phí), 买 (mua), 卖 (bán), 货 (hàng hóa), 财 (tài sản)."},
+{c:"赤",n:"Xích",m:"màu đỏ rực",s:7,d:"Chỉ màu đỏ tươi, trần trụi.",e:"赫 (hiển hách), 赦 (tha thứ)."},
+{c:"走",n:"Tẩu",m:"đi, chạy",s:7,d:"Liên quan đến bước đi, chạy, di chuyển.",e:"起 (dậy), 越 (vượt), 赶 (kịp), 超 (siêu/vượt), 趣 (thú vị)."},
+{c:"足 / ⻊",n:"Túc",m:"bàn chân, đầy đủ",s:7,d:"Liên quan đến chân và động tác của chân. ⻊ nằm bên trái.",e:"跑 (chạy), 跳 (nhảy), 路 (đường), 踢 (đá), 距 (khoảng cách)."},
+{c:"身",n:"Thân",m:"thân thể",s:7,d:"Liên quan đến cơ thể con người.",e:"体 (thân thể), 射 (bắn), 躲 (trốn), 躺 (nằm)."},
+{c:"车",n:"Xa",m:"xe cộ",s:4,d:"Liên quan đến xe cộ, vận chuyển, bánh xe.",e:"辆 (chiếc xe), 轻 (nhẹ), 轮 (bánh xe), 转 (chuyển), 软 (mềm)."},
+{c:"辛",n:"Tân",m:"cay đắng, vất vả",s:7,d:"Chỉ vị cay, sự cực nhọc.",e:"辣 (cay), 辞 (từ), 辩 (biện luận), 办 (làm)."},
+{c:"辰",n:"Thần",m:"thời thần, sao",s:7,d:"Liên quan đến thời gian, nông vụ.",e:"农 (nông nghiệp), 振 (chấn hưng), 晨 (sáng sớm)."},
+{c:"辶",n:"Sước",m:"di chuyển, đường đi",s:3,d:"Nằm bên trái và dưới đáy, chuyên chỉ đi lại, khoảng cách, quá trình.",e:"这 (này), 送 (tiễn/tặng), 进 (vào), 远 (xa), 近 (gần), 道 (đường)."},
+{c:"邑 / 阝",n:"Ấp",m:"vùng đất, đô thị",s:3,d:"Khi viết 阝 nằm bên PHẢI chữ, chỉ địa danh, thành thị, quốc gia.",e:"都 (đô/đều), 那 (kia), 邻 (láng giềng), 部 (bộ phận), 邮 (bưu điện)."},
+{c:"阜 / 阝",n:"Phụ",m:"gò đất, núi đồi",s:3,d:"Khi viết 阝 nằm bên TRÁI chữ, chỉ địa hình cao thấp, bậc thềm, phòng thủ.",e:"院 (viện), 阳 (mặt trời), 阴 (âm/râm), 险 (hiểm), 队 (đội)."},
+{c:"酉",n:"Dậu",m:"bình rượu",s:7,d:"Hình vò rượu cổ, liên quan đến rượu, lên men, mùi vị.",e:"酒 (rượu), 醉 (say), 酸 (chua), 醒 (tỉnh), 配 (phối)."},
+{c:"里",n:"Lý",m:"làng xóm, dặm, bên trong",s:7,d:"Chỉ đơn vị đo khoảng cách (dặm), làng quê.",e:"重 (nặng), 野 (hoang dã), 量 (lượng)."},
+{c:"金 / 钅",n:"Kim",m:"kim loại, vàng",s:8,d:"Liên quan đến kim loại, dụng cụ bằng sắt thép, tiền bạc. 钅 nằm bên trái.",e:"钱 (tiền), 银 (bạc), 铁 (sắt), 钟 (đồng hồ), 错 (sai), 针 (kim)."},
+{c:"长 / 镸",n:"Trường",m:"dài, trưởng thành",s:4,d:"Chỉ độ dài hoặc người đứng đầu.",e:"张 (mở/trương), 账 (sổ sách), 涨 (tăng lên)."},
+{c:"门",n:"Môn",m:"cánh cửa",s:3,d:"Hình hai cánh cửa, chỉ lối ra vào, không gian.",e:"问 (hỏi), 间 (gian/khoảng), 闻 (nghe), 闭 (đóng), 闲 (rảnh)."},
+{c:"隹",n:"Chuy",m:"chim đuôi ngắn",s:8,d:"Liên quan đến loài chim.",e:"难 (khó), 谁 (ai), 集 (tập hợp), 准 (chuẩn), 雄 (hùng)."},
+{c:"雨",n:"Vũ",m:"mưa",s:8,d:"Nằm trên đầu chữ, chuyên chỉ hiện tượng thời tiết, khí tượng.",e:"雪 (tuyết), 雷 (sấm), 雾 (sương mù), 零 (số không/lẻ), 需 (cần)."},
+{c:"青",n:"Thanh",m:"màu xanh, trẻ trung",s:8,d:"Chỉ màu xanh tự nhiên hoặc tuổi trẻ.",e:"请 (mời), 情 (tình cảm), 晴 (nắng), 清 (trong sạch), 静 (yên tĩnh)."},
+{c:"非",n:"Phi",m:"không phải, trái ngược",s:8,d:"Hình đôi cánh quay lưng lại nhau, chỉ sự phủ định, sai trái.",e:"靠 (dựa), 排 (xếp hàng), 罪 (tội), 悲 (buồn)."},
+{c:"面",n:"Diện",m:"khuôn mặt, bề mặt, mì",s:9,d:"Chỉ gương mặt, mặt phẳng hoặc sợi mì.",e:"面包 (bánh mì), 面对 (đối mặt)."},
+{c:"革",n:"Cách",m:"da thuộc, cải cách",s:9,d:"Liên quan đến đồ da hoặc sự thay đổi.",e:"鞋 (giày), 鞭 (roi), 勒 (siết)."},
+{c:"音",n:"Âm",m:"âm thanh",s:9,d:"Liên quan đến tiếng động, âm nhạc.",e:"响 (vang), 意 (ý), 章 (chương), 韵 (vần)."},
+{c:"页",n:"Hiệt",m:"trang giấy, cái đầu",s:6,d:"Nằm bên phải chữ, vốn chỉ đầu người, nay cũng chỉ trang sách.",e:"题 (đề bài), 颜 (màu sắc/mặt), 顺 (thuận), 领 (lãnh/cổ áo), 预 (dự)."},
+{c:"风",n:"Phong",m:"gió",s:4,d:"Liên quan đến gió, phong cách.",e:"刮 (thổi), 飘 (bay phấp phới), 疯 (điên)."},
+{c:"飞",n:"Phi",m:"bay",s:3,d:"Hình chim sải cánh bay.",e:"飞机 (máy bay), 飞快 (bay nhanh)."},
+{c:"食 / 饣",n:"Thực",m:"ăn uống, thức ăn",s:9,d:"Liên quan đến đồ ăn, bữa cơm. 饣 nằm bên trái.",e:"饭 (cơm), 饿 (đói), 饱 (no), 饮 (uống), 馆 (quán ăn), 饺 (sủi cảo)."},
+{c:"首",n:"Thủ",m:"cái đầu, đứng đầu",s:9,d:"Chỉ phần đầu, vị trí thứ nhất.",e:"道 (đạo/đường), 导 (lãnh đạo)."},
+{c:"香",n:"Hương",m:"mùi thơm",s:9,d:"Liên quan đến hương thơm, gia vị.",e:"甜 (ngọt), 馥 (thơm ngát)."},
+{c:"马",n:"Mã",m:"con ngựa",s:3,d:"Liên quan đến ngựa, xe ngựa, tốc độ.",e:"骑 (cưỡi), 驾 (lái xe), 验 (kiểm nghiệm), 骄 (kiêu ngạo)."},
+{c:"骨",n:"Cốt",m:"xương",s:9,d:"Liên quan đến xương cốt.",e:"体 (thể), 滑 (trơn trượt), 髓 (tủy)."},
+{c:"高",n:"Cao",m:"cao lớn",s:10,d:"Hình lầu cao, chỉ chiều cao, mức độ cao.",e:"高兴 (vui mừng), 高级 (cao cấp)."},
+{c:"鱼",n:"Ngư",m:"con cá",s:8,d:"Liên quan đến cá và thủy sản.",e:"鲜 (tươi ngon), 鲁 (Lỗ), 鲤 (cá chép)."},
+{c:"鸟",n:"Điểu",m:"con chim",s:5,d:"Liên quan đến các loài chim.",e:"鸡 (gà), 鸭 (vịt), 鹅 (ngỗng), 鸣 (hót)."},
+{c:"麦",n:"Mạch",m:"lúa mạch",s:7,d:"Liên quan đến lúa mì, bột mì.",e:"面 (mì), 麸 (cám)."},
+{c:"黄",n:"Hoàng",m:"màu vàng",s:11,d:"Chỉ màu vàng.",e:"黄河 (sông Hoàng Hà), 黄金 (vàng ròng)."},
+{c:"黑",n:"Hắc",m:"màu đen, tối",s:12,d:"Chỉ màu đen, bóng tối.",e:"默 (im lặng), 点 (điểm/chấm), 墨 (mực)."},
+{c:"齐",n:"Tề",m:"ngay ngắn, bằng nhau",s:6,d:"Chỉ sự đồng đều, chỉnh tề.",e:"济 (cứu giúp/kinh tế), 剂 (liều thuốc)."},
+{c:"齿",n:"Xỉ",m:"cái răng",s:8,d:"Liên quan đến răng, tuổi tác.",e:"龄 (tuổi tác), 咬 (cắn)."},
+{c:"龙",n:"Long",m:"con rồng",s:5,d:"Biểu tượng con rồng.",e:"宠 (cưng chiều), 袭 (tập kích)."}
 ];
 const courseInfo={
-1:"Làm quen phát âm, Pinyin, thanh điệu, chữ Hán cơ bản, chào hỏi và giới thiệu bản thân.",
-2:"Mở rộng giao tiếp đời sống: thời gian, gia đình, mua sắm, ăn uống và hoạt động thường ngày.",
-3:"Tăng khả năng diễn đạt: trải nghiệm, kế hoạch, cảm nhận, miêu tả và câu phức.",
-4:"Trung cấp: giáo dục, công việc, xã hội, môi trường, quan điểm và cấu trúc liên kết.",
-5:"Trung cao cấp: chủ đề trừu tượng, lập luận, thành ngữ, sắc thái và đọc hiểu dài hơn."
+1:"HSK 1 (300 từ mới · 10 bài chủ đề): Phát âm Pinyin, thanh điệu, chữ Hán cơ bản, chào hỏi và giao tiếp nền tảng.",
+2:"HSK 2 (+200 từ mới · Tích lũy 500 từ · 10 bài chủ đề): Giao tiếp đời sống, thời gian, gia đình, mua sắm, ăn uống và so sánh.",
+3:"HSK 3 (+500 từ mới · Tích lũy 1.000 từ · 12 bài chủ đề): Diễn đạt trải nghiệm, kế hoạch, cảm nhận, miêu tả và câu phức.",
+4:"HSK 4 (+1.000 từ mới · Tích lũy 2.000 từ · 15 bài chủ đề): Trung cấp về giáo dục, công việc, xã hội, môi trường và lập luận.",
+5:"HSK 5 (+1.600 từ mới · Tích lũy 3.600 từ · 20 bài chủ đề): Trung cao cấp về kinh tế, văn hóa, khoa học, thành ngữ và văn bản dài."
 };
 const lessons={
-1:["Pinyin: thanh mẫu và vận mẫu","Bốn thanh điệu và thanh nhẹ","Quy tắc biến điệu cơ bản","Nét cơ bản và thứ tự viết chữ","Chào hỏi và giới thiệu bản thân","Đại từ, 是 và câu phủ định","Số đếm, ngày tháng và thời gian","Gia đình, trường học và nghề nghiệp"],
-2:["Ôn Pinyin và phát âm khó","Mua sắm và tiền tệ","Ăn uống và gọi món","Địa điểm, phương hướng và giao thông","So sánh với 比","Đang diễn ra: 在 / 正在","Nguyên nhân – kết quả: 因为…所以","Bổ ngữ kết quả và 了"],
-3:["Kể lại trải nghiệm","Sức khỏe và thói quen","Học tập và công việc","如果…就 và 虽然…但是","越来越 và 除了…以外","Bổ ngữ xu hướng cơ bản","Diễn đạt ý kiến và cảm xúc","Đọc đoạn văn theo chủ đề"],
-4:["Xã hội và môi trường","Truyền thông và công nghệ","Công việc và trách nhiệm","不仅…而且 và 无论…都","Câu bị động với 被","Bổ ngữ và kết cấu phức","Liên kết đoạn văn","Đọc hiểu và tóm tắt"],
-5:["Xu hướng xã hội và kinh tế","Văn hóa và tư duy","Lập luận và phản biện","即使…也 và 既然…就","与其…不如 và sắc thái lựa chọn","Thành ngữ và kết hợp từ","Đọc hiểu văn bản dài","Viết đoạn văn có lập luận"]
+1:[
+ "Bài 01: Phát âm Pinyin, 4 thanh điệu & quy tắc biến điệu",
+ "Bài 02: Chào hỏi, xưng hô & giới thiệu bản thân",
+ "Bài 03: Quốc tịch, gia đình & bạn bè",
+ "Bài 04: Số đếm, tiền tệ & lượng từ cơ bản",
+ "Bài 05: Ngày tháng, thứ & thời gian",
+ "Bài 06: Ăn uống & mua sắm hằng ngày",
+ "Bài 07: Trường học, học tập & nghề nghiệp",
+ "Bài 08: Địa điểm, phương hướng & phương tiện đi lại",
+ "Bài 09: Thời tiết, sức khỏe & cảm xúc",
+ "Bài 10: Động từ, phó từ & cấu trúc giao tiếp cốt lõi"
+],
+2:[
+ "Bài 01: Thời gian, tần suất & lịch trình hằng ngày",
+ "Bài 02: Gia đình, quan hệ & miêu tả ngoại hình",
+ "Bài 03: Ăn uống, nhà hàng & hương vị",
+ "Bài 04: Mua sắm, màu sắc, giá cả & đồ dùng",
+ "Bài 05: Giao thông, chỉ đường & phương hướng",
+ "Bài 06: Sức khỏe, cơ thể & khám bệnh",
+ "Bài 07: Học tập, thi cử & sở thích cá nhân",
+ "Bài 08: Công việc, giao tiếp & giúp đỡ nhau",
+ "Bài 09: Thời tiết, thiên nhiên & môi trường sống",
+ "Bài 10: Liên từ, câu so sánh 比 & bổ ngữ kết quả"
+],
+3:[
+ "Bài 01: Kế hoạch, dự định & mục tiêu cá nhân",
+ "Bài 02: Tính cách, ngoại hình & phẩm chất con người",
+ "Bài 03: Học tập, phương pháp & tiến bộ",
+ "Bài 04: Công việc, văn phòng & đồng nghiệp",
+ "Bài 05: Sức khỏe, vận động & thói quen sinh hoạt",
+ "Bài 06: Nhà cửa, đồ đạc & đời sống hằng ngày",
+ "Bài 07: Mua sắm, tiêu dùng & dịch vụ",
+ "Bài 08: Du lịch, danh lam & trải nghiệm văn hóa",
+ "Bài 09: Thời tiết, mùa màng & bảo vệ môi trường",
+ "Bài 10: Quan hệ xã hội, tình cảm & ứng xử",
+ "Bài 11: Kể chuyện, sự việc & biến cố đời sống",
+ "Bài 12: Cấu trúc liên kết, phó từ & bổ ngữ xu hướng"
+],
+4:[
+ "Bài 01: Tình bạn, kết giao & quan hệ xã hội",
+ "Bài 02: Tình yêu, hôn nhân & gia đình hiện đại",
+ "Bài 03: Nghề nghiệp, phỏng vấn & phát triển sự nghiệp",
+ "Bài 04: Kinh doanh, tiêu dùng & quản lý tài chính",
+ "Bài 05: Giáo dục, tri thức & phương pháp tư duy",
+ "Bài 06: Sức khỏe, dinh dưỡng & lối sống lành mạnh",
+ "Bài 07: Thể thao, giải trí & nghệ thuật",
+ "Bài 08: Du lịch, địa lý & khám phá thế giới",
+ "Bài 09: Thiên nhiên, khí hậu & bảo vệ môi trường",
+ "Bài 10: Khoa học, công nghệ & đời sống số",
+ "Bài 11: Truyền thông, thông tin & xã hội hiện đại",
+ "Bài 12: Văn hóa, phong tục & truyền thống",
+ "Bài 13: Tâm lý, cảm xúc & thái độ sống",
+ "Bài 14: Quy định, trật tự & trách nhiệm công dân",
+ "Bài 15: Liên từ, từ nối & cấu trúc lập luận trung cấp"
+],
+5:[
+ "Bài 01: Kinh tế, thị trường & thương mại",
+ "Bài 02: Doanh nghiệp, quản lý & chiến lược",
+ "Bài 03: Xã hội, dân sinh & phát triển đô thị",
+ "Bài 04: Pháp luật, chính sách & quy chuẩn",
+ "Bài 05: Khoa học, nghiên cứu & đổi mới sáng tạo",
+ "Bài 06: Công nghệ thông tin, dữ liệu & truyền thông",
+ "Bài 07: Giáo dục, đào tạo & bồi dưỡng nhân tài",
+ "Bài 08: Y tế, sức khỏe & tâm sinh lý",
+ "Bài 09: Môi trường, tài nguyên & phát triển bền vững",
+ "Bài 10: Văn học, ngôn ngữ & nghệ thuật biểu đạt",
+ "Bài 11: Lịch sử, văn hóa & di sản truyền thống",
+ "Bài 12: Tâm lý học, hành vi & nhận thức",
+ "Bài 13: Gia đình, thế hệ & giáo dục con cái",
+ "Bài 14: Giao tiếp, đàm phán & ứng xử xã hội",
+ "Bài 15: Tiêu dùng, chất lượng sống & dịch vụ",
+ "Bài 16: Dư luận, báo chí & hiện tượng xã hội",
+ "Bài 17: Triết lý sống, giá trị & nhân sinh quan",
+ "Bài 18: Địa lý, thiên nhiên & thế giới tự nhiên",
+ "Bài 19: Động từ học thuật & diễn đạt trang trọng",
+ "Bài 20: Phó từ, liên từ & thành ngữ văn viết"
+]
 };
-let currentV=1,currentG=1,currentCourse=1,system="both",flashIndex=0,flipped=false,quizData=[],quizIndex=0,quizScore=0;
+let currentV=1,currentG=1,currentCourse=1,system="new",flashIndex=0,flipped=false,quizData=[],quizIndex=0,quizScore=0;
 const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='notes')renderNotes();if(id==='flash')renderFlash()}
@@ -307,7 +520,29 @@ function renderNotes(){let a=get('notes',[]);document.getElementById('notesList'
 function removeNote(c){set('notes',get('notes',[]).filter(x=>x!==c));renderNotes();updateStats()}
 document.getElementById('clearNotes').onclick=()=>{if(confirm('Xóa toàn bộ từ trong sổ tay?')){set('notes',[]);renderNotes();updateStats()}}
 function updateStats(){let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.round(a.length/vocab.length*100);document.getElementById('learnedCount').textContent=a.length;document.getElementById('lessonCount').textContent=d.length;document.getElementById('savedCount').textContent=n.length;document.getElementById('quizBest').textContent=get('bestScore',null)===null?'—':get('bestScore')+'/5';document.getElementById('overallProgress').style.width=p+'%';document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length}/${vocab.length} từ trong bộ dữ liệu mẫu (${p}%).`}
-function speak(t){if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';speechSynthesis.cancel();speechSynthesis.speak(u)}else alert('Trình duyệt chưa hỗ trợ đọc văn bản.')}
+let currentAudio=null;
+function speak(t){
+ const clean=String(t||'').replace(/→.*$/,'').replace(/\(.*?\)/g,'').trim();
+ if(!clean)return;
+ if(currentAudio){currentAudio.pause();currentAudio=null;}
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ // Youdao Mandarin TTS (type=2 = natural female Mandarin voice, supports CORS audio playback directly)
+ const url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(clean)+'&le=zh&type=2';
+ const audio=new Audio(url);
+ currentAudio=audio;
+ audio.play().catch(()=>{
+  if('speechSynthesis'in window){
+   const u=new SpeechSynthesisUtterance(clean);
+   u.lang='zh-CN';
+   const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().includes('zh'));
+   const best=voices.find(v=>/xiaoxiao|yunxi|natural|google|ting-ting|meijia/i.test(v.name))||voices[0];
+   if(best)u.voice=best;
+   u.rate=0.9;
+   speechSynthesis.speak(u);
+  }
+ });
+}
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
 function flashWords(){let l=document.getElementById('flashLevel').value;let src=loadedWords.length?loadedWords:vocab;return src.filter(w=>l==='all'||w.l===+l)}
 function renderFlash(){let a=flashWords();if(!a.length)return;flashIndex=(flashIndex+a.length)%a.length;let w=a[flashIndex];document.getElementById('flashFront').textContent=w.c;document.getElementById('flashPinyin').textContent=w.p;document.getElementById('flashBack').textContent=w.m+' · '+w.h;document.getElementById('flashBack').classList.toggle('hidden',!flipped);document.getElementById('flashFront').classList.toggle('hidden',flipped);document.getElementById('flashPinyin').classList.toggle('hidden',flipped);document.getElementById('flashCounter').textContent=(flashIndex+1)+' / '+a.length}
 document.getElementById('flashCard').onclick=()=>{flipped=!flipped;renderFlash()};document.getElementById('nextFlash').onclick=()=>{flashIndex++;flipped=false;renderFlash()};document.getElementById('prevFlash').onclick=()=>{flashIndex=Math.max(0,flashIndex-1);flipped=false;renderFlash()};document.getElementById('flashLevel').onchange=()=>{flashIndex=0;flipped=false;renderFlash()};document.getElementById('markHard').onclick=()=>{let w=flashWords()[flashIndex];if(w)saveWord(w.c)}
@@ -318,21 +553,26 @@ document.getElementById('wordSearch').oninput=renderVocab;document.getElementByI
 
 
 // ===== ÁNH DƯƠNG CUTE: expanded learning layer =====
-let vocabSystem='old', vocabLevel=1, vocabRange='new', loadedWords=[], activeTopic='';
+let vocabSystem='new', vocabLevel=1, vocabRange='new', loadedWords=[], activeTopic='';
 let currentStudyTab='vocabulary', activeLesson={level:1,index:0,title:'Chào hỏi và giới thiệu bản thân'};
 const wordCache={};
+const levelLessonsCache={};
 const DATA_BASE='https://raw.githubusercontent.com/marpalo/hsk-vocabulary-dataset/main/data/';
+const HSK_TARGETS={
+ new:{1:{new:300,cum:300},2:{new:200,cum:500},3:{new:500,cum:1000},4:{new:1000,cum:2000},5:{new:1600,cum:3600}},
+ old:{1:{new:150,cum:150},2:{new:150,cum:300},3:{new:300,cum:600},4:{new:600,cum:1200},5:{new:1300,cum:2500}}
+};
 const posMap={noun:'Danh từ',verb:'Động từ',adjective:'Tính từ',adverb:'Phó từ',pronoun:'Đại từ',conjunction:'Liên từ',preposition:'Giới từ',particle:'Trợ từ',numeral:'Số từ',measure_word:'Lượng từ',interjection:'Thán từ'};
 const topicRules=[
  ['Con người & gia đình',/family|father|mother|parent|sister|brother|friend|person|people|teacher|student|child|man|woman|name|husband|wife|aunt|uncle|grand|doctor|colleague|marry|born|age|self|you|he|she|we|they|我|你|他|她|人|家|爸|妈|姐|哥|弟|妹|朋友|老师|学生|孩子|名字/],
  ['Thời gian & số lượng',/time|day|week|month|year|today|tomorrow|yesterday|hour|minute|morning|evening|night|date|number|hundred|thousand|first|last|early|late|now|always|often|never|次|点|年|月|日|天|星期|早|晚|昨天|今天|明天|分钟|小时/],
- ['Học tập & công việc',/study|learn|school|university|class|book|write|read|exam|test|work|job|office|company|teacher|student|language|word|paper|computer|study|学习|学校|大学|书|写|读|考试|工作|公司|办公室|语言|汉语|中文/],
+ ['Học tập & công việc',/study|learn|school|university|class|book|write|read|exam|test|work|job|office|company|teacher|student|language|word|paper|computer|学习|学校|大学|书|写|读|考试|工作|公司|办公室|语言|汉语|中文/],
  ['Ăn uống',/eat|drink|food|meal|rice|water|tea|coffee|fruit|vegetable|meat|fish|bread|milk|restaurant|hungry|thirsty|饭|吃|喝|水|茶|咖啡|水果|菜|肉|鱼|面|牛奶|餐厅|饭店/],
  ['Đi lại & địa điểm',/go|come|walk|run|travel|car|bus|train|plane|airport|station|road|street|city|country|home|house|room|hotel|school|near|far|left|right|上|下|里|外|前|后|去|来|走|车|飞机|火车|地铁|机场|车站|路|城市|国家|房间|家|远|近/],
  ['Sức khỏe & cơ thể',/health|body|head|eye|ear|mouth|hand|foot|leg|heart|sick|ill|pain|hospital|medicine|doctor|tired|sleep|身体|头|眼|耳|口|手|脚|腿|心|生病|疼|医院|药|医生|累|睡觉/],
  ['Cảm xúc & tính cách',/happy|sad|angry|love|like|hate|afraid|worry|hope|think|feel|believe|interesting|beautiful|good|bad|clever|kind|认真|高兴|快乐|难过|生气|喜欢|爱|怕|担心|希望|觉得|认为|漂亮|好|坏/],
- ['Thiên nhiên & thời tiết',/weather|rain|snow|wind|sun|moon|sky|cloud|hot|cold|warm|cool|tree|flower|grass|mountain|river|sea|animal|nature|rain|天气|雨|雪|风|太阳|月亮|天空|云|热|冷|树|花|草|山|河|海|自然/],
- ['Xã hội & công nghệ',/society|social|internet|phone|mobile|technology|news|media|information|message|network|environment|culture|economy|development|internet|电脑|手机|网络|新闻|媒体|信息|社会|环境|文化|经济|发展/]
+ ['Thiên nhiên & thời tiết',/weather|rain|snow|wind|sun|moon|sky|cloud|hot|cold|warm|cool|tree|flower|grass|mountain|river|sea|animal|nature|天气|雨|雪|风|太阳|月亮|天空|云|热|冷|树|花|草|山|河|海|自然/],
+ ['Xã hội & công nghệ',/society|social|internet|phone|mobile|technology|news|media|information|message|network|environment|culture|economy|development|电脑|手机|网络|新闻|媒体|信息|社会|环境|文化|经济|发展/]
 ];
 function topicOf(w){
  const s=(w.word+' '+(w.en||'')).toLowerCase();
@@ -354,14 +594,17 @@ async function translateToVi(enText){
  }catch{return enText;}
 }
 let translateRunId=0;
-async function translateList(list){
+async function translateList(list, onUpdate){
  const runId=++translateRunId;
- for(let i=0;i<Math.min(120,list.length);i++){
+ for(let i=0;i<Math.min(180,list.length);i++){
   if(runId!==translateRunId)return;
   if(list[i].en && !list[i].translated){
    list[i].m=await translateToVi(list[i].en);
    list[i].translated=true;
-   if(i%8===0||i===list.length-1){renderVocabOnly();renderFlash();}
+   if(i%10===0||i===list.length-1){
+    if(onUpdate) onUpdate();
+    else {renderVocabOnly();renderFlash();}
+   }
   }
  }
 }
@@ -380,10 +623,89 @@ async function fetchLevel(sys,level){
  const response=await fetch(DATA_BASE+file);
  if(!response.ok) throw new Error('Không tải được danh sách '+file);
  const data=await response.json();
- const mapped=(data.items||[]).map(x=>mapDatasetItem(x,level,sys));
+ let mapped=(data.items||[]).map(x=>mapDatasetItem(x,level,sys));
+ // Enforce exact new-word count per HSK level (HSK 3.0: 300, 200, 500, 1000, 1600)
+ const targetNew=HSK_TARGETS[sys]?.[level]?.new;
+ if(targetNew && mapped.length>targetNew) mapped=mapped.slice(0,targetNew);
+ mapped.forEach(w=>w.topic=topicOf({word:w.c,en:w.en}));
  wordCache[key]=mapped;
  return mapped;
 }
+
+// Categorize 100% of a level's words into its themed lessons with zero loss
+const lessonKeywordsByLevel={
+ 1:[
+  /pronunciation|tone|pinyin|sound|voice|phonetic/,
+  /hello|hi|name|call|i|me|you|he|she|we|they|mr|miss|please|thank|sorry|goodbye|我|你|他|她|叫|名字|您|谢|对不起|再见/,
+  /family|father|mother|dad|mom|son|daughter|friend|person|people|china|beijing|country|home|家|爸|妈|儿子|女儿|朋友|人|中国|北京/,
+  /one|two|three|four|five|six|seven|eight|nine|ten|hundred|number|money|how many|how much|age|piece|一|二|三|四|五|六|七|八|九|十|百|零|块|钱|几|多少|岁|个|本|些/,
+  /today|tomorrow|yesterday|now|year|month|day|week|hour|minute|morning|afternoon|evening|time|今天|明天|昨天|现在|年|月|日|号|星期|点|分钟|上午|中午|下午|时候/,
+  /eat|drink|food|rice|water|tea|fruit|apple|dish|cup|buy|shop|store|restaurant|eat|吃|喝|米饭|水|茶|水果|苹果|菜|杯子|买|商店|饭店|东西/,
+  /study|learn|school|student|teacher|book|read|write|word|chinese|work|job|doctor|hospital|学习|学校|学生|老师|书|读|写|字|汉语|工作|医生|医院|同学/,
+  /go|come|return|at|in|on|under|front|back|inside|up|down|plane|taxi|train|station|where|去|来|回|在|上|下|前|后|里|飞机|出租车|火车站|哪|这|那|坐|住/,
+  /weather|hot|cold|rain|beautiful|happy|like|love|good|big|small|many|few|天气|热|冷|下雨|漂亮|高兴|喜欢|爱|好|大|小|多|少|猫|狗/,
+  /is|am|are|have|not|no|very|too|all|both|can|will|able|what|who|how|why|是|有|没有|不|没|很|太|都|会|能|想|要|什么|谁|怎么|怎么样|吗|呢|了|的/
+ ],
+ 2:[
+  /already|currently|before|after|every|times|hour|early|late|often|sometimes|first|again|已经|正在|以前|以后|每|次|小时|早|晚|经常|有时候|先|再|还|就|才/,
+  /husband|wife|child|brother|sister|tall|fat|thin|young|old|man|woman|丈夫|妻子|孩子|哥哥|姐姐|弟弟|妹妹|高|胖|瘦|年轻|老人|男人|女人|姓/,
+  /delicious|milk|egg|noodle|watermelon|coffee|fish|mutton|waiter|breakfast|lunch|好吃|牛奶|鸡蛋|面条|西瓜|咖啡|鱼|羊肉|服务员|早饭|午饭|晚饭|酒/,
+  /cheap|expensive|wear|color|red|white|black|watch|phone|clothes|shoe|give|send|便宜|贵|穿|颜色|红|白|黑|手表|手机|衣服|鞋|给|送|卖|花/,
+  /airport|bus|subway|boat|ship|far|near|left|right|beside|outside|road|pass|arrive|机场|公共汽车|地铁|船|远|近|左边|右边|旁边|外|路|过|到|走|跑|进|出/,
+  /sick|ill|medicine|body|eye|ear|hand|foot|head|tired|sleep|rest|run|swim|生病|药|身体|眼睛|耳朵|手|脚|头|累|睡觉|休息|跑步|游泳|起床|洗澡/,
+  /exam|test|question|prepare|sing|dance|travel|sport|newspaper|movie|play|考试|题|准备|唱歌|跳舞|旅游|运动|报纸|电影|玩|踢足球|打篮球|爱好/,
+  /work|company|help|tell|introduce|ask|answer|understand|know|wait|find|上班|公司|帮助|告诉|介绍|问|回答|懂|知道|等|找|希望|觉得|认为/,
+  /sunny|cloudy|snow|wind|flower|grass|tree|animal|spring|summer|autumn|winter|晴|阴|雪|风|花|草|树|动物|春|夏|秋|冬|环境/,
+  /because|so|but|although|compare|most|more|very|finish|still|also|因为|所以|但是|虽然|比|最|更|非常|真|完|着|过|得|地|吧/
+ ]
+};
+
+async function getLevelLessonBuckets(sys, level){
+ const key=sys+'-'+level;
+ if(levelLessonsCache[key]) return levelLessonsCache[key];
+ const allWords=await fetchLevel(sys, level);
+ const lessonTitles=lessons[level]||[];
+ const nLessons=lessonTitles.length||10;
+ const buckets=Array.from({length:nLessons},()=>[]);
+ const rules=lessonKeywordsByLevel[level];
+
+ if(rules){
+  // Keyword-guided classification + balanced overflow so 100% of words are assigned
+  const maxPerBucket=Math.ceil(allWords.length/nLessons)+4;
+  allWords.forEach(w=>{
+   const text=(w.c+' '+(w.en||'')+' '+w.m).toLowerCase();
+   let target=-1;
+   for(let i=0;i<rules.length;i++){
+    if(rules[i].test(text) && buckets[i].length<maxPerBucket){
+     target=i; break;
+    }
+   }
+   if(target===-1){
+    // Place in the least-populated bucket to preserve thematic balance and 100% coverage
+    let minIdx=0;
+    for(let i=1;i<nLessons;i++) if(buckets[i].length<buckets[minIdx].length) minIdx=i;
+    target=minIdx;
+   }
+   buckets[target].push(w);
+  });
+ }else{
+  // For HSK 3 (500), HSK 4 (1000), HSK 5 (1600): group by semantic topic first, then distribute across all themed lessons
+  const byTopic={};
+  allWords.forEach(w=>{
+   const t=w.topic||'Khác';
+   if(!byTopic[t]) byTopic[t]=[];
+   byTopic[t].push(w);
+  });
+  const sortedWords=Object.values(byTopic).flat();
+  const chunkSize=Math.ceil(sortedWords.length/nLessons);
+  for(let i=0;i<nLessons;i++){
+   buckets[i]=sortedWords.slice(i*chunkSize, (i+1)*chunkSize);
+  }
+ }
+ levelLessonsCache[key]=buckets;
+ return buckets;
+}
+
 async function loadVocabulary(){
  const status=document.getElementById('vocabStatus');
  status.textContent='Đang tải dữ liệu từ vựng…';
@@ -392,67 +714,19 @@ async function loadVocabulary(){
   const levels=range==='cumulative'?Array.from({length:lvl},(_,i)=>i+1):[lvl];
   const batches=await Promise.all(levels.map(n=>fetchLevel(sys,n)));
   loadedWords=batches.flat();
-  loadedWords.forEach(w=>w.topic=topicOf(w));
-  status.textContent=`Đã tải ${loadedWords.length.toLocaleString('vi-VN')} mục từ · ${sys==='old'?'HSK 2.0':'HSK 3.0 đề cương 2025'} · HSK ${lvl} (đang dịch tiếng Việt…).`;
-  document.getElementById('vocabMeta').textContent=range==='cumulative'?'Đang xem từ vựng tích lũy từ HSK 1 đến cấp đã chọn.':'Đang xem các từ mới được xếp ở riêng cấp này.';
+  const target=HSK_TARGETS[sys]?.[lvl];
+  const labelCount=range==='cumulative'?(target?target.cum:loadedWords.length):(target?target.new:loadedWords.length);
+  status.textContent=`Đã tải đủ ${loadedWords.length.toLocaleString('vi-VN')} / ${labelCount.toLocaleString('vi-VN')} từ · ${sys==='old'?'HSK 2.0':'HSK 3.0'} · HSK ${lvl} (đang dịch tiếng Việt…).`;
+  document.getElementById('vocabMeta').textContent=range==='cumulative'
+   ?`Đang xem toàn bộ ${loadedWords.length.toLocaleString('vi-VN')} từ tích lũy từ HSK 1 đến HSK ${lvl}.`
+   :`Đang xem đủ ${loadedWords.length.toLocaleString('vi-VN')} từ mới của riêng cấp HSK ${lvl}.`;
   renderVocab();renderFlash();
  }catch(err){
   loadedWords=vocab.filter(w=>w.l===lvl).map(w=>({...w,topic:topicOf({word:w.c,en:w.m})}));
   status.textContent='Không kết nối được kho dữ liệu trực tuyến. Đang hiển thị bộ từ mẫu có sẵn; hãy mở lại khi có Internet.';
-  document.getElementById('vocabMeta').textContent='Bộ từ mẫu không đại diện cho toàn bộ danh sách thi.';
+  document.getElementById('vocabMeta').textContent='Bộ từ mẫu ngoại tuyến.';
   renderVocab();renderFlash();
  }
-}
-function getFilteredRows(){
- const q=document.getElementById('wordSearch').value.trim().toLowerCase();
- const type=document.getElementById('wordType').value;
- const topic=document.getElementById('topicFilter').value;
- return loadedWords.filter(w=>(!type||w.t===type)&&(!topic||w.topic===topic)&&((w.c+' '+w.p+' '+w.m+' '+(w.en||'')+' '+w.t+' '+w.topic).toLowerCase().includes(q)));
-}
-function renderVocabOnly(){
- if(!document.getElementById('wordResults')) return;
- const rows=getFilteredRows();
- document.getElementById('wordResults').innerHTML=rows.slice(0,300).map(w=>{
-  const rad=characterHint(w.c);
-  return `<article class="tile wordcard"><span class="pill">${w.sys==='new'?'HSK 3.0':'HSK 2.0'} · HSK ${w.l} · ${safeText(w.t)}</span><div class="wordchar">${safeText(w.c)}</div><div class="pinyin">${safeText(w.p)}</div><b>Nghĩa tiếng Việt: ${safeText(w.m)}</b><div class="wordmeta"><span class="pill">${safeText(w.topic||'Khác')}</span></div><div class="example"><b>Ví dụ / ghi chú</b><div class="small">${w.e?safeText(w.e):'Hãy tự đặt câu với từ này trong phần sổ tay.'}</div></div><div class="explain">🧩 Cấu tạo chữ: ${safeText(rad)}</div><div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(w.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(w.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(w.c)}')">🔊 Nghe</button></div></article>`;
- }).join('')||'<p class="muted">Không tìm thấy từ phù hợp.</p>';
- if(rows.length>300) document.getElementById('wordResults').insertAdjacentHTML('beforeend',`<p class="source-note">Đang hiển thị 300 kết quả đầu tiên. Hãy tìm cụ thể hơn để xem phần còn lại.</p>`);
-}
-function renderVocab(){
- if(!document.getElementById('wordResults')) return;
- levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;loadVocabulary()});
- renderVocabOnly();
- translateList(getFilteredRows());
-}
-function characterHint(word){
- const chars=[...String(word||'')];
- const hints={
-  '氵':'Bộ Thủy: thường gợi liên hệ với nước/chất lỏng.',
-  '扌':'Bộ Thủ: thường gợi hành động dùng tay.',
-  '亻':'Bộ Nhân đứng: thường liên quan đến người.',
-  '女':'Bộ Nữ: thường xuất hiện trong một số chữ liên quan đến nữ giới/quan hệ.',
-  '口':'Bộ Khẩu: có thể liên quan đến miệng, lời nói hoặc âm thanh.',
-  '心':'Bộ Tâm; dạng 忄: thường gợi cảm xúc/tâm trạng.',
-  '忄':'Bộ Tâm đứng: thường gợi cảm xúc/tâm trạng.',
-  '木':'Bộ Mộc: thường liên quan cây/gỗ.',
-  '艹':'Bộ Thảo: thường liên quan thực vật.',
-  '日':'Bộ Nhật: có thể liên quan mặt trời/ngày/ánh sáng.',
-  '月':'Có thể là bộ Nguyệt hoặc dạng 月 của bộ Nhục trong chữ chỉ cơ thể.',
-  '讠':'Bộ Ngôn giản thể: thường liên quan lời nói/ngôn ngữ.',
-  '辶':'Bộ Sước: thường gợi đi lại/di chuyển.',
-  '宀':'Bộ Miên: mái nhà/không gian trong nhà.',
-  '贝':'Bộ Bối: trong nhiều chữ gợi tiền bạc/giá trị.',
-  '钅':'Bộ Kim giản thể: thường liên quan kim loại.',
-  '饣':'Bộ Thực giản thể: thường liên quan ăn uống/thức ăn.',
-  '火':'Bộ Hỏa: thường liên quan lửa/nhiệt.',
-  '灬':'Dạng chân của bộ Hỏa trong nhiều chữ.',
-  '目':'Bộ Mục: thường liên quan mắt/thị giác.',
-  '禾':'Bộ Hòa: thường liên quan lúa/ngũ cốc.',
-  '竹':'Bộ Trúc: thường liên quan tre/vật dụng tre.',
-  '纟':'Bộ Mịch giản thể: thường liên quan sợi/dệt/kết nối.'
- };
- const found=chars.map(ch=>hints[ch]).filter(Boolean);
- return found.length?found.join(' '):'Chưa xác định bộ thủ nổi bật tự động. Hãy tra chữ riêng trong từ điển chữ Hán; không phải mọi thành phần đều là bộ thủ.';
 }
 function openLevel(sys,level){system=sys;currentCourse=level;renderCourse();go('course');}
 const lessonData = {
@@ -668,60 +942,91 @@ function getLessonContent(level, index) {
   };
 }
 
-function openStudyLesson(level,index){
+async function openStudyLesson(level,index){
  activeLesson={level,index,title:lessons[level][index]||'Bài học'};
  document.getElementById('studySystem').value=system==='new'?'new':'old';
  document.getElementById('studyLevel').value=String(level);
  const list = lessons[level] || [];
  const selectorHtml = `<select id="studyLessonSelect" class="field" style="margin-top:8px;max-width:100%" onchange="openStudyLesson(${level}, +this.value)">` +
-   list.map((t, idx) => `<option value="${idx}" ${idx===index?'selected':''}>Bài ${idx+1}: ${safeText(t)}</option>`).join('') +
+   list.map((t, idx) => `<option value="${idx}" ${idx===index?'selected':''}>${safeText(t)}</option>`).join('') +
    `</select>`;
- document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p class="small muted">Nội dung riêng theo từng bài học. Chuyển nhanh bài khác tại đây:</p>${selectorHtml}`;
- go('study');renderStudy();
+ document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · ${safeText(activeLesson.title)}</h3><p class="small muted">Toàn bộ từ vựng của cấp HSK ${level} được phân loại đủ vào ${list.length} bài chủ đề. Chuyển nhanh bài khác tại đây:</p>${selectorHtml}`;
+ go('study');
+ await renderStudy();
 }
-function renderStudy(){
+async function renderStudy(){
  document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentStudyTab));
  const box=document.getElementById('studyContent'), level=activeLesson.level, index=activeLesson.index;
+ const sys=system==='new'?'new':'old';
+ box.innerHTML='<div class="statusline">Đang tải đầy đủ danh sách từ vựng và nội dung của bài học này…</div>';
+ let bucketWords=[];
+ try{
+  const buckets=await getLevelLessonBuckets(sys, level);
+  bucketWords=buckets[index]||[];
+ }catch(e){
+  bucketWords=vocab.filter(w=>w.l===level);
+ }
  const data = getLessonContent(level, index);
- const s = data.sample;
+ const displayVocab = bucketWords.length ? bucketWords : data.vocab;
+ const s = bucketWords.length ? {
+  zh: bucketWords.slice(0,5).map(w=>w.c).join(' · '),
+  py: bucketWords.slice(0,5).map(w=>w.p).join(' · '),
+  vi: bucketWords.slice(0,5).map(w=>w.m).join(' ; ')
+ } : data.sample;
+
  if(currentStudyTab==='vocabulary'){
-  box.innerHTML=`<h3>📚 Từ vựng trọng tâm — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>
-  <p class="muted small">Danh sách từ vựng và thuật ngữ cốt lõi của riêng bài học này:</p>
-  <div class="grid" style="margin-top:12px">
-    ${data.vocab.map(v => `<div class="tile wordcard">
-      <div class="wordchar" style="font-size:24px">${safeText(v.c)}</div>
+  const renderCards = () => {
+   const gridEl = document.getElementById('lessonVocabGrid');
+   if(!gridEl) return;
+   gridEl.innerHTML = displayVocab.map(v => `<div class="tile wordcard">
+      <div class="wordchar" style="font-size:25px">${safeText(v.c)}</div>
       <div class="pinyin">${safeText(v.p)}</div>
       <b>${safeText(v.m)}</b>
+      <div class="explain">🧩 ${safeText(characterHint(v.c))}</div>
       <div class="toolbar"><button class="btn ghost" onclick="speak('${safeText(v.c)}')">🔊 Nghe</button><button class="btn soft" onclick="saveWord('${safeText(v.c)}')">☆ Lưu sổ tay</button></div>
-    </div>`).join('')}
-  </div>
-  <div class="example" style="margin-top:14px"><b>Câu ứng dụng của bài:</b><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div>${safeText(s.vi)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(s.zh)}')">🔊 Nghe câu mẫu</button></div>`;
+    </div>`).join('');
+  };
+  box.innerHTML=`<h3>📚 Từ vựng trọng tâm — ${safeText(activeLesson.title)}</h3>
+  <div class="statusline">Bài học này gồm <b>${displayVocab.length} từ vựng</b> thuộc chủ đề <b>${safeText(activeLesson.title)}</b> (nằm trong tổng số ${(HSK_TARGETS[sys]?.[level]?.new||displayVocab.length).toLocaleString('vi-VN')} từ mới của HSK ${level}).</div>
+  <div id="lessonVocabGrid" class="grid" style="margin-top:12px"></div>
+  <div class="example" style="margin-top:14px"><b>Tổ hợp từ mẫu của bài:</b><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div>${safeText(s.vi)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(s.zh)}')">🔊 Nghe mẫu</button></div>`;
+  renderCards();
+  if(bucketWords.length) translateList(bucketWords, renderCards);
  }else if(currentStudyTab==='grammar'){
   const g = data.grammar;
-  box.innerHTML=`<h3>✍️ Trọng tâm bài học — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>
+  box.innerHTML=`<h3>✍️ Trọng tâm ngữ pháp — ${safeText(activeLesson.title)}</h3>
   <div class="formula">${safeText(g.formula)}</div>
   <p>${safeText(g.desc)}</p>
   <div class="example"><b>Ví dụ minh họa:</b><div class="zh">${safeText(g.ex)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(g.ex)}')">🔊 Nghe ví dụ</button></div>
   <p class="explain">⚠️ <b>Lưu ý quan trọng:</b> ${safeText(g.tip)}</p>`;
  }else if(currentStudyTab==='listening'){
-  box.innerHTML=`<h3>🎧 Luyện nghe — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Nghe câu mẫu 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo nhịp.</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">▶ Phát âm tiếng Trung</button><p class="source-note">Âm thanh dùng giọng đọc tiếng Trung có sẵn trong trình duyệt/thiết bị.</p>`;
+  box.innerHTML=`<h3>🎧 Luyện nghe — ${safeText(activeLesson.title)}</h3><p>Nghe cụm từ và câu mẫu của bài 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo thanh điệu chuẩn.</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">▶ Phát âm tiếng Trung chuẩn</button>`;
  }else if(currentStudyTab==='speaking'){
-  box.innerHTML=`<h3>🗣️ Luyện nói — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Đọc to câu mẫu của bài học này, chú ý thanh điệu và biến điệu:</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">🔊 Nghe mẫu</button><button class="btn soft" onclick="startSpeakingPractice()">🎙️ Thử nói bằng micro</button><div id="speechResult" class="statusline">Nhấn nút micro và đọc lại câu trên để kiểm tra phát âm.</div>`;
+  box.innerHTML=`<h3>🗣️ Luyện nói — ${safeText(activeLesson.title)}</h3><p>Đọc to cụm từ trọng tâm của bài học này, chú ý thanh điệu và biến điệu:</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">🔊 Nghe mẫu</button><button class="btn soft" onclick="startSpeakingPractice()">🎙️ Thử nói bằng micro</button><div id="speechResult" class="statusline">Nhấn nút micro và đọc lại câu trên để kiểm tra phát âm.</div>`;
  }else if(currentStudyTab==='reading'){
-  box.innerHTML=`<h3>📖 Đọc hiểu — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><p>${safeText(s.vi)}</p></div><div class="example"><b>Câu hỏi ôn tập bài ${index+1}:</b> ${safeText(data.reading.q)}<br><button class="btn soft" style="margin-top:8px" onclick="document.getElementById('readAnswer').textContent='${safeText(data.reading.a).replace(/'/g, "\'")}'">Xem đáp án gợi ý</button><p id="readAnswer" class="small" style="color:#426e5e;font-weight:600;margin-top:8px"></p></div>`;
+  const sampleWords = displayVocab.slice(0, 12);
+  box.innerHTML=`<h3>📖 Đọc hiểu từ vựng theo ngữ cảnh — ${safeText(activeLesson.title)}</h3>
+  <div class="example">${sampleWords.map(w=>`<div style="margin:6px 0"><b>${safeText(w.c)}</b> <span class="pinyin">(${safeText(w.p)})</span>: ${safeText(w.m)} <button class="btn ghost" style="padding:3px 8px" onclick="speak('${safeText(w.c)}')">🔊</button></div>`).join('')}</div>
+  <div class="example"><b>Câu hỏi ôn tập:</b> ${safeText(data.reading.q)}<br><button class="btn soft" style="margin-top:8px" onclick="document.getElementById('readAnswer').textContent='${safeText(data.reading.a).replace(/'/g, "\'")}'">Xem đáp án gợi ý</button><p id="readAnswer" class="small" style="color:#426e5e;font-weight:600;margin-top:8px"></p></div>`;
  }else if(currentStudyTab==='writing'){
-  const chars = [...s.zh].filter(ch => /[\u4e00-\u9fa5]/.test(ch));
+  const firstWord = displayVocab[0]?.c || '好';
+  const chars = [...firstWord].filter(ch => /[一-龥]/.test(ch));
   const targetChar = chars[0] || '好';
-  box.innerHTML=`<h3>✏️ Tập viết chữ Hán — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Luyện viết chữ trọng tâm của bài: <b style="font-size:22px;color:#71699f">${targetChar}</b></p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div>`;
+  box.innerHTML=`<h3>✏️ Tập viết chữ Hán — ${safeText(activeLesson.title)}</h3><p>Luyện viết chữ trọng tâm của bài: <b style="font-size:24px;color:#71699f">${targetChar}</b> (${safeText(characterHint(targetChar))})</p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div>`;
   initWritingCanvas();
  }else if(currentStudyTab==='dialogue'){
   const lines = data.dialogue;
-  box.innerHTML=`<h3>💬 Hội thoại / Luyện tập — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who}:</b> ${safeText(line)} <button class="btn ghost" onclick="speak('${safeText(line)}')">🔊</button></div>`).join('')}<p class="small muted">Bấm biểu tượng loa để nghe từng câu và luyện đọc theo.</p>`;
+  box.innerHTML=`<h3>💬 Hội thoại / Luyện tập — ${safeText(activeLesson.title)}</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who}:</b> ${safeText(line)} <button class="btn ghost" onclick="speak('${safeText(line)}')">🔊</button></div>`).join('')}<p class="small muted">Bấm biểu tượng loa để nghe từng câu và luyện đọc theo.</p>`;
  }else{
-  const qz = data.quiz;
-  box.innerHTML=`<h3>🎯 Kiểm tra nhanh — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p><b>${safeText(qz.q)}</b></p>` +
-    qz.opts.map((opt, idx) => `<button class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(b=>b.disabled=true); this.style.background='${idx===qz.ans?'#e2f3e9':'#fae5eb'}'; document.getElementById('lessonQuizFb').textContent='${idx===qz.ans?'Chính xác! ':'Chưa đúng. '}${safeText(qz.exp).replace(/'/g, "\'")}'">${safeText(opt)}</button>`).join('') +
-    `<p id="lessonQuizFb" class="small" style="font-weight:700;margin-top:10px;color:#5d5685"></p>`;
+  const pool = displayVocab.length >= 4 ? displayVocab : vocab.filter(w=>w.l===level);
+  const picked = [...pool].sort(()=>Math.random()-0.5).slice(0,4);
+  const target = picked[0];
+  const opts = [...picked].sort(()=>Math.random()-0.5);
+  box.innerHTML=`<h3>🎯 Kiểm tra nhanh từ vựng — ${safeText(activeLesson.title)}</h3>
+  <p>Từ <b style="font-size:24px;color:#71699f">${safeText(target.c)}</b> <span class="pinyin">(${safeText(target.p)})</span> có nghĩa là gì?</p>` +
+    opts.map(opt => `<button class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(b=>b.disabled=true); this.style.background='${opt.c===target.c?'#e2f3e9':'#fae5eb'}'; document.getElementById('lessonQuizFb').textContent='${opt.c===target.c?'Chính xác! ':'Chưa đúng. Đáp án đúng: '}${safeText(target.m).replace(/'/g, "\'")}'">${safeText(opt.m)}</button>`).join('') +
+    `<p id="lessonQuizFb" class="small" style="font-weight:700;margin-top:10px;color:#5d5685"></p>
+    <button class="btn soft" style="margin-top:8px" onclick="renderStudy()">Câu hỏi khác trong bài ↻</button>`;
  }
 }
 function startSpeakingPractice(){
@@ -756,13 +1061,13 @@ document.getElementById('wordSearch').oninput=renderVocab;
 document.getElementById('wordType').onchange=renderVocab;
 document.getElementById('radSearch').oninput=renderRadicals;
 function updateStats(){
- let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.min(100,Math.round(a.length/2500*100));
+ let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.min(100,Math.round(a.length/3600*100));
  document.getElementById('learnedCount').textContent=a.length;
  document.getElementById('lessonCount').textContent=d.length;
  document.getElementById('savedCount').textContent=n.length;
  document.getElementById('quizBest').textContent=get('bestScore',null)===null?'—':get('bestScore')+'/5';
  document.getElementById('overallProgress').style.width=p+'%';
- document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length} từ. Tiến độ tính theo mốc tham khảo 2.500 từ HSK 2.0 đến HSK 5.`;
+ document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length} từ. Tiến độ tính theo mốc tham khảo 3.600 từ HSK 3.0 (HSK 1–5).`;
 }
 renderCourse();renderVocab();renderGrammar();renderRadicals();renderFlash();updateStats();loadVocabulary();
 

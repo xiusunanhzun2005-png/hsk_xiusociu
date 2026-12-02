@@ -76,8 +76,8 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:
    <div class="panel">
     <div class="pagehead"><div><h3>🧸 Chọn cấp độ để bắt đầu</h3><p class="muted small">Mỗi ô mở ra lộ trình học riêng, có bài học và luyện đủ 4 kỹ năng.</p></div></div>
     <div class="level-cards">
-     <button class="level-card" onclick="openLevel('new',1)"><span class="bear">🐻</span><span class="big">HSK 1</span><b>300 từ mới</b><div class="small">Tích lũy: 300 từ · 10 bài</div></button>
-     <button class="level-card" onclick="openLevel('new',2)"><span class="bear">🐻</span><span class="big">HSK 2</span><b>+200 từ mới</b><div class="small">Tích lũy: 500 từ · 10 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',1)"><span class="bear">🐻</span><span class="big">HSK 1</span><b>300 từ mới</b><div class="small">Tích lũy: 300 từ · 12 bài</div></button>
+     <button class="level-card" onclick="openLevel('new',2)"><span class="bear">🐻</span><span class="big">HSK 2</span><b>+200 từ mới</b><div class="small">Tích lũy: 500 từ · 12 bài</div></button>
      <button class="level-card" onclick="openLevel('new',3)"><span class="bear">🐻</span><span class="big">HSK 3</span><b>+500 từ mới</b><div class="small">Tích lũy: 1.000 từ · 12 bài</div></button>
      <button class="level-card" onclick="openLevel('new',4)"><span class="bear">🐻</span><span class="big">HSK 4</span><b>+1.000 từ mới</b><div class="small">Tích lũy: 2.000 từ · 15 bài</div></button>
      <button class="level-card" onclick="openLevel('new',5)"><span class="bear">🐻</span><span class="big">HSK 5</span><b>+1.600 từ mới</b><div class="small">Tích lũy: 3.600 từ · 20 bài</div></button>
@@ -405,99 +405,155 @@ const radicals=[
 {c:"龙",n:"Long",m:"con rồng",s:5,d:"Biểu tượng con rồng.",e:"宠 (cưng chiều), 袭 (tập kích)."}
 ];
 const courseInfo={
-1:"HSK 1 (300 từ mới · 10 bài chủ đề): Phát âm Pinyin, thanh điệu, chữ Hán cơ bản, chào hỏi và giao tiếp nền tảng.",
-2:"HSK 2 (+200 từ mới · Tích lũy 500 từ · 10 bài chủ đề): Giao tiếp đời sống, thời gian, gia đình, mua sắm, ăn uống và so sánh.",
-3:"HSK 3 (+500 từ mới · Tích lũy 1.000 từ · 12 bài chủ đề): Diễn đạt trải nghiệm, kế hoạch, cảm nhận, miêu tả và câu phức.",
-4:"HSK 4 (+1.000 từ mới · Tích lũy 2.000 từ · 15 bài chủ đề): Trung cấp về giáo dục, công việc, xã hội, môi trường và lập luận.",
-5:"HSK 5 (+1.600 từ mới · Tích lũy 3.600 từ · 20 bài chủ đề): Trung cao cấp về kinh tế, văn hóa, khoa học, thành ngữ và văn bản dài."
+1:"HSK 1 (300 từ mới · 12 bài): Đi chuẩn từ Ngữ âm Pinyin, Bút thuận, Bộ thủ (4 bài nền tảng) đến 8 chủ đề giao tiếp cốt lõi.",
+2:"HSK 2 (+200 từ mới · Tích lũy 500 từ · 12 bài): Mở rộng giao tiếp đời sống, so sánh 比, bổ ngữ kết quả và câu phức.",
+3:"HSK 3 (+500 từ mới · Tích lũy 1.000 từ · 12 bài): Diễn đạt kế hoạch, công sở, văn hóa, bổ ngữ xu hướng và câu chữ 把 / 被.",
+4:"HSK 4 (+1.000 từ mới · Tích lũy 2.000 từ · 15 bài): Trung cấp về nghề nghiệp, tài chính, giáo dục, công nghệ và lập luận.",
+5:"HSK 5 (+1.600 từ mới · Tích lũy 3.600 từ · 20 bài): Trung cao cấp về kinh tế, quản trị, pháp luật, văn học và thành ngữ."
 };
 const lessons={
 1:[
- "Bài 01: Phát âm Pinyin, 4 thanh điệu & quy tắc biến điệu",
- "Bài 02: Chào hỏi, xưng hô & giới thiệu bản thân",
- "Bài 03: Quốc tịch, gia đình & bạn bè",
- "Bài 04: Số đếm, tiền tệ & lượng từ cơ bản",
- "Bài 05: Ngày tháng, thứ & thời gian",
- "Bài 06: Ăn uống & mua sắm hằng ngày",
- "Bài 07: Trường học, học tập & nghề nghiệp",
- "Bài 08: Địa điểm, phương hướng & phương tiện đi lại",
- "Bài 09: Thời tiết, sức khỏe & cảm xúc",
- "Bài 10: Động từ, phó từ & cấu trúc giao tiếp cốt lõi"
+ "Bài 01: Ngữ âm I — 21 Thanh mẫu, 6 Vận mẫu đơn & 4 Thanh điệu",
+ "Bài 02: Ngữ âm II — Vận mẫu kép, vận mẫu mũi & Quy tắc biến điệu",
+ "Bài 03: Chữ Hán I — 8 nét cơ bản & 7 quy tắc bút thuận chuẩn",
+ "Bài 04: Chữ Hán II — Kết cấu chữ Hán & Bộ thủ nền tảng",
+ "Bài 05: Chào hỏi, xưng hô lịch sự & giới thiệu tên (叫 / 姓)",
+ "Bài 06: Quốc tịch, trường học & câu định danh với 是",
+ "Bài 07: Gia đình, thành viên & sở hữu với 的 / 有",
+ "Bài 08: Số đếm 1–100, tuổi tác & lượng từ cơ bản (个 / 本 / 口)",
+ "Bài 09: Ngày tháng, thứ, giờ giấc & lịch sinh hoạt",
+ "Bài 10: Ăn uống, mua sắm & hỏi giá tiền (多少 / 几 / 块)",
+ "Bài 11: Vị trí, phương hướng & hỏi đường đi lại (在 / 去 / 坐)",
+ "Bài 12: Thời tiết, sức khỏe, cảm xúc & tổng ôn HSK 1"
 ],
 2:[
- "Bài 01: Thời gian, tần suất & lịch trình hằng ngày",
- "Bài 02: Gia đình, quan hệ & miêu tả ngoại hình",
- "Bài 03: Ăn uống, nhà hàng & hương vị",
- "Bài 04: Mua sắm, màu sắc, giá cả & đồ dùng",
- "Bài 05: Giao thông, chỉ đường & phương hướng",
- "Bài 06: Sức khỏe, cơ thể & khám bệnh",
- "Bài 07: Học tập, thi cử & sở thích cá nhân",
- "Bài 08: Công việc, giao tiếp & giúp đỡ nhau",
- "Bài 09: Thời tiết, thiên nhiên & môi trường sống",
- "Bài 10: Liên từ, câu so sánh 比 & bổ ngữ kết quả"
+ "Bài 01: Thời gian, tần suất & thói quen hằng ngày (每天 / 已经 / 正在)",
+ "Bài 02: Miêu tả ngoại hình, tuổi tác & quan hệ gia đình",
+ "Bài 03: Ẩm thực, gọi món tại nhà hàng & hương vị",
+ "Bài 04: Mua sắm, màu sắc, kích cỡ & mặc cả giá",
+ "Bài 05: Phương tiện giao thông, chỉ đường & khoảng cách (离 / 远 / 近)",
+ "Bài 06: Sức khỏe, khám bệnh & các bộ phận cơ thể",
+ "Bài 07: Học tập, thi cử & sở thích giải trí",
+ "Bài 08: Công việc, văn phòng & giao tiếp nơi làm việc",
+ "Bài 09: Thời tiết, bốn mùa & môi trường tự nhiên",
+ "Bài 10: Câu so sánh 比 & diễn đạt mức độ (更 / 最 / 非常)",
+ "Bài 11: Bổ ngữ kết quả (完 / 好 / 到 / 见) & trợ từ động thái 了 / 过",
+ "Bài 12: Câu phức nguyên nhân – điều kiện (因为…所以 / 虽然…但是)"
 ],
 3:[
- "Bài 01: Kế hoạch, dự định & mục tiêu cá nhân",
- "Bài 02: Tính cách, ngoại hình & phẩm chất con người",
- "Bài 03: Học tập, phương pháp & tiến bộ",
- "Bài 04: Công việc, văn phòng & đồng nghiệp",
- "Bài 05: Sức khỏe, vận động & thói quen sinh hoạt",
- "Bài 06: Nhà cửa, đồ đạc & đời sống hằng ngày",
- "Bài 07: Mua sắm, tiêu dùng & dịch vụ",
- "Bài 08: Du lịch, danh lam & trải nghiệm văn hóa",
- "Bài 09: Thời tiết, mùa màng & bảo vệ môi trường",
- "Bài 10: Quan hệ xã hội, tình cảm & ứng xử",
- "Bài 11: Kể chuyện, sự việc & biến cố đời sống",
- "Bài 12: Cấu trúc liên kết, phó từ & bổ ngữ xu hướng"
+ "Bài 01: Kế hoạch cuối tuần, dự định & mục tiêu cá nhân",
+ "Bài 02: Tính cách, năng lực & đánh giá con người",
+ "Bài 03: Phương pháp học tập, thi cử & sự tiến bộ",
+ "Bài 04: Môi trường công sở, phỏng vấn & hợp tác đồng nghiệp",
+ "Bài 05: Chăm sóc sức khỏe, thể thao & lối sống lành mạnh",
+ "Bài 06: Không gian sống, nhà cửa & đồ dùng tiện ích",
+ "Bài 07: Tiêu dùng thông minh, chất lượng & dịch vụ khách hàng",
+ "Bài 08: Du lịch, danh lam thắng cảnh & trải nghiệm văn hóa",
+ "Bài 09: Khí hậu, thiên nhiên & ý thức bảo vệ môi trường",
+ "Bài 10: Tình bạn, tình yêu & nghệ thuật ứng xử",
+ "Bài 11: Kể lại sự việc, kỷ niệm & tình huống bất ngờ",
+ "Bài 12: Bổ ngữ xu hướng (起来 / 下去 / 出来) & câu chữ 把 / 被"
 ],
 4:[
- "Bài 01: Tình bạn, kết giao & quan hệ xã hội",
- "Bài 02: Tình yêu, hôn nhân & gia đình hiện đại",
- "Bài 03: Nghề nghiệp, phỏng vấn & phát triển sự nghiệp",
- "Bài 04: Kinh doanh, tiêu dùng & quản lý tài chính",
- "Bài 05: Giáo dục, tri thức & phương pháp tư duy",
- "Bài 06: Sức khỏe, dinh dưỡng & lối sống lành mạnh",
- "Bài 07: Thể thao, giải trí & nghệ thuật",
- "Bài 08: Du lịch, địa lý & khám phá thế giới",
- "Bài 09: Thiên nhiên, khí hậu & bảo vệ môi trường",
- "Bài 10: Khoa học, công nghệ & đời sống số",
- "Bài 11: Truyền thông, thông tin & xã hội hiện đại",
- "Bài 12: Văn hóa, phong tục & truyền thống",
- "Bài 13: Tâm lý, cảm xúc & thái độ sống",
- "Bài 14: Quy định, trật tự & trách nhiệm công dân",
- "Bài 15: Liên từ, từ nối & cấu trúc lập luận trung cấp"
+ "Bài 01: Tình bạn, kết giao & mở rộng mạng lưới xã hội",
+ "Bài 02: Tình yêu, hôn nhân & giá trị gia đình hiện đại",
+ "Bài 03: Định hướng nghề nghiệp, phỏng vấn & thăng tiến",
+ "Bài 04: Quản lý tài chính, tiêu dùng & kinh doanh cơ bản",
+ "Bài 05: Giáo dục, phương pháp tư duy & học tập suốt đời",
+ "Bài 06: Dinh dưỡng, y tế & cân bằng thể chất – tinh thần",
+ "Bài 07: Thể thao, giải trí & đời sống nghệ thuật",
+ "Bài 08: Khám phá thế giới, địa lý & giao lưu văn hóa",
+ "Bài 09: Biến đổi khí hậu, tài nguyên & bảo vệ sinh thái",
+ "Bài 10: Khoa học, công nghệ & chuyển đổi số",
+ "Bài 11: Truyền thông, mạng xã hội & tiếp nhận thông tin",
+ "Bài 12: Phong tục tập quán, lễ hội & bản sắc văn hóa",
+ "Bài 13: Tâm lý học ứng dụng, cảm xúc & thái độ sống tích cực",
+ "Bài 14: Quy tắc xã hội, pháp luật & trách nhiệm công dân",
+ "Bài 15: Hệ thống liên từ lập luận (不仅…而且 / 无论…都 / 既然…就)"
 ],
 5:[
- "Bài 01: Kinh tế, thị trường & thương mại",
- "Bài 02: Doanh nghiệp, quản lý & chiến lược",
- "Bài 03: Xã hội, dân sinh & phát triển đô thị",
- "Bài 04: Pháp luật, chính sách & quy chuẩn",
- "Bài 05: Khoa học, nghiên cứu & đổi mới sáng tạo",
- "Bài 06: Công nghệ thông tin, dữ liệu & truyền thông",
- "Bài 07: Giáo dục, đào tạo & bồi dưỡng nhân tài",
- "Bài 08: Y tế, sức khỏe & tâm sinh lý",
- "Bài 09: Môi trường, tài nguyên & phát triển bền vững",
- "Bài 10: Văn học, ngôn ngữ & nghệ thuật biểu đạt",
- "Bài 11: Lịch sử, văn hóa & di sản truyền thống",
- "Bài 12: Tâm lý học, hành vi & nhận thức",
- "Bài 13: Gia đình, thế hệ & giáo dục con cái",
- "Bài 14: Giao tiếp, đàm phán & ứng xử xã hội",
- "Bài 15: Tiêu dùng, chất lượng sống & dịch vụ",
- "Bài 16: Dư luận, báo chí & hiện tượng xã hội",
- "Bài 17: Triết lý sống, giá trị & nhân sinh quan",
- "Bài 18: Địa lý, thiên nhiên & thế giới tự nhiên",
- "Bài 19: Động từ học thuật & diễn đạt trang trọng",
- "Bài 20: Phó từ, liên từ & thành ngữ văn viết"
+ "Bài 01: Kinh tế vĩ mô, thị trường & thương mại quốc tế",
+ "Bài 02: Quản trị doanh nghiệp, khởi nghiệp & chiến lược cạnh tranh",
+ "Bài 03: Cơ cấu xã hội, đô thị hóa & an sinh cộng đồng",
+ "Bài 04: Pháp luật, chính sách công & chuẩn mực đạo đức",
+ "Bài 05: Nghiên cứu khoa học, phát minh & đổi mới sáng tạo",
+ "Bài 06: Công nghệ thông tin, dữ liệu lớn & truyền thông hiện đại",
+ "Bài 07: Cải cách giáo dục, đào tạo & phát triển nhân tài",
+ "Bài 08: Y học hiện đại, sức khỏe cộng đồng & tâm sinh lý",
+ "Bài 09: Tài nguyên thiên nhiên, năng lượng & phát triển bền vững",
+ "Bài 10: Ngôn ngữ, văn học & nghệ thuật biểu đạt",
+ "Bài 11: Lịch sử, di sản văn hóa & giá trị truyền thống",
+ "Bài 12: Tâm lý hành vi, nhận thức & ra quyết định",
+ "Bài 13: Giáo dục gia đình, khoảng cách thế hệ & nuôi dạy con",
+ "Bài 14: Nghệ thuật giao tiếp, đàm phán & thuyết phục",
+ "Bài 15: Hành vi tiêu dùng, thương hiệu & chất lượng cuộc sống",
+ "Bài 16: Báo chí, dư luận xã hội & phân tích hiện tượng",
+ "Bài 17: Nhân sinh quan, giá trị sống & triết lý phương Đông",
+ "Bài 18: Địa lý tự nhiên, kỳ quan & khám phá vũ trụ",
+ "Bài 19: Động từ học thuật & văn phong nghị luận trang trọng",
+ "Bài 20: Thành ngữ (成语), phó từ & cấu trúc văn viết cao cấp"
 ]
 };
 let currentV=1,currentG=1,currentCourse=1,system="new",flashIndex=0,flipped=false,quizData=[],quizIndex=0,quizScore=0;
+let vocabSystem="new",vocabLevel=1,vocabRange="new",loadedWords=[],currentStudyTab="vocabulary";
+let activeLesson={level:1,index:0,title:"Bài 01: Ngữ âm I — 21 Thanh mẫu, 6 Vận mẫu đơn & 4 Thanh điệu"};
+function syncSystem(sys){
+ system=(sys==='old')?'old':'new';
+ vocabSystem=system;
+ const vs=document.getElementById('vocabSystem'); if(vs) vs.value=vocabSystem;
+ const ss=document.getElementById('studySystem'); if(ss) ss.value=vocabSystem;
+ renderCourse();
+ loadVocabulary();
+ if(document.getElementById('study')?.classList.contains('active')) renderStudy();
+}
+function syncLevel(lvl){
+ const n=Math.max(1,Math.min(5,+lvl||1));
+ currentV=n; vocabLevel=n; currentG=n; currentCourse=n;
+ const sl=document.getElementById('studyLevel'); if(sl) sl.value=String(n);
+ const ql=document.getElementById('quizLevel'); if(ql) ql.value=String(n);
+ const fl=document.getElementById('flashLevel'); if(fl && fl.value!=='all') fl.value=String(n);
+ renderCourse();
+ renderGrammar();
+ loadVocabulary();
+}
+function findWordAny(c){
+ const allSources=[...loadedWords, ...Object.values(wordCache).flat(), ...vocab];
+ return allSources.find(x=>x.c===c);
+}
+function jumpToGrammarLevel(lvl){
+ currentG=lvl;
+ renderGrammar();
+ go('grammar');
+}
+function jumpToRadicals(q=''){
+ const inp=document.getElementById('radSearch');
+ if(inp) inp.value=q;
+ renderRadicals();
+ go('radicals');
+}
+function startLessonFlashcards(lvl, idx){
+ const key=(system==='old'?'old':'new')+'-'+lvl;
+ const buckets=levelLessonsCache[key];
+ if(buckets && buckets[idx] && buckets[idx].length){
+  loadedWords=buckets[idx];
+  document.getElementById('flashLevel').value='all';
+  flashIndex=0; flipped=false;
+  go('flash');
+  renderFlash();
+ }else{
+  document.getElementById('flashLevel').value=String(lvl);
+  flashIndex=0; flipped=false;
+  go('flash');
+  renderFlash();
+ }
+}
 const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='notes')renderNotes();if(id==='flash')renderFlash()}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='notes')renderNotes();if(id==='flash')renderFlash();if(id==='study')renderStudy();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function levelBar(id,active,fn){document.getElementById(id).innerHTML=[1,2,3,4,5].map(n=>`<button class="level ${n===active?'active':''}" data-n="${n}">HSK ${n}</button>`).join('');document.querySelectorAll('#'+id+' .level').forEach(b=>b.onclick=()=>fn(+b.dataset.n))}
 function renderVocab(){
- levelBar('vocabLevels',vocabLevel,n=>{vocabLevel=n;currentV=n;loadVocabulary();});
+ levelBar('vocabLevels',vocabLevel,n=>syncLevel(n));
  let q=document.getElementById('wordSearch').value.toLowerCase();
  let type=document.getElementById('wordType').value;
  let topic=document.getElementById('topicFilter')?document.getElementById('topicFilter').value:'';
@@ -521,11 +577,11 @@ function renderCourse(){
  document.getElementById('courseDesc').textContent=courseInfo[currentCourse];
  document.getElementById('lessonList').innerHTML=lessons[currentCourse].map((l,i)=>`<div class="lessonrow"><div><h4>${String(i+1).padStart(2,'0')}. ${l}</h4><div class="small muted">Bài học · HSK ${currentCourse}</div><button class="btn soft" style="margin-top:7px" onclick="openStudyLesson(${currentCourse},${i})">Mở bài học →</button></div><label><input class="check" type="checkbox" ${get('doneLessons',[]).includes(currentCourse+'-'+i)?'checked':''} onchange="toggleLesson('${currentCourse}-${i}',this.checked)"> Hoàn thành</label></div>`).join('');
 }
-document.querySelectorAll('#systemTabs .level').forEach(b=>b.onclick=()=>{system=b.dataset.system;renderCourse()});
+document.querySelectorAll('#systemTabs .level').forEach(b=>b.onclick=()=>syncSystem(b.dataset.system));
 function markLearned(c){let a=get('learned',[]);if(!a.includes(c))a.push(c);set('learned',a);updateStats();renderVocab()}
 function saveWord(c){let a=get('notes',[]);if(!a.includes(c))a.push(c);set('notes',a);updateStats();alert('Đã thêm vào sổ tay!')}
 function toggleLesson(id,on){let a=get('doneLessons',[]);a=on?[...new Set([...a,id])]:a.filter(x=>x!==id);set('doneLessons',a);updateStats()}
-function renderNotes(){let a=get('notes',[]);document.getElementById('notesList').innerHTML=a.length?a.map(c=>{let w=vocab.find(x=>x.c===c);return `<div class="lessonrow"><div><b>${c}</b> <span class="pinyin">${w?.p||''}</span><div class="small muted">${w?.m||''}</div></div><button class="btn ghost" onclick="removeNote('${c}')">Bỏ</button></div>`}).join(''):'<p class="muted">Sổ tay đang trống. Nhấn ☆ Cần ôn ở phần từ vựng để lưu từ.</p>'}
+function renderNotes(){let a=get('notes',[]);document.getElementById('notesList').innerHTML=a.length?a.map(c=>{let w=findWordAny(c);return `<div class="lessonrow"><div><b style="font-size:20px;color:#71699f">${safeText(c)}</b> <span class="pinyin">${safeText(w?.p||'')}</span> ${w?.l?`<span class="pill">HSK ${w.l}</span>`:''}<div class="small muted">${safeText(w?.m||'Đang lưu trong sổ tay')}</div><div class="small muted">🧩 ${safeText(characterHint(c))}</div></div><div class="toolbar"><button class="btn ghost" onclick="speak('${safeText(c)}')">🔊 Nghe</button><button class="btn soft" onclick="markLearned('${safeText(c)}')">✓ Đã thuộc</button><button class="btn ghost" onclick="removeNote('${safeText(c)}')">Bỏ</button></div></div>`}).join(''):'<p class="muted">Sổ tay đang trống. Nhấn ☆ Cần ôn ở phần từ vựng hoặc Phòng học để lưu từ.</p>'}
 function removeNote(c){set('notes',get('notes',[]).filter(x=>x!==c));renderNotes();updateStats()}
 document.getElementById('clearNotes').onclick=()=>{if(confirm('Xóa toàn bộ từ trong sổ tay?')){set('notes',[]);renderNotes();updateStats()}}
 function updateStats(){let a=get('learned',[]),d=get('doneLessons',[]),n=get('notes',[]),p=Math.round(a.length/vocab.length*100);document.getElementById('learnedCount').textContent=a.length;document.getElementById('lessonCount').textContent=d.length;document.getElementById('savedCount').textContent=n.length;document.getElementById('quizBest').textContent=get('bestScore',null)===null?'—':get('bestScore')+'/5';document.getElementById('overallProgress').style.width=p+'%';document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length}/${vocab.length} từ trong bộ dữ liệu mẫu (${p}%).`}
@@ -555,15 +611,28 @@ if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>speechSynthesi
 function flashWords(){let l=document.getElementById('flashLevel').value;let src=loadedWords.length?loadedWords:vocab;return src.filter(w=>l==='all'||w.l===+l)}
 function renderFlash(){let a=flashWords();if(!a.length)return;flashIndex=(flashIndex+a.length)%a.length;let w=a[flashIndex];document.getElementById('flashFront').textContent=w.c;document.getElementById('flashPinyin').textContent=w.p;document.getElementById('flashBack').textContent=w.m+' · '+w.h;document.getElementById('flashBack').classList.toggle('hidden',!flipped);document.getElementById('flashFront').classList.toggle('hidden',flipped);document.getElementById('flashPinyin').classList.toggle('hidden',flipped);document.getElementById('flashCounter').textContent=(flashIndex+1)+' / '+a.length}
 document.getElementById('flashCard').onclick=()=>{flipped=!flipped;renderFlash()};document.getElementById('nextFlash').onclick=()=>{flashIndex++;flipped=false;renderFlash()};document.getElementById('prevFlash').onclick=()=>{flashIndex=Math.max(0,flashIndex-1);flipped=false;renderFlash()};document.getElementById('flashLevel').onchange=()=>{flashIndex=0;flipped=false;renderFlash()};document.getElementById('markHard').onclick=()=>{let w=flashWords()[flashIndex];if(w)saveWord(w.c)}
-function startQuiz(){let l=+document.getElementById('quizLevel').value;quizData=vocab.filter(w=>w.l===l).sort(()=>Math.random()-.5).slice(0,5);quizIndex=0;quizScore=0;showQuestion()}
-function showQuestion(){let area=document.getElementById('quizArea');if(quizIndex>=quizData.length){let best=Math.max(get('bestScore',0),quizScore);set('bestScore',best);updateStats();area.innerHTML=`<h3>Hoàn thành! 🌷</h3><p>Bạn đúng <b>${quizScore}/${quizData.length}</b> câu.</p><button class="btn" onclick="startQuiz()">Làm lại</button>`;return}let w=quizData[quizIndex],others=vocab.filter(x=>x.l===w.l&&x.c!==w.c).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...others].sort(()=>Math.random()-.5);area.innerHTML=`<div class="pill">Câu ${quizIndex+1}/${quizData.length}</div><h2 style="font-size:38px">${w.c}</h2><div class="pinyin">${w.p}</div><p>Từ này có nghĩa là gì?</p>${opts.map(o=>`<button class="option" data-answer="${o.c}">${o.m}</button>`).join('')}<p id="quizFeedback" class="small muted"></p>`;area.querySelectorAll('.option').forEach(b=>b.onclick=()=>{area.querySelectorAll('.option').forEach(x=>x.disabled=true);let ok=b.dataset.answer===w.c;if(ok){quizScore++;b.style.background='#e2f3e9'}else{b.style.background='#fae5eb';area.querySelectorAll('.option').forEach(x=>{if(x.dataset.answer===w.c)x.style.background='#e2f3e9'})}document.getElementById('quizFeedback').textContent=ok?'Chính xác!':'Đáp án đúng: '+w.m;let next=document.createElement('button');next.className='btn';next.textContent='Câu tiếp theo →';next.onclick=()=>{quizIndex++;showQuestion()};area.append(next)})}
+async function startQuiz(){
+ let l=+document.getElementById('quizLevel').value;
+ const area=document.getElementById('quizArea');
+ area.innerHTML='<div class="statusline">Đang chuẩn bị đề kiểm tra từ kho từ vựng HSK '+l+'…</div>';
+ let pool=[];
+ try{
+  pool=await fetchLevel(system==='old'?'old':'new', l);
+ }catch(e){
+  pool=vocab.filter(w=>w.l===l);
+ }
+ if(!pool.length) pool=vocab.filter(w=>w.l===l);
+ const picked=[...pool].sort(()=>Math.random()-.5).slice(0,12);
+ await translateList(picked.slice(0,8));
+ quizData=picked.slice(0,5);
+ quizPoolAll=pool;
+ quizIndex=0;quizScore=0;
+ showQuestion();
+}
+function showQuestion(){let area=document.getElementById('quizArea');if(quizIndex>=quizData.length){let best=Math.max(get('bestScore',0),quizScore);set('bestScore',best);updateStats();area.innerHTML=`<h3>Hoàn thành! 🌷</h3><p>Bạn đúng <b>${quizScore}/${quizData.length}</b> câu.</p><button class="btn" onclick="startQuiz()">Làm lại</button>`;return}let w=quizData[quizIndex],basePool=(typeof quizPoolAll!=='undefined'&&quizPoolAll.length>=4)?quizPoolAll:vocab.filter(x=>x.l===w.l);let others=basePool.filter(x=>x.c!==w.c).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...others].sort(()=>Math.random()-.5);area.innerHTML=`<div class="pill">Câu ${quizIndex+1}/${quizData.length}</div><h2 style="font-size:38px">${w.c}</h2><div class="pinyin">${w.p}</div><p>Từ này có nghĩa là gì?</p>${opts.map(o=>`<button class="option" data-answer="${o.c}">${o.m}</button>`).join('')}<p id="quizFeedback" class="small muted"></p>`;area.querySelectorAll('.option').forEach(b=>b.onclick=()=>{area.querySelectorAll('.option').forEach(x=>x.disabled=true);let ok=b.dataset.answer===w.c;if(ok){quizScore++;b.style.background='#e2f3e9'}else{b.style.background='#fae5eb';area.querySelectorAll('.option').forEach(x=>{if(x.dataset.answer===w.c)x.style.background='#e2f3e9'})}document.getElementById('quizFeedback').textContent=ok?'Chính xác!':'Đáp án đúng: '+w.m;let next=document.createElement('button');next.className='btn';next.textContent='Câu tiếp theo →';next.onclick=()=>{quizIndex++;showQuestion()};area.append(next)})}
 document.getElementById('startQuiz').onclick=startQuiz;
 document.getElementById('wordSearch').oninput=renderVocab;document.getElementById('wordType').onchange=renderVocab;document.getElementById('radSearch').oninput=renderRadicals;
 
-
-// ===== ÁNH DƯƠNG CUTE: expanded learning layer =====
-let vocabSystem='new', vocabLevel=1, vocabRange='new', loadedWords=[], activeTopic='';
-let currentStudyTab='vocabulary', activeLesson={level:1,index:0,title:'Chào hỏi và giới thiệu bản thân'};
 
 const charRadicalLookup = {
  '我':'bộ 戈 (Qua - binh khí)','你':'bộ 亻 (Nhân đứng - người)','他':'bộ 亻 (Nhân đứng)','她':'bộ 女 (Nữ - phụ nữ)',
@@ -679,28 +748,85 @@ async function fetchLevel(sys,level){
 // Categorize 100% of a level's words into its themed lessons with zero loss
 const lessonKeywordsByLevel={
  1:[
-  /pronunciation|tone|pinyin|sound|voice|phonetic/,
-  /hello|hi|name|call|i|me|you|he|she|we|they|mr|miss|please|thank|sorry|goodbye|我|你|他|她|叫|名字|您|谢|对不起|再见/,
-  /family|father|mother|dad|mom|son|daughter|friend|person|people|china|beijing|country|home|家|爸|妈|儿子|女儿|朋友|人|中国|北京/,
-  /one|two|three|four|five|six|seven|eight|nine|ten|hundred|number|money|how many|how much|age|piece|一|二|三|四|五|六|七|八|九|十|百|零|块|钱|几|多少|岁|个|本|些/,
-  /today|tomorrow|yesterday|now|year|month|day|week|hour|minute|morning|afternoon|evening|time|今天|明天|昨天|现在|年|月|日|号|星期|点|分钟|上午|中午|下午|时候/,
-  /eat|drink|food|rice|water|tea|fruit|apple|dish|cup|buy|shop|store|restaurant|eat|吃|喝|米饭|水|茶|水果|苹果|菜|杯子|买|商店|饭店|东西/,
-  /study|learn|school|student|teacher|book|read|write|word|chinese|work|job|doctor|hospital|学习|学校|学生|老师|书|读|写|字|汉语|工作|医生|医院|同学/,
-  /go|come|return|at|in|on|under|front|back|inside|up|down|plane|taxi|train|station|where|去|来|回|在|上|下|前|后|里|飞机|出租车|火车站|哪|这|那|坐|住/,
-  /weather|hot|cold|rain|beautiful|happy|like|love|good|big|small|many|few|天气|热|冷|下雨|漂亮|高兴|喜欢|爱|好|大|小|多|少|猫|狗/,
-  /is|am|are|have|not|no|very|too|all|both|can|will|able|what|who|how|why|是|有|没有|不|没|很|太|都|会|能|想|要|什么|谁|怎么|怎么样|吗|呢|了|的/
+  /^$/,
+  /^$/,
+  /^$/,
+  /^$/,
+  /hello|hi|name|call|please|thank|sorry|goodbye|meet|know|你好|您好|叫|名字|请|谢谢|不客气|对不起|没关系|再见|认识|高兴/,
+  /china|beijing|country|student|teacher|school|study|learn|chinese|book|read|write|word|classmate|中国|北京|国家|学生|老师|学校|学习|汉语|书|读|写|字|同学/,
+  /family|father|mother|dad|mom|son|daughter|friend|person|people|i|me|you|he|she|we|they|have|家|爸爸|妈妈|儿子|女儿|朋友|人|我|你|他|她|们|有|没有|的/,
+  /one|two|three|four|five|six|seven|eight|nine|ten|hundred|zero|number|age|how many|how much|piece|一|二|三|四|五|六|七|八|九|十|百|零|岁|几|多少|个|本|口|些/,
+  /today|tomorrow|yesterday|now|year|month|day|week|hour|minute|morning|noon|afternoon|evening|time|今天|明天|昨天|现在|年|月|日|号|星期|点|分钟|上午|中午|下午|时候/,
+  /eat|drink|food|rice|water|tea|fruit|apple|dish|cup|buy|shop|store|restaurant|money|dollar|吃|喝|米饭|水|茶|水果|苹果|菜|杯子|买|商店|饭店|东西|钱|块/,
+  /go|come|return|at|in|on|under|front|back|inside|up|down|plane|taxi|train|station|where|live|sit|去|来|回|在|上|下|前|后|里|飞机|出租车|火车站|哪|哪儿|这|那|坐|住/,
+  /weather|hot|cold|rain|beautiful|like|love|good|big|small|many|few|doctor|hospital|work|is|not|very|too|all|can|want|what|who|how|天气|热|冷|下雨|漂亮|喜欢|爱|好|大|小|多|少|医生|医院|工作|是|不|没|很|太|都|会|能|想|要|什么|谁|怎么|怎么样|吗|呢|了|猫|狗/
  ],
  2:[
-  /already|currently|before|after|every|times|hour|early|late|often|sometimes|first|again|已经|正在|以前|以后|每|次|小时|早|晚|经常|有时候|先|再|还|就|才/,
-  /husband|wife|child|brother|sister|tall|fat|thin|young|old|man|woman|丈夫|妻子|孩子|哥哥|姐姐|弟弟|妹妹|高|胖|瘦|年轻|老人|男人|女人|姓/,
-  /delicious|milk|egg|noodle|watermelon|coffee|fish|mutton|waiter|breakfast|lunch|好吃|牛奶|鸡蛋|面条|西瓜|咖啡|鱼|羊肉|服务员|早饭|午饭|晚饭|酒/,
-  /cheap|expensive|wear|color|red|white|black|watch|phone|clothes|shoe|give|send|便宜|贵|穿|颜色|红|白|黑|手表|手机|衣服|鞋|给|送|卖|花/,
-  /airport|bus|subway|boat|ship|far|near|left|right|beside|outside|road|pass|arrive|机场|公共汽车|地铁|船|远|近|左边|右边|旁边|外|路|过|到|走|跑|进|出/,
-  /sick|ill|medicine|body|eye|ear|hand|foot|head|tired|sleep|rest|run|swim|生病|药|身体|眼睛|耳朵|手|脚|头|累|睡觉|休息|跑步|游泳|起床|洗澡/,
-  /exam|test|question|prepare|sing|dance|travel|sport|newspaper|movie|play|考试|题|准备|唱歌|跳舞|旅游|运动|报纸|电影|玩|踢足球|打篮球|爱好/,
-  /work|company|help|tell|introduce|ask|answer|understand|know|wait|find|上班|公司|帮助|告诉|介绍|问|回答|懂|知道|等|找|希望|觉得|认为/,
-  /sunny|cloudy|snow|wind|flower|grass|tree|animal|spring|summer|autumn|winter|晴|阴|雪|风|花|草|树|动物|春|夏|秋|冬|环境/,
-  /because|so|but|although|compare|most|more|very|finish|still|also|因为|所以|但是|虽然|比|最|更|非常|真|完|着|过|得|地|吧/
+  /already|currently|before|after|every|times|hour|early|late|often|sometimes|first|again|just|已经|正在|以前|以后|每|次|小时|早|晚|经常|有时候|先|再|还|就|才|开始/,
+  /husband|wife|child|brother|sister|tall|fat|thin|young|old|man|woman|surname|family|丈夫|妻子|孩子|哥哥|姐姐|弟弟|妹妹|高|胖|瘦|年轻|老人|男人|女人|姓|家/,
+  /delicious|milk|egg|noodle|watermelon|coffee|fish|mutton|waiter|breakfast|lunch|dinner|wine|tea|好吃|牛奶|鸡蛋|面条|西瓜|咖啡|鱼|羊肉|服务员|早饭|午饭|晚饭|酒|茶/,
+  /cheap|expensive|wear|color|red|white|black|watch|phone|clothes|shoe|give|send|sell|buy|便宜|贵|穿|颜色|红|白|黑|手表|手机|衣服|鞋|给|送|卖|花/,
+  /airport|bus|subway|boat|ship|far|near|left|right|beside|outside|road|pass|arrive|walk|run|机场|公共汽车|地铁|船|远|近|左边|右边|旁边|外|路|过|到|走|跑|进|出|离/,
+  /sick|ill|medicine|body|eye|ear|hand|foot|head|tired|sleep|rest|swim|get up|wash|生病|药|身体|眼睛|耳朵|手|脚|头|累|睡觉|休息|游泳|起床|洗澡/,
+  /exam|test|question|prepare|sing|dance|travel|sport|newspaper|movie|play|football|basketball|hobby|考试|题|准备|唱歌|跳舞|旅游|运动|报纸|电影|玩|踢足球|打篮球|爱好|课/,
+  /work|company|help|tell|introduce|ask|answer|understand|know|wait|find|hope|think|believe|上班|公司|帮助|告诉|介绍|问|回答|懂|知道|等|找|希望|觉得|认为|事情/,
+  /sunny|cloudy|snow|wind|flower|grass|tree|animal|spring|summer|autumn|winter|environment|晴|阴|雪|风|花|草|树|动物|春|夏|秋|冬|环境|天气/,
+  /compare|most|more|very|quite|too|so|really|比|最|更|非常|真|太|极|差不多|一样/,
+  /finish|done|see|hear|arrive|experience|already|完|见|懂|到|过|着|了|得|地/,
+  /because|so|but|although|if|then|or|and|also|still|因为|所以|但是|虽然|如果|就|或者|和|也|还|吧|啊/
+ ],
+ 3:[
+  /plan|decide|choose|prepare|goal|future|hope|wish|weekend|holiday|计划|决定|选择|打算|目标|未来|希望|愿望|周末|假期|安排/,
+  /clever|smart|enthusiastic|kind|careful|serious|polite|cute|tall|thin|fat|appearance|personality|聪明|热情|善良|认真|仔细|礼貌|可爱|性格|脾气|长|像|年轻/,
+  /study|review|preview|exam|grade|score|level|improve|progress|dictionary|library|notebook|method|复习|预习|成绩|水平|提高|进步|词典|图书馆|笔记本|方法|解决|明白/,
+  /colleague|manager|boss|office|meeting|company|work|salary|interview|experience|ability|同事|经理|老板|办公室|会议|公司|工作|工资|面试|经验|能力|负责|完成/,
+  /health|exercise|sport|run|climb|diet|habit|sleep|healthy|fever|cold|hospital|check|健康|锻炼|体育|爬山|习惯|睡眠|发烧|感冒|检查|照顾|担心|舒服/,
+  /house|apartment|room|kitchen|bathroom|furniture|table|chair|fridge|air conditioner|clean|tidy|neighbor|房子|房间|厨房|洗手间|家具|桌子|椅子|冰箱|空调|打扫|干净|邻居/,
+  /shop|supermarket|price|discount|cheap|expensive|quality|service|convenient|gift|choose|超市|价格|打折|便宜|贵|质量|服务|方便|礼物|刷卡|现金/,
+  /travel|trip|scenery|map|passport|luggage|hotel|ticket|camera|photo|culture|history|famous|旅游|风景|地图|护照|行李|宾馆|票|照相机|照片|文化|历史|有名|名胜/,
+  /season|spring|summer|autumn|winter|climate|weather|sun|moon|cloud|wind|rain|snow|protect|environment|季节|春|夏|秋|冬|气候|太阳|月亮|云|刮风|保护|环境|树|花|草/,
+  /friend|relationship|help|care|understand|trust|apologize|forgive|agree|refuse|invite|关系|关心|理解|相信|道歉|原谅|同意|拒绝|邀请|请客|聊天|见面/,
+  /story|happen|suddenly|finally|actually|recently|past|memory|change|surprise|luck|故事|发生|突然|终于|其实|最近|过去|回忆|变化|奇怪|幸运|遇到/,
+  /up|down|out|in|back|over|take|bring|pass|move|put|passive|起来|下去|出来|进来|回去|过来|把|被|使|让|越来越|除了|如果|虽然/
+ ],
+ 4:[
+  /friend|social|communicate|contact|trust|impression|humor|enthusiastic|accompany|gather|交|联系|沟通|信任|印象|幽默|热情|陪|聚会|友谊|相处/,
+  /love|marry|wedding|husband|wife|romantic|family|parent|child|relative|happiness|爱情|结婚|婚礼|丈夫|妻子|浪漫|家庭|父母|亲戚|幸福|照顾/,
+  /career|job|profession|interview|resume|salary|bonus|promote|colleague|boss|ability|experience|职业|专业|简历|薪水|奖金|升职|能力|经验|竞争|成功|失败/,
+  /economy|business|market|company|customer|price|profit|cost|save|invest|bank|consume|经济|生意|市场|顾客|利润|成本|存|银行|消费|购物|打折|质量/,
+  /education|knowledge|think|method|research|professor|graduate|major|degree|ability|logic|教育|知识|思考|研究|教授|毕业|专业|学位|逻辑|阅读|积累/,
+  /health|nutrition|diet|exercise|stress|sleep|hospital|medicine|symptom|recover|habit|健康|营养|饮食|压力|睡眠|医院|药物|症状|恢复|习惯|减肥/,
+  /sport|match|win|lose|music|art|movie|perform|novel|hobby|relax|entertain|体育|比赛|赢|输|音乐|艺术|演出|小说|爱好|放松|娱乐|精彩/,
+  /travel|world|geography|capital|asia|europe|scenery|flight|visa|tour|explore|旅游|世界|地理|首都|亚洲|欧洲|风景|航班|签证|导游|探索/,
+  /nature|climate|pollution|protect|resource|energy|earth|forest|ocean|animal|plant|自然|气候|污染|保护|资源|能源|地球|森林|海洋|动物|植物|垃圾/,
+  /science|technology|internet|computer|software|data|invent|modern|develop|smart|科学|技术|互联网|电脑|软件|数据|发明|现代|发展|智能|数字/,
+  /media|news|information|report|advertise|internet|opinion|spread|public|journalist|媒体|新闻|信息|报道|广告|网络|观点|传播|公众|记者/,
+  /culture|tradition|custom|festival|history|art|language|respect|heritage|local|文化|传统|习俗|节日|历史|语言|尊重|遗产|民族|特色/,
+  /psychology|emotion|feeling|happy|sad|angry|nervous|confident|attitude|optimistic|value|心理|情绪|感情|难过|生气|紧张|自信|态度|乐观|价值|烦恼/,
+  /law|rule|order|duty|responsible|safe|traffic|society|citizen|forbid|allow|法律|规定|秩序|责任|安全|交通|社会|公民|禁止|允许|遵守/,
+  /not only|but also|no matter|since|even if|otherwise|therefore|however|moreover|不仅|而且|无论|既然|即使|否则|因此|然而|另外|究竟|到底/
+ ],
+ 5:[
+  /economy|trade|market|finance|invest|currency|import|export|consume|industry|commerce|经济|贸易|市场|金融|投资|货币|进口|出口|消费|产业|商业|商品/,
+  /enterprise|manage|strategy|leadership|cooperate|compete|brand|efficiency|profit|project|企业|管理|战略|领导|合作|竞争|品牌|效率|利润|项目|经营/,
+  /society|citizen|urban|rural|population|welfare|reform|develop|phenomenon|community|社会|公民|城市|农村|人口|福利|改革|发展|现象|社区|民生/,
+  /law|policy|system|rule|right|duty|court|judge|illegal|standard|contract|法律|政策|制度|规则|权利|义务|法院|违法|标准|合同|公平/,
+  /science|research|experiment|theory|discover|invent|innovate|academic|analyze|proof|科学|研究|实验|理论|发现|发明|创新|学术|分析|证明|探索/,
+  /technology|digital|network|data|information|artificial|software|hardware|device|satellite|技术|数字|网络|数据|信息|智能|软件|设备|卫星|通信/,
+  /education|train|talent|campus|lecture|scholar|wisdom|inspire|cultivate|knowledge|教育|培训|人才|校园|讲座|学者|智慧|启发|培养|知识/,
+  /medical|health|disease|treat|surgery|psychology|mental|physiology|nutrition|immune|医疗|健康|疾病|治疗|手术|心理|精神|生理|营养|预防/,
+  /environment|ecology|resource|energy|climate|pollution|recycle|sustain|forest|species|环境|生态|资源|能源|气候|污染|回收|持续|森林|物种|低碳/,
+  /literature|language|art|poetry|novel|express|rhetoric|style|classic|critic|translate|文学|语言|艺术|诗歌|小说|表达|修辞|风格|经典|评论|翻译/,
+  /history|culture|heritage|ancient|dynasty|civilization|tradition|custom|relic|ancestor|历史|文化|遗产|古代|朝代|文明|传统|风俗|文物|祖先/,
+  /psychology|behavior|cognition|conscious|emotion|personality|motivate|intuition|memory|心理|行为|认知|意识|情绪|性格|动机|直觉|记忆|思维/,
+  /family|generation|parent|child|educate|marriage|elder|duty|harmony|growth|家庭|代沟|父母|子女|教育|婚姻|老人|责任|和谐|成长/,
+  /communicate|negotiate|persuade|debate|compromise|cooperate|etiquette|diplomacy|tact|沟通|谈判|说服|辩论|妥协|合作|礼仪|外交|交际|表达/,
+  /consume|quality|service|brand|luxury|practical|fashion|satisfy|guarantee|消费|质量|服务|品牌|豪华|实用|时尚|满意|保障|售后/,
+  /press|news|public|opinion|media|report|rumor|truth|objective|phenomenon|新闻|舆论|媒体|报道|谣言|真相|客观|现象|热点|关注/,
+  /philosophy|value|life|wisdom|moral|spirit|ideal|destiny|meaning|attitude|哲学|价值|人生|智慧|道德|精神|理想|命运|意义|态度/,
+  /geography|nature|landscape|mountain|river|ocean|climate|universe|planet|explore|地理|自然|景观|山脉|河流|海洋|气候|宇宙|星球|探索/,
+  /academic|formal|verb|analyze|evaluate|implement|promote|maintain|establish|demonstrate|分析|评价|实施|促进|维持|建立|表明|体现|具备|承担/,
+  /idiom|proverb|adverb|conjunction|written|literary|moreover|nevertheless|consequently|成语|谚语|副词|连词|书面|因而|然而|毕竟|居然|究竟|简直/
  ]
 };
 
@@ -715,7 +841,8 @@ async function getLevelLessonBuckets(sys, level){
 
  if(rules){
   // Keyword-guided classification + balanced overflow so 100% of words are assigned
-  const maxPerBucket=Math.ceil(allWords.length/nLessons)+4;
+  const activeBuckets=rules.filter(r=>r.source!=='^$').length||nLessons;
+  const maxPerBucket=Math.ceil(allWords.length/activeBuckets)+6;
   allWords.forEach(w=>{
    const text=(w.c+' '+(w.en||'')+' '+w.m).toLowerCase();
    let target=-1;
@@ -725,10 +852,13 @@ async function getLevelLessonBuckets(sys, level){
     }
    }
    if(target===-1){
-    // Place in the least-populated bucket to preserve thematic balance and 100% coverage
-    let minIdx=0;
-    for(let i=1;i<nLessons;i++) if(buckets[i].length<buckets[minIdx].length) minIdx=i;
-    target=minIdx;
+    // Place in the least-populated thematic bucket (skipping /^$/ phonetic/stroke foundation lessons)
+    let minIdx=-1;
+    for(let i=0;i<nLessons;i++){
+     if(rules[i].source==='^$') continue;
+     if(minIdx===-1 || buckets[i].length<buckets[minIdx].length) minIdx=i;
+    }
+    target=minIdx===-1?0:minIdx;
    }
    buckets[target].push(w);
   });
@@ -776,105 +906,88 @@ function openLevel(sys,level){system=sys;currentCourse=level;renderCourse();go('
 const lessonData = {
   "1-0": {
     vocab: [
-      {c:"b p m f", p:"Thanh mẫu môi", m:"Âm môi - môi và môi - răng"},
-      {c:"d t n l", p:"Thanh mẫu đầu lưỡi", m:"Âm đầu lưỡi giữa"},
-      {c:"g k h", p:"Thanh mẫu cuống lưỡi", m:"Âm cuống lưỡi"},
-      {c:"j q x", p:"Thanh mẫu mặt lưỡi", m:"Âm mặt lưỡi trước"},
-      {c:"zh ch sh r", p:"Thanh mẫu uốn lưỡi", m:"Âm đầu lưỡi sau (cong lưỡi)"},
-      {c:"z c s", p:"Thanh mẫu đầu lưỡi trước", m:"Âm đầu lưỡi thẳng"},
-      {c:"a o e i u ü", p:"Vận mẫu đơn", m:"6 nguyên âm đơn cơ bản"}
+      {c:"b p m f", p:"Thanh mẫu môi", m:"b (p), p (p bật hơi), m (m), f (ph)"},
+      {c:"d t n l", p:"Thanh mẫu đầu lưỡi", m:"d (t), t (th bật hơi), n (n), l (l)"},
+      {c:"g k h", p:"Thanh mẫu cuống lưỡi", m:"g (c/k), k (kh bật hơi), h (h/kh nhẹ)"},
+      {c:"j q x", p:"Thanh mẫu mặt lưỡi", m:"j (ch nhẹ), q (ch bật hơi), x (x nhẹ)"},
+      {c:"zh ch sh r", p:"Thanh mẫu uốn lưỡi", m:"zh (tr), ch (tr bật hơi), sh (s nặng), r (r)"},
+      {c:"z c s", p:"Thanh mẫu đầu lưỡi trước", m:"z (tx), c (tx bật hơi), s (x)"},
+      {c:"a o e i u ü", p:"6 Vận mẫu đơn", m:"a, ô/ua, ơ/ưa, i, u, uy (tròn môi)"},
+      {c:"mā · má · mǎ · mà", p:"4 Thanh điệu chuẩn", m:"Thanh 1 ngang · Thanh 2 lên · Thanh 3 xuống-lên · Thanh 4 dứt khoát"}
     ],
     grammar: {
-      formula: "Thanh mẫu + Vận mẫu + Thanh điệu = Âm tiết",
-      desc: "Mỗi âm tiết tiếng Trung thường gồm 3 phần. Chú ý: j, q, x khi đi với ü thì bỏ hai dấu chấm trên đầu (ju, qu, xu) nhưng vẫn đọc là ü.",
-      ex: "mā (mẹ) · nǐ (bạn) · hǎo (tốt) · qù (đi)",
-      tip: "Phân biệt âm bật hơi (p, t, k, q, ch, c) bằng cách đặt tờ giấy trước miệng: bật hơi làm giấy rung."
+      formula: "Âm tiết tiếng Trung = Thanh mẫu + Vận mẫu + Thanh điệu",
+      desc: "Tiếng Trung có 21 thanh mẫu, 6 vận mẫu đơn và 4 thanh điệu chính + 1 thanh nhẹ. Nhóm bật hơi (p, t, k, q, ch, c) cần đẩy luồng hơi mạnh ra khỏi miệng.",
+      ex: "bā (8) · pá (leo) · mǎ (ngựa) · dà (to) · jī (gà) · qī (7) · xī (tây)",
+      tip: "Quy tắc viết Pinyin: j, q, x khi ghép với ü thì bỏ hai dấu chấm trên đầu (viết là ju, qu, xu) nhưng vẫn đọc tròn môi âm ü."
     },
-    sample: {zh:"bā · pá · mǎ · dà · tā · nǐ · hǎo · qù", py:"Thanh 1 · Thanh 2 · Thanh 3 · Thanh 4", vi:"Luyện phát âm chuẩn 21 thanh mẫu kết hợp vận mẫu đơn."},
-    reading: {q:"Khi nào chữ 'ü' được viết bỏ hai dấu chấm thành 'u'?", a:"Khi đứng sau các thanh mẫu j, q, x (ví dụ: ju, qu, xu)."},
-    dialogue: [["A","bā (8) - pá (leo) - mǎ (ngựa) - dà (to)"],["B","jī (gà) - qī (7) - xī (tây) - qù (đi)"],["A","zhī (biết) - chī (ăn) - shī (sư) - rì (ngày)"],["B","zī (tư) - cī (từ) - sī (tư)"]],
-    quiz: {q:"Âm tiết nào sau đây viết đúng quy tắc Pinyin khi kết hợp với 'ü'?", opts:["jü","qu","xü"], ans:1, exp:"j, q, x đi với ü phải bỏ hai dấu chấm trên đầu, viết là ju, qu, xu."}
+    sample: {zh:"bā · pá · mǎ · dà · jī · qī · xī · zhī · chī · shī · rì", py:"Luyện 21 thanh mẫu + 6 vận mẫu đơn + 4 thanh điệu", vi:"Đọc rõ độ bật hơi và giữ đúng cao độ của từng thanh điệu."},
+    reading: {q:"Nhóm thanh mẫu nào sau đây đều là âm bật hơi?", a:"p, t, k, q, ch, c (khi phát âm có luồng hơi bật mạnh làm rung tờ giấy đặt trước miệng)."},
+    dialogue: [["A","mā (mẹ) - má (gai) - mǎ (ngựa) - mà (mắng)"],["B","bā (tám) - pā (nằm sấp) - dā (đáp) - tā (anh ấy)"],["A","jī (gà) - qī (bảy) - xī (tây) - qù (đi)"],["B","zhī (biết) - chī (ăn) - shī (sư) - rì (ngày)"]],
+    quiz: {q:"Âm tiết nào viết đúng quy tắc Pinyin khi thanh mẫu 'q' ghép với vận mẫu 'ü'?", opts:["qü","qu","qiu"], ans:1, exp:"j, q, x đi với ü phải bỏ hai dấu chấm trên đầu, viết thành ju, qu, xu."}
   },
   "1-1": {
     vocab: [
-      {c:"妈", p:"mā", m:"mẹ (Thanh 1: cao và ngang)"},
-      {c:"麻", p:"má", m:"cây gai, tê (Thanh 2: đi lên từ trung lên cao)"},
-      {c:"马", p:"mǎ", m:"con ngựa (Thanh 3: xuống thấp rồi lên)"},
-      {c:"骂", p:"mà", m:"mắng (Thanh 4: dứt khoát từ cao xuống thấp)"},
-      {c:"吗", p:"ma", m:"không? (Thanh nhẹ: đọc ngắn, nhẹ, không dấu)"}
+      {c:"ai ei ao ou", p:"Vận mẫu kép", m:"ai, ây, ao, âu"},
+      {c:"an en ang eng ong", p:"Vận mẫu mũi trước & sau", m:"an, ân, ang, âng, ung"},
+      {c:"ia ie iao iou(iu)", p:"Vận mẫu bắt đầu bằng i", m:"ia, iê, iêu, iêu (viết tắt là iu)"},
+      {c:"ua uo uai uei(ui)", p:"Vận mẫu bắt đầu bằng u", m:"ua, uô, uai, uây (viết tắt là ui)"},
+      {c:"你好", p:"nǐ hǎo → ní hǎo", m:"Biến điệu thanh 3: hai thanh 3 đi liền → thanh 2 + thanh 3"},
+      {c:"不是 / 不去", p:"bù shì → bú shì", m:"Biến điệu của 不: đứng trước thanh 4 đọc thành thanh 2 (bú)"},
+      {c:"一个 / 一天", p:"yī gè → yí gè / yì tiān", m:"Biến điệu của 一: trước thanh 4 đọc yí; trước thanh 1,2,3 đọc yì"}
     ],
     grammar: {
-      formula: "Thanh 1 (ˉ) · Thanh 2 (ˊ) · Thanh 3 (ˇ) · Thanh 4 (ˋ) · Thanh nhẹ",
-      desc: "Thanh điệu quyết định nghĩa của từ. Cùng âm 'ma' nhưng khác thanh điệu sẽ mang nghĩa hoàn toàn khác nhau.",
-      ex: "妈妈骑马，马慢，妈妈骂马。",
-      tip: "Thanh 3 khi đứng trước thanh 1, 2, 4 chỉ đọc nửa thanh 3 (hạ giọng xuống thấp rồi chuyển sang âm tiếp theo, không kéo lên cao)."
+      formula: "Thanh 3 + Thanh 3 → Thanh 2 + Thanh 3  |  不/一 + Thanh 4 → bú / yí",
+      desc: "1) Vận mẫu iou, uei, uen khi đứng sau thanh mẫu được viết tắt thành iu, ui, un (ví dụ: liù, guì, lún). 2) Biến điệu chỉ thay đổi cách đọc thực tế, không đổi dấu thanh trên chữ Pinyin.",
+      ex: "你好 (ní hǎo) · 可以 (kéyǐ) · 不是 (bú shì) · 一个 (yí gè) · 一天 (yì tiān)",
+      tip: "Khi đếm số (yī, èr, sān) hoặc đứng cuối từ (dì-yī), chữ '一' giữ nguyên thanh 1."
     },
-    sample: {zh:"妈妈骑马，马慢，妈妈骂马。", py:"Māma qí mǎ, mǎ màn, māma mà mǎ.", vi:"Mẹ cưỡi ngựa, ngựa đi chậm, mẹ mắng ngựa."},
-    reading: {q:"Thanh điệu nào đọc ngắn, nhẹ và không đánh dấu thanh trên Pinyin?", a:"Thanh nhẹ (ví dụ: 吗 ma, 呢 ne, 妈妈 māma)."},
-    dialogue: [["A","mā - má - mǎ - mà"],["B","nǐ hǎo - xièxie - zàijiàn"],["A","bàba (bố) - māma (mẹ)"],["B","gēge (anh trai) - mèimei (em gái)"]],
-    quiz: {q:"Từ 'mǎ' (con ngựa) mang thanh điệu số mấy?", opts:["Thanh 1","Thanh 3","Thanh 4"], ans:1, exp:"Dấu (ˇ) trên chữ ǎ là ký hiệu của Thanh 3."}
+    sample: {zh:"你好！我不是老师，我买了一本书和一个苹果。", py:"Nǐ hǎo! Wǒ bú shì lǎoshī, wǒ mǎi le yì běn shū hé yí ge píngguǒ.", vi:"Xin chào! Tôi không phải giáo viên, tôi đã mua một quyển sách và một quả táo."},
+    reading: {q:"Trong cụm từ '一本书' (yī běn shū), chữ '一' biến điệu đọc thành thanh mấy?", a:"Đọc thành thanh 4 (yì běn shū) vì đứng trước lượng từ 'běn' mang thanh 3."},
+    dialogue: [["A","你好 (ní hǎo)！我可以 (kéyǐ) 进来吗？"],["B","请进！你不是 (bú shì) 王明吗？"],["A","我不是，我买了一杯茶 (yì bēi chá)。"],["B","我买了一个杯子 (yí ge bēizi)。"]],
+    quiz: {q:"Khi đứng trước một âm tiết mang thanh 4 (ví dụ: 去 qù), chữ '不' (bù) biến điệu đọc thành gì?", opts:["bú (thanh 2)","bǔ (thanh 3)","bū (thanh 1)"], ans:0, exp:"'不' đứng trước thanh 4 biến thành thanh 2: bú qù, bú shì."}
   },
   "1-2": {
     vocab: [
-      {c:"你好", p:"nǐ hǎo → ní hǎo", m:"xin chào (Biến điệu 2 thanh 3)"},
-      {c:"可以", p:"kěyǐ → kéyǐ", m:"có thể (Biến điệu 2 thanh 3)"},
-      {c:"不是", p:"bù shì → bú shì", m:"không phải (Biến điệu của 不)"},
-      {c:"不去", p:"bù qù → bú qù", m:"không đi (Biến điệu của 不)"},
-      {c:"一天", p:"yī tiān → yì tiān", m:"một ngày (Biến điệu của 一)"},
-      {c:"一个", p:"yī gè → yí gè", m:"một cái (Biến điệu của 一)"}
+      {c:"一 (横)", p:"yī · nét ngang", m:"Viết từ trái sang phải (ví dụ: 一, 三)"},
+      {c:"丨 (竖)", p:"shù · nét sổ", m:"Viết từ trên xuống dưới (ví dụ: 十, 中)"},
+      {c:"丿 (撇) & ㇏ (捺)", p:"piě & nà · phẩy & mác", m:"Phẩy trước, mác sau (ví dụ: 人, 大, 天)"},
+      {c:"丶 (点) & ㇀ (提)", p:"diǎn & tí · chấm & hất", m:"Nét chấm nhỏ và nét hất lên (ví dụ: 主, 我)"},
+      {c:"𠃍 (折) & 亅 (钩)", p:"zhé & gōu · gập & móc", m:"Nét gập góc và nét móc cuối (ví dụ: 口, 了, 小)"},
+      {c:"国 / 回", p:"guó / huí", m:"Quy tắc: Vào trước đóng sau (viết khung ngoài, viết ruột, đóng đáy sau cùng)"},
+      {c:"小 / 水", p:"xiǎo / shuǐ", m:"Quy tắc: Giữa trước hai bên sau (với chữ đối xứng trái-phải)"}
     ],
     grammar: {
-      formula: "Thanh 3 + Thanh 3 → Thanh 2 + Thanh 3 | 不/一 + Thanh 4 → Thanh 2",
-      desc: "1) Hai thanh 3 đi liền nhau thì âm tiết đầu đọc thành thanh 2 (chữ viết Pinyin vẫn giữ nguyên thanh 3). 2) '不' và '一' đứng trước thanh 4 đọc thành thanh 2 (bú, yí).",
-      ex: "你好 (ní hǎo) · 不是 (bú shì) · 一个 (yí gè)",
-      tip: "Khi đếm số (yī, èr, sān) hoặc đứng cuối từ (dì-yī), '一' vẫn giữ nguyên thanh 1."
+      formula: "7 Quy tắc bút thuận: Ngang trước sổ sau · Phẩy trước mác sau · Trên trước dưới sau · Trái trước phải sau · Ngoài trước trong sau · Vào trước đóng sau · Giữa trước hai bên sau",
+      desc: "Viết đúng bút thuận giúp chữ Hán vuông vức, cân đối và tra từ điển theo số nét chính xác.",
+      ex: "十 (一 → 丨) · 人 (丿 → ㇏) · 你 (亻 → 尔) · 国 (冂 → 玉 → 一)",
+      tip: "Với các chữ có bộ 辶 (sước) như 这, 进, 远: viết phần bên trong trước, bộ 辶 viết sau cùng."
     },
-    sample: {zh:"你好！我不是老师，我是一个学生。", py:"Nǐ hǎo! Wǒ bú shì lǎoshī, wǒ shì yí ge xuésheng.", vi:"Xin chào! Tôi không phải giáo viên, tôi là một sinh viên."},
-    reading: {q:"Trong cụm từ '不是' (bù shì), chữ '不' được biến điệu đọc thành thanh mấy?", a:"Đọc thành thanh 2 (bú shì) vì đứng trước chữ 'shì' mang thanh 4."},
-    dialogue: [["A","你好！我可以进来吗？"],["B","请进！你不是大卫吗？"],["A","我是大卫，我买了一本书。"],["B","太好了！"]],
-    quiz: {q:"Cụm từ '你好' khi phát âm tự nhiên sẽ đọc biến điệu như thế nào?", opts:["ní hǎo","nì hǎo","nī hǎo"], ans:0, exp:"Hai thanh 3 đi liền nhau, chữ đầu tiên biến thành thanh 2: ní hǎo."}
+    sample: {zh:"一、十、人、大、三、好、小、水、国、这", py:"yī, shí, rén, dà, sān, hǎo, xiǎo, shuǐ, guó, zhè", vi:"10 chữ Hán kinh điển đại diện cho 8 nét cơ bản và 7 quy tắc bút thuận."},
+    reading: {q:"Với chữ '这' (có bộ 辶 ở ngoài), bộ phận nào được viết trước?", a:"Viết phần chữ '文' bên trong trước, rồi mới viết bộ 辶 (sước) bao bên ngoài sau cùng."},
+    dialogue: [["A","'好' 字怎么写？"],["B","先写左边的 '女'，再写右边的 '子'。(Trái trước, phải sau)"],["A","'国' 字呢？"],["B","先写外框，再写里面的 '玉'，最后封口。(Vào trước, đóng sau)"]],
+    quiz: {q:"Khi viết chữ đối xứng như '小' (nhỏ) hoặc '水' (nước), nét nào viết đầu tiên?", opts:["Nét bên trái","Nét sổ móc ở giữa","Nét bên phải"], ans:1, exp:"Quy tắc bút thuận: Với chữ đối xứng trái-phải, viết nét ở giữa trước rồi mới viết hai bên."}
   },
   "1-3": {
     vocab: [
-      {c:"一", p:"yī", m:"số 1 (Nét ngang 横)"},
-      {c:"十", p:"shí", m:"số 10 (Ngang trước, sổ sau)"},
-      {c:"人", p:"rén", m:"người (Phẩy trước, mác sau)"},
-      {c:"三", p:"sān", m:"số 3 (Từ trên xuống dưới)"},
-      {c:"月", p:"yuè", m:"trăng, tháng (Từ ngoài vào trong)"},
-      {c:"国", p:"guó", m:"nước, quốc gia (Vào nhà trước, đóng cửa sau)"},
-      {c:"小", p:"xiǎo", m:"nhỏ (Giữa trước, hai bên sau)"}
+      {c:"好 (女 + 子)", p:"hǎo · kết cấu trái-phải", m:"Ghép bộ Nữ (phụ nữ) và Tử (con cái) → tốt đẹp"},
+      {c:"明 (日 + 月)", p:"míng · kết cấu trái-phải", m:"Ghép bộ Nhật (mặt trời) và Nguyệt (mặt trăng) → sáng sủa"},
+      {c:"休 (亻 + 木)", p:"xiū · kết cấu trái-phải", m:"Người (亻) tựa vào cây (木) → nghỉ ngơi"},
+      {c:"家 (宀 + 豕)", p:"jiā · kết cấu trên-dưới", m:"Mái nhà (宀) che chở bên trên → gia đình, nhà"},
+      {c:"国 (囗 + 玉)", p:"guó · kết cấu bao quanh", m:"Khung biên giới (囗) bao quanh ngọc quý (玉) → đất nước"},
+      {c:"看 (手 + 目)", p:"kàn · kết cấu trên-dưới", m:"Tay (手) che trên mắt (目) để nhìn xa → nhìn, xem"},
+      {c:"吃 / 喝 (口)", p:"chī / hē · bộ Khẩu (口)", m:"Có bộ 口 (miệng) bên trái → liên quan đến ăn, uống"}
     ],
     grammar: {
-      formula: "Ngang trước sổ sau · Phẩy trước mác sau · Trên trước dưới sau · Trái trước phải sau",
-      desc: "7 quy tắc bút thuận chuẩn giúp viết chữ Hán cân đối, nhanh và đẹp: Ngoài trước trong sau, vào trước đóng sau (như chữ 国, 回), giữa trước hai bên sau (như chữ 小, 水).",
-      ex: "十 (一 → 丨) · 人 (丿 → ㇏) · 国 (冂 → 玉 → 一)",
-      tip: "Luôn viết nét ngang đóng đáy cuối cùng sau khi đã hoàn thành các nét bên trong khung."
+      formula: "4 Kết cấu chữ Hán chính: Độc thể · Trái-Phải · Trên-Dưới · Bao quanh",
+      desc: "Hơn 80% chữ Hán là chữ hình thanh gồm 2 phần: Bộ thủ gợi ý nghĩa (ví dụ: 氵 liên quan nước, 讠 liên quan lời nói, 女 liên quan phụ nữ) và phần biểu âm gợi cách đọc.",
+      ex: "妈 (女 + 马) · 河 (氵 + 可) · 说 (讠 + 兑) · 饭 (饣 + 反)",
+      tip: "Ghi nhớ 30 bộ thủ tần suất cao giúp bạn đoán nghĩa và nhớ mặt chữ Hán nhanh gấp 3 lần."
     },
-    sample: {zh:"一、二、三、十、人、大、天、小、国、中", py:"yī, èr, sān, shí, rén, dà, tiān, xiǎo, guó, zhōng", vi:"10 chữ Hán cơ bản minh họa đầy đủ 7 quy tắc bút thuận."},
-    reading: {q:"Với chữ có khung bao quanh kín như chữ '国' (quốc), nét nào viết cuối cùng?", a:"Nét ngang ở đáy khung (đóng cửa sau cùng)."},
-    dialogue: [["A","'十' 怎么写？"],["B","先写横，再写竖。(Viết ngang trước, sổ sau)"],["A","'国' 呢？"],["B","先写外框，再写里面，最后封口。(Ngoài trước, trong sau, cuối cùng đóng khung)"]],
-    quiz: {q:"Khi viết chữ '人' (nhân), thứ tự nét đúng là gì?", opts:["Nét mác trước, nét phẩy sau","Nét phẩy trước, nét mác sau","Viết từ dưới lên trên"], ans:1, exp:"Quy tắc bút thuận chuẩn: Phẩy (丿) trước, Mác (㇏) sau."}
-  },
-  "1-4": {
-    vocab: [
-      {c:"你好", p:"nǐ hǎo", m:"xin chào"},
-      {c:"您好", p:"nín hǎo", m:"chào ngài/thầy/cô (kính trọng)"},
-      {c:"叫", p:"jiào", m:"tên là, gọi là"},
-      {c:"什么", p:"shénme", m:"cái gì, gì"},
-      {c:"名字", p:"míngzi", m:"tên"},
-      {c:"认识", p:"rènshi", m:"quen biết"},
-      {c:"高兴", p:"gāoxìng", m:"vui mừng"}
-    ],
-    grammar: {
-      formula: "你叫什么名字？ → 我叫 + [Tên]",
-      desc: "Dùng để hỏi và giới thiệu tên. Khi chào người lớn tuổi, thầy cô hoặc cấp trên, dùng 您好 (nín hǎo) thay cho 你好.",
-      ex: "你好！我叫安娜。认识你很高兴！",
-      tip: "Trong câu '认识你很高兴', 很 đóng vai trò làm nhẹ câu chứ không nhất thiết dịch là 'rất'."
-    },
-    sample: {zh:"你好！我叫王明，你叫什么名字？我叫安娜，认识你很高兴！", py:"Nǐ hǎo! Wǒ jiào Wáng Míng, nǐ jiào shénme míngzi? Wǒ jiào Ānnà, rènshi nǐ hěn gāoxìng!", vi:"Xin chào! Tôi tên Vương Minh, bạn tên là gì? Tôi tên Anna, rất vui được quen biết bạn!"},
-    reading: {q:"Khi gặp giáo viên hoặc người lớn tuổi, nên dùng từ chào nào cho lịch sự?", a:"Dùng '您好' (nín hǎo) hoặc '老师好' (lǎoshī hǎo)."},
-    dialogue: [["A","你好！你叫什么名字？"],["B","我叫安娜。你呢？"],["A","我叫大卫。认识你很高兴！"],["B","认识你我也很高兴！"]],
-    quiz: {q:"Câu hỏi '你叫什么名字？' dùng để hỏi thông tin gì?", opts:["Hỏi tuổi","Hỏi tên","Hỏi quốc tịch"], ans:1, exp:"什么名字 nghĩa là 'tên gì'."}
+    sample: {zh:"好、明、休、家、国、看、吃、喝、说、河", py:"hǎo, míng, xiū, jiā, guó, kàn, chī, hē, shuō, hé", vi:"Nhận diện cấu tạo chữ Hán qua các bộ thủ thông dụng nhất."},
+    reading: {q:"Vì sao các chữ 吃 (ăn), 喝 (uống), 叫 (gọi), 唱 (hát) đều có bộ 口 (Khẩu) bên trái?", a:"Vì bộ 口 (miệng) biểu thị ý nghĩa liên quan đến hoạt động của miệng như ăn uống và lời nói."},
+    dialogue: [["A","'妈' 字左边是什么部首？"],["B","是女字旁 (女)，表示跟女性有关。"],["A","右边呢？"],["B","右边是 '马' (mǎ)，提示读音。"]],
+    quiz: {q:"Chữ nào dưới đây có bộ 氵 (Thủy - liên quan đến nước)?", opts:["河 (sông)","饭 (cơm)","说 (nói)"], ans:0, exp:"Chữ '河' (hé - con sông) có bộ 氵 (ba chấm thủy) ở bên trái."}
   },
   "1-5": {
     vocab: [
@@ -994,7 +1107,8 @@ async function openStudyLesson(level,index){
  const selectorHtml = `<select id="studyLessonSelect" class="field" style="margin-top:8px;max-width:100%" onchange="openStudyLesson(${level}, +this.value)">` +
    list.map((t, idx) => `<option value="${idx}" ${idx===index?'selected':''}>${safeText(t)}</option>`).join('') +
    `</select>`;
- document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · ${safeText(activeLesson.title)}</h3><p class="small muted">Toàn bộ từ vựng của cấp HSK ${level} được phân loại đủ vào ${list.length} bài chủ đề. Chuyển nhanh bài khác tại đây:</p>${selectorHtml}`;
+ const isDone=get('doneLessons',[]).includes(level+'-'+index);
+ document.getElementById('studyLessonTitle').innerHTML=`<div class="pagehead" style="margin:0"><div><h3>HSK ${level} · ${safeText(activeLesson.title)}</h3><p class="small muted">Liên kết đồng bộ với Lộ trình, Kho từ vựng & Flashcards (${system==='old'?'HSK 2.0':'HSK 3.0'}):</p></div><div class="toolbar" style="margin:0"><button class="btn ${isDone?'green':'ghost'}" id="studyDoneBtn" onclick="toggleLesson('${level}-${index}', !get('doneLessons',[]).includes('${level}-${index}')); openStudyLesson(${level},${index})">${isDone?'✓ Đã hoàn thành bài':'○ Đánh dấu hoàn thành'}</button><button class="btn soft" onclick="startLessonFlashcards(${level},${index})">🃏 Flashcard bài này</button></div></div>${selectorHtml}`;
  go('study');
  await renderStudy();
 }
@@ -1010,13 +1124,16 @@ async function renderStudy(){
  }catch(e){
   bucketWords=vocab.filter(w=>w.l===level);
  }
+ const key = level + '-' + index;
+ const hasCustomLesson = Boolean(lessonData[key]);
  const data = getLessonContent(level, index);
+ // For Pinyin/Tone/Stroke foundation lessons (1-0, 1-1, 1-2), bucketWords is intentionally empty so it shows Pinyin/Stroke content instead of random HSK vocab!
  const displayVocab = bucketWords.length ? bucketWords : data.vocab;
- const s = bucketWords.length ? {
+ const s = (!bucketWords.length || hasCustomLesson) ? data.sample : {
   zh: bucketWords.slice(0,5).map(w=>w.c).join(' · '),
   py: bucketWords.slice(0,5).map(w=>w.p).join(' · '),
   vi: bucketWords.slice(0,5).map(w=>w.m).join(' ; ')
- } : data.sample;
+ };
 
  if(currentStudyTab==='vocabulary'){
   const renderCards = () => {
@@ -1027,11 +1144,14 @@ async function renderStudy(){
       <div class="pinyin">${safeText(v.p)}</div>
       <b>${safeText(v.m)}</b>
       <div class="explain">🧩 ${safeText(characterHint(v.c))}</div>
-      <div class="toolbar"><button class="btn ghost" onclick="speak('${safeText(v.c)}')">🔊 Nghe</button><button class="btn soft" onclick="saveWord('${safeText(v.c)}')">☆ Lưu sổ tay</button></div>
+      <div class="toolbar"><button class="btn green" onclick="markLearned('${safeText(v.c)}')">✓ Đã học</button><button class="btn soft" onclick="saveWord('${safeText(v.c)}')">☆ Cần ôn</button><button class="btn ghost" onclick="speak('${safeText(v.c)}')">🔊 Nghe</button></div>
     </div>`).join('');
   };
-  box.innerHTML=`<h3>📚 Từ vựng trọng tâm — ${safeText(activeLesson.title)}</h3>
-  <div class="statusline">Bài học này gồm <b>${displayVocab.length} từ vựng</b> thuộc chủ đề <b>${safeText(activeLesson.title)}</b> (nằm trong tổng số ${(HSK_TARGETS[sys]?.[level]?.new||displayVocab.length).toLocaleString('vi-VN')} từ mới của HSK ${level}).</div>
+  const isFoundation = level===1 && index<=3;
+  box.innerHTML=`<h3>${isFoundation?'🔤 Bảng phiên âm & quy tắc nền tảng':'📚 Từ vựng trọng tâm'} — ${safeText(activeLesson.title)}</h3>
+  <div class="statusline">${isFoundation
+    ? `Đây là bài nền tảng về <b>${safeText(activeLesson.title)}</b> (chưa nạp từ vựng HSK ngẫu nhiên để bạn tập trung luyện chuẩn phát âm & nét chữ trước).`
+    : `Bài học này gồm <b>${displayVocab.length} từ vựng</b> thuộc chủ đề <b>${safeText(activeLesson.title)}</b> (nằm trong tổng số ${(HSK_TARGETS[sys]?.[level]?.new||displayVocab.length).toLocaleString('vi-VN')} từ mới của HSK ${level}).`}</div>
   <div id="lessonVocabGrid" class="grid" style="margin-top:12px"></div>
   <div class="example" style="margin-top:14px"><b>Tổ hợp từ mẫu của bài:</b><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div>${safeText(s.vi)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(s.zh)}')">🔊 Nghe mẫu</button></div>`;
   renderCards();
@@ -1042,7 +1162,7 @@ async function renderStudy(){
   <div class="formula">${safeText(g.formula)}</div>
   <p>${safeText(g.desc)}</p>
   <div class="example"><b>Ví dụ minh họa:</b><div class="zh">${safeText(g.ex)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(g.ex)}')">🔊 Nghe ví dụ</button></div>
-  <p class="explain">⚠️ <b>Lưu ý quan trọng:</b> ${safeText(g.tip)}</p>`;
+  <p class="explain">⚠️ <b>Lưu ý quan trọng:</b> ${safeText(g.tip)}</p><div class="toolbar"><button class="btn soft" onclick="jumpToGrammarLevel(${level})">📖 Xem toàn bộ ngữ pháp HSK ${level} →</button></div>`;
  }else if(currentStudyTab==='listening'){
   box.innerHTML=`<h3>🎧 Luyện nghe — ${safeText(activeLesson.title)}</h3><p>Nghe cụm từ và câu mẫu của bài 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo thanh điệu chuẩn.</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">▶ Phát âm tiếng Trung chuẩn</button>`;
  }else if(currentStudyTab==='speaking'){
@@ -1056,11 +1176,17 @@ async function renderStudy(){
   const firstWord = displayVocab[0]?.c || '好';
   const chars = [...firstWord].filter(ch => /[一-龥]/.test(ch));
   const targetChar = chars[0] || '好';
-  box.innerHTML=`<h3>✏️ Tập viết chữ Hán — ${safeText(activeLesson.title)}</h3><p>Luyện viết chữ trọng tâm của bài: <b style="font-size:24px;color:#71699f">${targetChar}</b> (${safeText(characterHint(targetChar))})</p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div>`;
+  box.innerHTML=`<h3>✏️ Tập viết chữ Hán — ${safeText(activeLesson.title)}</h3><p>Luyện viết chữ trọng tâm của bài: <b style="font-size:24px;color:#71699f">${targetChar}</b> (${safeText(characterHint(targetChar))})</p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button><button class="btn ghost" onclick="jumpToRadicals()">🌿 Tra cứu bảng Bộ thủ →</button></div>`;
   initWritingCanvas();
  }else if(currentStudyTab==='dialogue'){
   const lines = data.dialogue;
   box.innerHTML=`<h3>💬 Hội thoại / Luyện tập — ${safeText(activeLesson.title)}</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who}:</b> ${safeText(line)} <button class="btn ghost" onclick="speak('${safeText(line)}')">🔊</button></div>`).join('')}<p class="small muted">Bấm biểu tượng loa để nghe từng câu và luyện đọc theo.</p>`;
+ }else if(hasCustomLesson && data.quiz && !bucketWords.length){
+  const qz = data.quiz;
+  box.innerHTML=`<h3>🎯 Kiểm tra kiến thức bài học — ${safeText(activeLesson.title)}</h3>
+  <p><b>${safeText(qz.q)}</b></p>` +
+    qz.opts.map((opt, idx) => `<button class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(b=>b.disabled=true); this.style.background='${idx===qz.ans?'#e2f3e9':'#fae5eb'}'; document.getElementById('lessonQuizFb').textContent='${idx===qz.ans?'Chính xác! ':'Chưa đúng. '}${safeText(qz.exp).replace(/'/g, "\\'")}'">${safeText(opt)}</button>`).join('') +
+    `<p id="lessonQuizFb" class="small" style="font-weight:700;margin-top:10px;color:#5d5685"></p>`;
  }else{
   const pool = displayVocab.length >= 4 ? displayVocab : vocab.filter(w=>w.l===level);
   const picked = [...pool].sort(()=>Math.random()-0.5).slice(0,4);
@@ -1096,9 +1222,9 @@ function clearWriting(){if(writingCtx&&writingCanvas)writingCtx.clearRect(0,0,wr
 function downloadWriting(){if(!writingCanvas)return;const a=document.createElement('a');a.download='anh-duong-bai-viet.png';a.href=writingCanvas.toDataURL('image/png');a.click();}
 function openStudyTab(tab){currentStudyTab=tab;renderStudy();}
 document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.onclick=()=>openStudyTab(b.dataset.tab));
-document.getElementById('studySystem').onchange=()=>{system=document.getElementById('studySystem').value==='new'?'new':'old';};
-document.getElementById('studyLevel').onchange=()=>{openStudyLesson(+document.getElementById('studyLevel').value, 0);};
-document.getElementById('vocabSystem').onchange=()=>{vocabSystem=document.getElementById('vocabSystem').value;loadVocabulary();};
+document.getElementById('studySystem').onchange=()=>{syncSystem(document.getElementById('studySystem').value);};
+document.getElementById('studyLevel').onchange=()=>{const lvl=+document.getElementById('studyLevel').value;syncLevel(lvl);openStudyLesson(lvl, 0);};
+document.getElementById('vocabSystem').onchange=()=>{syncSystem(document.getElementById('vocabSystem').value);};
 document.getElementById('vocabRange').onchange=()=>{vocabRange=document.getElementById('vocabRange').value;loadVocabulary();};
 document.getElementById('topicFilter').onchange=renderVocab;
 document.getElementById('wordSearch').oninput=renderVocab;
@@ -1113,7 +1239,13 @@ function updateStats(){
  document.getElementById('overallProgress').style.width=p+'%';
  document.getElementById('progressText').textContent=`Đã đánh dấu ${a.length} từ. Tiến độ tính theo mốc tham khảo 3.600 từ HSK 3.0 (HSK 1–5).`;
 }
-renderCourse();renderVocab();renderGrammar();renderRadicals();renderFlash();updateStats();loadVocabulary();
+syncSystem('new');renderGrammar();renderRadicals();renderFlash();updateStats();
+(function initDefaultLesson(){
+ const list=lessons[1]||[];
+ const selectorHtml=`<select id="studyLessonSelect" class="field" style="margin-top:8px;max-width:100%" onchange="openStudyLesson(1, +this.value)">`+list.map((t,idx)=>`<option value="${idx}">${safeText(t)}</option>`).join('')+`</select>`;
+ const isDone=get('doneLessons',[]).includes('1-0');
+ document.getElementById('studyLessonTitle').innerHTML=`<div class="pagehead" style="margin:0"><div><h3>HSK 1 · ${safeText(activeLesson.title)}</h3><p class="small muted">Liên kết đồng bộ với Lộ trình, Kho từ vựng & Flashcards (HSK 3.0):</p></div><div class="toolbar" style="margin:0"><button class="btn ${isDone?'green':'ghost'}" onclick="toggleLesson('1-0', !get('doneLessons',[]).includes('1-0')); openStudyLesson(1,0)">${isDone?'✓ Đã hoàn thành bài':'○ Đánh dấu hoàn thành'}</button><button class="btn soft" onclick="startLessonFlashcards(1,0)">🃏 Flashcard bài này</button></div></div>${selectorHtml}`;
+})();
 
 </script>
 </body>

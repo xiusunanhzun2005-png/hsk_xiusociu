@@ -455,42 +455,273 @@ function characterHint(word){
  return found.length?found.join(' '):'Chưa xác định bộ thủ nổi bật tự động. Hãy tra chữ riêng trong từ điển chữ Hán; không phải mọi thành phần đều là bộ thủ.';
 }
 function openLevel(sys,level){system=sys;currentCourse=level;renderCourse();go('course');}
+const lessonData = {
+  "1-0": {
+    vocab: [
+      {c:"b p m f", p:"Thanh mẫu môi", m:"Âm môi - môi và môi - răng"},
+      {c:"d t n l", p:"Thanh mẫu đầu lưỡi", m:"Âm đầu lưỡi giữa"},
+      {c:"g k h", p:"Thanh mẫu cuống lưỡi", m:"Âm cuống lưỡi"},
+      {c:"j q x", p:"Thanh mẫu mặt lưỡi", m:"Âm mặt lưỡi trước"},
+      {c:"zh ch sh r", p:"Thanh mẫu uốn lưỡi", m:"Âm đầu lưỡi sau (cong lưỡi)"},
+      {c:"z c s", p:"Thanh mẫu đầu lưỡi trước", m:"Âm đầu lưỡi thẳng"},
+      {c:"a o e i u ü", p:"Vận mẫu đơn", m:"6 nguyên âm đơn cơ bản"}
+    ],
+    grammar: {
+      formula: "Thanh mẫu + Vận mẫu + Thanh điệu = Âm tiết",
+      desc: "Mỗi âm tiết tiếng Trung thường gồm 3 phần. Chú ý: j, q, x khi đi với ü thì bỏ hai dấu chấm trên đầu (ju, qu, xu) nhưng vẫn đọc là ü.",
+      ex: "mā (mẹ) · nǐ (bạn) · hǎo (tốt) · qù (đi)",
+      tip: "Phân biệt âm bật hơi (p, t, k, q, ch, c) bằng cách đặt tờ giấy trước miệng: bật hơi làm giấy rung."
+    },
+    sample: {zh:"bā · pá · mǎ · dà · tā · nǐ · hǎo · qù", py:"Thanh 1 · Thanh 2 · Thanh 3 · Thanh 4", vi:"Luyện phát âm chuẩn 21 thanh mẫu kết hợp vận mẫu đơn."},
+    reading: {q:"Khi nào chữ 'ü' được viết bỏ hai dấu chấm thành 'u'?", a:"Khi đứng sau các thanh mẫu j, q, x (ví dụ: ju, qu, xu)."},
+    dialogue: [["A","bā (8) - pá (leo) - mǎ (ngựa) - dà (to)"],["B","jī (gà) - qī (7) - xī (tây) - qù (đi)"],["A","zhī (biết) - chī (ăn) - shī (sư) - rì (ngày)"],["B","zī (tư) - cī (từ) - sī (tư)"]],
+    quiz: {q:"Âm tiết nào sau đây viết đúng quy tắc Pinyin khi kết hợp với 'ü'?", opts:["jü","qu","xü"], ans:1, exp:"j, q, x đi với ü phải bỏ hai dấu chấm trên đầu, viết là ju, qu, xu."}
+  },
+  "1-1": {
+    vocab: [
+      {c:"妈", p:"mā", m:"mẹ (Thanh 1: cao và ngang)"},
+      {c:"麻", p:"má", m:"cây gai, tê (Thanh 2: đi lên từ trung lên cao)"},
+      {c:"马", p:"mǎ", m:"con ngựa (Thanh 3: xuống thấp rồi lên)"},
+      {c:"骂", p:"mà", m:"mắng (Thanh 4: dứt khoát từ cao xuống thấp)"},
+      {c:"吗", p:"ma", m:"không? (Thanh nhẹ: đọc ngắn, nhẹ, không dấu)"}
+    ],
+    grammar: {
+      formula: "Thanh 1 (ˉ) · Thanh 2 (ˊ) · Thanh 3 (ˇ) · Thanh 4 (ˋ) · Thanh nhẹ",
+      desc: "Thanh điệu quyết định nghĩa của từ. Cùng âm 'ma' nhưng khác thanh điệu sẽ mang nghĩa hoàn toàn khác nhau.",
+      ex: "妈妈骑马，马慢，妈妈骂马。",
+      tip: "Thanh 3 khi đứng trước thanh 1, 2, 4 chỉ đọc nửa thanh 3 (hạ giọng xuống thấp rồi chuyển sang âm tiếp theo, không kéo lên cao)."
+    },
+    sample: {zh:"妈妈骑马，马慢，妈妈骂马。", py:"Māma qí mǎ, mǎ màn, māma mà mǎ.", vi:"Mẹ cưỡi ngựa, ngựa đi chậm, mẹ mắng ngựa."},
+    reading: {q:"Thanh điệu nào đọc ngắn, nhẹ và không đánh dấu thanh trên Pinyin?", a:"Thanh nhẹ (ví dụ: 吗 ma, 呢 ne, 妈妈 māma)."},
+    dialogue: [["A","mā - má - mǎ - mà"],["B","nǐ hǎo - xièxie - zàijiàn"],["A","bàba (bố) - māma (mẹ)"],["B","gēge (anh trai) - mèimei (em gái)"]],
+    quiz: {q:"Từ 'mǎ' (con ngựa) mang thanh điệu số mấy?", opts:["Thanh 1","Thanh 3","Thanh 4"], ans:1, exp:"Dấu (ˇ) trên chữ ǎ là ký hiệu của Thanh 3."}
+  },
+  "1-2": {
+    vocab: [
+      {c:"你好", p:"nǐ hǎo → ní hǎo", m:"xin chào (Biến điệu 2 thanh 3)"},
+      {c:"可以", p:"kěyǐ → kéyǐ", m:"có thể (Biến điệu 2 thanh 3)"},
+      {c:"不是", p:"bù shì → bú shì", m:"không phải (Biến điệu của 不)"},
+      {c:"不去", p:"bù qù → bú qù", m:"không đi (Biến điệu của 不)"},
+      {c:"一天", p:"yī tiān → yì tiān", m:"một ngày (Biến điệu của 一)"},
+      {c:"一个", p:"yī gè → yí gè", m:"một cái (Biến điệu của 一)"}
+    ],
+    grammar: {
+      formula: "Thanh 3 + Thanh 3 → Thanh 2 + Thanh 3 | 不/一 + Thanh 4 → Thanh 2",
+      desc: "1) Hai thanh 3 đi liền nhau thì âm tiết đầu đọc thành thanh 2 (chữ viết Pinyin vẫn giữ nguyên thanh 3). 2) '不' và '一' đứng trước thanh 4 đọc thành thanh 2 (bú, yí).",
+      ex: "你好 (ní hǎo) · 不是 (bú shì) · 一个 (yí gè)",
+      tip: "Khi đếm số (yī, èr, sān) hoặc đứng cuối từ (dì-yī), '一' vẫn giữ nguyên thanh 1."
+    },
+    sample: {zh:"你好！我不是老师，我是一个学生。", py:"Nǐ hǎo! Wǒ bú shì lǎoshī, wǒ shì yí ge xuésheng.", vi:"Xin chào! Tôi không phải giáo viên, tôi là một sinh viên."},
+    reading: {q:"Trong cụm từ '不是' (bù shì), chữ '不' được biến điệu đọc thành thanh mấy?", a:"Đọc thành thanh 2 (bú shì) vì đứng trước chữ 'shì' mang thanh 4."},
+    dialogue: [["A","你好！我可以进来吗？"],["B","请进！你不是大卫吗？"],["A","我是大卫，我买了一本书。"],["B","太好了！"]],
+    quiz: {q:"Cụm từ '你好' khi phát âm tự nhiên sẽ đọc biến điệu như thế nào?", opts:["ní hǎo","nì hǎo","nī hǎo"], ans:0, exp:"Hai thanh 3 đi liền nhau, chữ đầu tiên biến thành thanh 2: ní hǎo."}
+  },
+  "1-3": {
+    vocab: [
+      {c:"一", p:"yī", m:"số 1 (Nét ngang 横)"},
+      {c:"十", p:"shí", m:"số 10 (Ngang trước, sổ sau)"},
+      {c:"人", p:"rén", m:"người (Phẩy trước, mác sau)"},
+      {c:"三", p:"sān", m:"số 3 (Từ trên xuống dưới)"},
+      {c:"月", p:"yuè", m:"trăng, tháng (Từ ngoài vào trong)"},
+      {c:"国", p:"guó", m:"nước, quốc gia (Vào nhà trước, đóng cửa sau)"},
+      {c:"小", p:"xiǎo", m:"nhỏ (Giữa trước, hai bên sau)"}
+    ],
+    grammar: {
+      formula: "Ngang trước sổ sau · Phẩy trước mác sau · Trên trước dưới sau · Trái trước phải sau",
+      desc: "7 quy tắc bút thuận chuẩn giúp viết chữ Hán cân đối, nhanh và đẹp: Ngoài trước trong sau, vào trước đóng sau (như chữ 国, 回), giữa trước hai bên sau (như chữ 小, 水).",
+      ex: "十 (一 → 丨) · 人 (丿 → ㇏) · 国 (冂 → 玉 → 一)",
+      tip: "Luôn viết nét ngang đóng đáy cuối cùng sau khi đã hoàn thành các nét bên trong khung."
+    },
+    sample: {zh:"一、二、三、十、人、大、天、小、国、中", py:"yī, èr, sān, shí, rén, dà, tiān, xiǎo, guó, zhōng", vi:"10 chữ Hán cơ bản minh họa đầy đủ 7 quy tắc bút thuận."},
+    reading: {q:"Với chữ có khung bao quanh kín như chữ '国' (quốc), nét nào viết cuối cùng?", a:"Nét ngang ở đáy khung (đóng cửa sau cùng)."},
+    dialogue: [["A","'十' 怎么写？"],["B","先写横，再写竖。(Viết ngang trước, sổ sau)"],["A","'国' 呢？"],["B","先写外框，再写里面，最后封口。(Ngoài trước, trong sau, cuối cùng đóng khung)"]],
+    quiz: {q:"Khi viết chữ '人' (nhân), thứ tự nét đúng là gì?", opts:["Nét mác trước, nét phẩy sau","Nét phẩy trước, nét mác sau","Viết từ dưới lên trên"], ans:1, exp:"Quy tắc bút thuận chuẩn: Phẩy (丿) trước, Mác (㇏) sau."}
+  },
+  "1-4": {
+    vocab: [
+      {c:"你好", p:"nǐ hǎo", m:"xin chào"},
+      {c:"您好", p:"nín hǎo", m:"chào ngài/thầy/cô (kính trọng)"},
+      {c:"叫", p:"jiào", m:"tên là, gọi là"},
+      {c:"什么", p:"shénme", m:"cái gì, gì"},
+      {c:"名字", p:"míngzi", m:"tên"},
+      {c:"认识", p:"rènshi", m:"quen biết"},
+      {c:"高兴", p:"gāoxìng", m:"vui mừng"}
+    ],
+    grammar: {
+      formula: "你叫什么名字？ → 我叫 + [Tên]",
+      desc: "Dùng để hỏi và giới thiệu tên. Khi chào người lớn tuổi, thầy cô hoặc cấp trên, dùng 您好 (nín hǎo) thay cho 你好.",
+      ex: "你好！我叫安娜。认识你很高兴！",
+      tip: "Trong câu '认识你很高兴', 很 đóng vai trò làm nhẹ câu chứ không nhất thiết dịch là 'rất'."
+    },
+    sample: {zh:"你好！我叫王明，你叫什么名字？我叫安娜，认识你很高兴！", py:"Nǐ hǎo! Wǒ jiào Wáng Míng, nǐ jiào shénme míngzi? Wǒ jiào Ānnà, rènshi nǐ hěn gāoxìng!", vi:"Xin chào! Tôi tên Vương Minh, bạn tên là gì? Tôi tên Anna, rất vui được quen biết bạn!"},
+    reading: {q:"Khi gặp giáo viên hoặc người lớn tuổi, nên dùng từ chào nào cho lịch sự?", a:"Dùng '您好' (nín hǎo) hoặc '老师好' (lǎoshī hǎo)."},
+    dialogue: [["A","你好！你叫什么名字？"],["B","我叫安娜。你呢？"],["A","我叫大卫。认识你很高兴！"],["B","认识你我也很高兴！"]],
+    quiz: {q:"Câu hỏi '你叫什么名字？' dùng để hỏi thông tin gì?", opts:["Hỏi tuổi","Hỏi tên","Hỏi quốc tịch"], ans:1, exp:"什么名字 nghĩa là 'tên gì'."}
+  },
+  "1-5": {
+    vocab: [
+      {c:"我", p:"wǒ", m:"tôi, mình"},
+      {c:"你", p:"nǐ", m:"bạn"},
+      {c:"他 / 她", p:"tā", m:"anh ấy / cô ấy"},
+      {c:"是", p:"shì", m:"là"},
+      {c:"不", p:"bù", m:"không"},
+      {c:"学生", p:"xuésheng", m:"học sinh, sinh viên"},
+      {c:"老师", p:"lǎoshī", m:"giáo viên"},
+      {c:"越南人", p:"Yuènán rén", m:"người Việt Nam"}
+    ],
+    grammar: {
+      formula: "Chủ ngữ + 是 + Danh từ  |  Chủ ngữ + 不是 + Danh từ",
+      desc: "Động từ 是 dùng để khẳng định danh tính, nghề nghiệp, quốc tịch. Phủ định thêm 不 vào trước 是 (đọc biến điệu là bú shì).",
+      ex: "我是越南人，我不是中国人。",
+      tip: "Không dùng 是 trước tính từ đơn thuần (Sai: 我是高兴 → Đúng: 我很高兴)."
+    },
+    sample: {zh:"我是越南学生，他不是学生，他是汉语老师。", py:"Wǒ shì Yuènán xuésheng, tā bú shì xuésheng, tā shì Hànyǔ lǎoshī.", vi:"Tôi là sinh viên Việt Nam, anh ấy không phải sinh viên, anh ấy là giáo viên tiếng Trung."},
+    reading: {q:"Anh ấy (他) trong câu mẫu làm nghề gì?", a:"Anh ấy là giáo viên tiếng Trung (汉语老师)."},
+    dialogue: [["A","你是老师吗？"],["B","我不是老师，我是学生。"],["A","她是越南人吗？"],["B","是，她是越南人。"]],
+    quiz: {q:"Phủ định của câu '我是老师' (Tôi là giáo viên) là gì?", opts:["我没是老师","我不是老师","我是没老师"], ans:1, exp:"Phủ định của động từ 是 luôn dùng 不 → 不是."}
+  },
+  "1-6": {
+    vocab: [
+      {c:"一 二 三 四 五", p:"yī èr sān sì wǔ", m:"1, 2, 3, 4, 5"},
+      {c:"六 七 八 九 十", p:"liù qī bā jiǔ shí", m:"6, 7, 8, 9, 10"},
+      {c:"今天", p:"jīntiān", m:"hôm nay"},
+      {c:"明天", p:"míngtiān", m:"ngày mai"},
+      {c:"月", p:"yuè", m:"tháng"},
+      {c:"号 / 日", p:"hào / rì", m:"ngày (mùng)"},
+      {c:"星期", p:"xīngqī", m:"thứ, tuần"},
+      {c:"点", p:"diǎn", m:"giờ"}
+    ],
+    grammar: {
+      formula: "Năm + 月 (Tháng) + 号/日 (Ngày) + 星期 (Thứ)",
+      desc: "Trật tự thời gian trong tiếng Trung đi từ đơn vị lớn đến đơn vị nhỏ (Ngược với tiếng Việt: Năm → Tháng → Ngày → Thứ → Giờ).",
+      ex: "今天是2026年12月2号，星期三。",
+      tip: "Chủ nhật đọc là 星期日 hoặc 星期天 (không dùng 星期七)."
+    },
+    sample: {zh:"今天是十二月二号，星期三。现在上午九点。", py:"Jīntiān shì shí'èr yuè èr hào, xīngqīsān. Xiànzài shàngwǔ jiǔ diǎn.", vi:"Hôm nay là ngày 2 tháng 12, thứ Tư. Bây giờ là 9 giờ sáng."},
+    reading: {q:"Cách nói ngày tháng năm trong tiếng Trung sắp xếp theo thứ tự nào?", a:"Từ lớn đến nhỏ: Năm → Tháng → Ngày → Thứ."},
+    dialogue: [["A","今天几月几号？"],["B","今天十二月二号。"],["A","今天星期几？"],["B","今天星期三。"]],
+    quiz: {q:"Cách nói 'Thứ Bảy' trong tiếng Trung là gì?", opts:["星期六","星期七","星期天"], ans:0, exp:"Thứ 2 bắt đầu từ 星期一, nên Thứ 7 là 星期六."}
+  },
+  "1-7": {
+    vocab: [
+      {c:"家", p:"jiā", m:"nhà, gia đình"},
+      {c:"爸爸", p:"bàba", m:"bố"},
+      {c:"妈妈", p:"māma", m:"mẹ"},
+      {c:"口", p:"kǒu", m:"lượng từ chỉ số người trong gia đình"},
+      {c:"有", p:"yǒu", m:"có"},
+      {c:"工作", p:"gōngzuò", m:"công việc, làm việc"},
+      {c:"医生", p:"yīshēng", m:"bác sĩ"},
+      {c:"学校", p:"xuéxiào", m:"trường học"}
+    ],
+    grammar: {
+      formula: "我家有 + [Số] + 口人  |  在 + [Địa điểm] + 工作",
+      desc: "Dùng lượng từ 口 để đếm thành viên trong gia đình. Khi nói ai làm việc ở đâu, đặt cụm '在 + nơi chốn' trước động từ 工作.",
+      ex: "我家有四口人。我妈妈在医院工作，她是医生。",
+      tip: "Phủ định của 有 là 没有 (không dùng 不有)."
+    },
+    sample: {zh:"我家有四口人：爸爸、妈妈、哥哥和我。爸爸在学校工作。", py:"Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ. Bàba zài xuéxiào gōngzuò.", vi:"Nhà tôi có 4 người: bố, mẹ, anh trai và tôi. Bố làm việc ở trường học."},
+    reading: {q:"Lượng từ nào thường dùng để đếm số thành viên trong gia đình?", a:"Lượng từ '口' (ví dụ: 四口人 - 4 người)."},
+    dialogue: [["A","你家有几口人？"],["B","我家有三口人：爸爸、妈妈和我。"],["A","你爸爸做什么工作？"],["B","他是医生，在医院工作。"]],
+    quiz: {q:"Câu nào diễn đạt đúng 'Mẹ tôi làm việc ở trường học'?", opts:["我妈妈工作在学校","我妈妈在学校工作","我妈妈是学校工作"], ans:1, exp:"Trạng ngữ chỉ địa điểm (在学校) phải đặt trước động từ (工作)."}
+  }
+};
+
+function getLessonContent(level, index) {
+  const key = level + "-" + index;
+  if (lessonData[key]) return lessonData[key];
+  const title = (lessons[level] && lessons[level][index]) || "Bài học";
+  const levelVocab = vocab.filter(w => w.l === level);
+  const start = (index * 2) % Math.max(1, levelVocab.length);
+  const pickedVocab = levelVocab.slice(start, start + 5);
+  const levelGram = grammar.filter(g => g.l === level);
+  const pickedGram = levelGram[index % Math.max(1, levelGram.length)] || grammar[0];
+  const mainEx = pickedVocab[0] || {c:"学习", p:"xuéxí", m:"học tập", e:"我每天学习汉语。", v:"Tôi học tiếng Trung mỗi ngày."};
+  return {
+    vocab: pickedVocab.map(w => ({c: w.c, p: w.p, m: w.m})),
+    grammar: {
+      formula: pickedGram.f,
+      desc: pickedGram.d,
+      ex: pickedGram.e,
+      tip: pickedGram.tip
+    },
+    sample: {
+      zh: mainEx.e || pickedGram.e,
+      py: pickedGram.p,
+      vi: mainEx.v || pickedGram.v
+    },
+    reading: {
+      q: "Chủ đề trọng tâm của bài '" + title + "' là gì và cấu trúc ngữ pháp nào được áp dụng?",
+      a: "Bài học tập trung vào chủ đề '" + title + "' với cấu trúc: " + pickedGram.f
+    },
+    dialogue: [
+      ["A", "今天我们学习“" + title + "”。"],
+      ["B", pickedGram.e],
+      ["A", mainEx.e || "这个句子很有用！"],
+      ["B", "我们一起多练习吧！"]
+    ],
+    quiz: {
+      q: "Từ '" + mainEx.c + "' (" + mainEx.p + ") có nghĩa là gì?",
+      opts: [mainEx.m, "không biết", "ngày mai"],
+      ans: 0,
+      exp: mainEx.c + " (" + mainEx.p + ") nghĩa là: " + mainEx.m
+    }
+  };
+}
+
 function openStudyLesson(level,index){
  activeLesson={level,index,title:lessons[level][index]||'Bài học'};
  document.getElementById('studySystem').value=system==='new'?'new':'old';
  document.getElementById('studyLevel').value=String(level);
- document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p class="small muted">Hoàn thành lần lượt các hoạt động bên dưới nhé.</p>`;
+ const list = lessons[level] || [];
+ const selectorHtml = `<select id="studyLessonSelect" class="field" style="margin-top:8px;max-width:100%" onchange="openStudyLesson(${level}, +this.value)">` +
+   list.map((t, idx) => `<option value="${idx}" ${idx===index?'selected':''}>Bài ${idx+1}: ${safeText(t)}</option>`).join('') +
+   `</select>`;
+ document.getElementById('studyLessonTitle').innerHTML=`<h3>HSK ${level} · Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p class="small muted">Nội dung riêng theo từng bài học. Chuyển nhanh bài khác tại đây:</p>${selectorHtml}`;
  go('study');renderStudy();
 }
 function renderStudy(){
  document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentStudyTab));
- const box=document.getElementById('studyContent'), level=activeLesson.level;
- const samples={
-  1:{zh:'你好！我叫安娜。我是学生。我学习汉语。',py:'Nǐ hǎo! Wǒ jiào Ānnà. Wǒ shì xuésheng. Wǒ xuéxí Hànyǔ.',vi:'Xin chào! Tôi tên Anna. Tôi là sinh viên. Tôi học tiếng Trung.'},
-  2:{zh:'你周末做什么？我常常和朋友去看电影。',py:'Nǐ zhōumò zuò shénme? Wǒ chángcháng hé péngyou qù kàn diànyǐng.',vi:'Cuối tuần bạn làm gì? Tôi thường đi xem phim với bạn.'},
-  3:{zh:'我以前不太喜欢运动，但是现在每天都散步。',py:'Wǒ yǐqián bú tài xǐhuan yùndòng, dànshì xiànzài měitiān dōu sànbù.',vi:'Trước đây tôi không thích vận động lắm, nhưng bây giờ ngày nào tôi cũng đi bộ.'},
-  4:{zh:'随着科技的发展，人们获取信息的方式发生了很大变化。',py:'Suízhe kējì de fāzhǎn, rénmen huòqǔ xìnxī de fāngshì fāshēng le hěn dà biànhuà.',vi:'Cùng với sự phát triển của công nghệ, cách con người tiếp nhận thông tin đã thay đổi rất nhiều.'},
-  5:{zh:'面对复杂的问题，我们需要收集信息、分析原因，并提出合理的解决办法。',py:'Miànduì fùzá de wèntí, wǒmen xūyào shōují xìnxī, fēnxī yuányīn, bìng tíchū hélǐ de jiějué bànfǎ.',vi:'Khi đối mặt với vấn đề phức tạp, chúng ta cần thu thập thông tin, phân tích nguyên nhân và đề xuất giải pháp hợp lý.'}
- };
- const s=samples[level]||samples[1];
+ const box=document.getElementById('studyContent'), level=activeLesson.level, index=activeLesson.index;
+ const data = getLessonContent(level, index);
+ const s = data.sample;
  if(currentStudyTab==='vocabulary'){
-  box.innerHTML=`<h3>📚 Từ vựng trọng tâm</h3><p class="muted small">Mở kho từ vựng để tải đầy đủ danh sách theo cấp và chủ đề.</p><button class="btn" onclick="go('vocab');document.getElementById('vocabSystem').value=document.getElementById('studySystem').value;vocabSystem=document.getElementById('vocabSystem').value;vocabLevel=${level};loadVocabulary()">Mở kho từ HSK ${level}</button><div class="example"><b>${s.zh}</b><div class="pinyin">${s.py}</div><div>${s.vi}</div><button class="btn ghost" onclick="speak('${s.zh}')">🔊 Nghe câu mẫu</button></div>`;
+  box.innerHTML=`<h3>📚 Từ vựng trọng tâm — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>
+  <p class="muted small">Danh sách từ vựng và thuật ngữ cốt lõi của riêng bài học này:</p>
+  <div class="grid" style="margin-top:12px">
+    ${data.vocab.map(v => `<div class="tile wordcard">
+      <div class="wordchar" style="font-size:24px">${safeText(v.c)}</div>
+      <div class="pinyin">${safeText(v.p)}</div>
+      <b>${safeText(v.m)}</b>
+      <div class="toolbar"><button class="btn ghost" onclick="speak('${safeText(v.c)}')">🔊 Nghe</button><button class="btn soft" onclick="saveWord('${safeText(v.c)}')">☆ Lưu sổ tay</button></div>
+    </div>`).join('')}
+  </div>
+  <div class="example" style="margin-top:14px"><b>Câu ứng dụng của bài:</b><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div>${safeText(s.vi)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(s.zh)}')">🔊 Nghe câu mẫu</button></div>`;
  }else if(currentStudyTab==='grammar'){
-  box.innerHTML=`<h3>✍️ Ngữ pháp cần chú ý</h3><div class="formula">${level===1?'Chủ ngữ + 是 + Danh từ':'Chủ ngữ + trạng ngữ + động từ + thành phần bổ sung'}</div><p>${level===1?'是 dùng để giới thiệu/định danh; không dùng trực tiếp trước tính từ trong câu miêu tả thông thường.':'Chú ý trật tự trạng ngữ, động từ và bổ ngữ; đọc cả câu để hiểu quan hệ ý nghĩa.'}</p><div class="example">${s.zh}<div class="small">${s.vi}</div></div>`;
+  const g = data.grammar;
+  box.innerHTML=`<h3>✍️ Trọng tâm bài học — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>
+  <div class="formula">${safeText(g.formula)}</div>
+  <p>${safeText(g.desc)}</p>
+  <div class="example"><b>Ví dụ minh họa:</b><div class="zh">${safeText(g.ex)}</div><button class="btn ghost" style="margin-top:6px" onclick="speak('${safeText(g.ex)}')">🔊 Nghe ví dụ</button></div>
+  <p class="explain">⚠️ <b>Lưu ý quan trọng:</b> ${safeText(g.tip)}</p>`;
  }else if(currentStudyTab==='listening'){
-  box.innerHTML=`<h3>🎧 Luyện nghe</h3><p>Nghe câu mẫu 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo nhịp.</p><div class="example"><div class="zh">${s.zh}</div><div class="pinyin">${s.py}</div><div class="small">${s.vi}</div></div><button class="btn" onclick="speak('${s.zh}')">▶ Phát âm tiếng Trung</button><p class="source-note">Âm thanh dùng giọng đọc tiếng Trung có sẵn trong trình duyệt/thiết bị, không phải file MP3 của giáo trình.</p>`;
+  box.innerHTML=`<h3>🎧 Luyện nghe — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Nghe câu mẫu 2–3 lần. Lần đầu không nhìn Pinyin; lần hai nhìn chữ Hán; lần ba nhắc lại theo nhịp.</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">▶ Phát âm tiếng Trung</button><p class="source-note">Âm thanh dùng giọng đọc tiếng Trung có sẵn trong trình duyệt/thiết bị.</p>`;
  }else if(currentStudyTab==='speaking'){
-  box.innerHTML=`<h3>🗣️ Luyện nói</h3><p>Đọc to câu mẫu, sau đó tự thay tên, địa điểm hoặc thông tin của mình.</p><div class="example"><div class="zh">${s.zh}</div><div class="pinyin">${s.py}</div></div><button class="btn" onclick="speak('${s.zh}')">🔊 Nghe mẫu</button><button class="btn soft" onclick="startSpeakingPractice()">🎙️ Thử nói bằng micro</button><div id="speechResult" class="statusline">Nếu trình duyệt hỗ trợ nhận dạng giọng nói, nội dung bạn nói sẽ hiện ở đây.</div>`;
+  box.innerHTML=`<h3>🗣️ Luyện nói — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Đọc to câu mẫu của bài học này, chú ý thanh điệu và biến điệu:</p><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><div class="small">${safeText(s.vi)}</div></div><button class="btn" onclick="speak('${safeText(s.zh)}')">🔊 Nghe mẫu</button><button class="btn soft" onclick="startSpeakingPractice()">🎙️ Thử nói bằng micro</button><div id="speechResult" class="statusline">Nhấn nút micro và đọc lại câu trên để kiểm tra phát âm.</div>`;
  }else if(currentStudyTab==='reading'){
-  box.innerHTML=`<h3>📖 Đọc hiểu</h3><p>${s.zh}</p><div class="pinyin">${s.py}</div><p>${s.vi}</p><div class="example"><b>Câu hỏi:</b> ${level===1?'Người nói đang học ngôn ngữ gì?':'Ý chính của đoạn văn là gì?' }<br><button class="btn soft" onclick="document.getElementById('readAnswer').textContent='Hãy dựa vào câu chữ Hán phía trên để trả lời bằng tiếng Trung hoặc tiếng Việt.'">Gợi ý</button><p id="readAnswer" class="small muted"></p></div>`;
+  box.innerHTML=`<h3>📖 Đọc hiểu — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><div class="example"><div class="zh">${safeText(s.zh)}</div><div class="pinyin">${safeText(s.py)}</div><p>${safeText(s.vi)}</p></div><div class="example"><b>Câu hỏi ôn tập bài ${index+1}:</b> ${safeText(data.reading.q)}<br><button class="btn soft" style="margin-top:8px" onclick="document.getElementById('readAnswer').textContent='${safeText(data.reading.a).replace(/'/g, "\'")}'">Xem đáp án gợi ý</button><p id="readAnswer" class="small" style="color:#426e5e;font-weight:600;margin-top:8px"></p></div>`;
  }else if(currentStudyTab==='writing'){
-  box.innerHTML=`<h3>✏️ Tập viết chữ Hán</h3><p>Viết theo ô vuông, chú ý cân đối nét và thứ tự nét. Đây là bảng luyện viết tự do, chưa tự chấm đúng thứ tự nét.</p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div><p class="small muted">Chữ gợi ý: <b>${[...s.zh][0]}</b> · ${s.py.split(' ')[0]}</p>`;
+  const chars = [...s.zh].filter(ch => /[\u4e00-\u9fa5]/.test(ch));
+  const targetChar = chars[0] || '好';
+  box.innerHTML=`<h3>✏️ Tập viết chữ Hán — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p>Luyện viết chữ trọng tâm của bài: <b style="font-size:22px;color:#71699f">${targetChar}</b></p><div class="canvas-wrap"><canvas id="writeCanvas" width="700" height="500"></canvas></div><div class="toolbar"><button class="btn ghost" onclick="clearWriting()">Xóa bảng</button><button class="btn soft" onclick="downloadWriting()">Lưu ảnh bài viết</button></div>`;
   initWritingCanvas();
  }else if(currentStudyTab==='dialogue'){
-  const lines=level===1?[['A','你好！你叫什么名字？'],['B','我叫安娜。你呢？'],['A','我叫大卫。认识你很高兴！'],['B','我也很高兴！']]:[['A','你觉得学习汉语最难的是什么？'],['B','我觉得听力和声调比较难。'],['A','那你平时怎么练习？'],['B','我每天听短文，也跟着录音读。']];
-  box.innerHTML=`<h3>💬 Hội thoại mẫu</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who==='A'?'A':'B'}:</b> ${line} <button class="btn ghost" onclick="speak('${line}')">🔊</button></div>`).join('')}<p class="small muted">Đổi vai A/B và đọc lại hội thoại. Sau đó thử thay thông tin bằng câu của riêng bạn.</p>`;
+  const lines = data.dialogue;
+  box.innerHTML=`<h3>💬 Hội thoại / Luyện tập — Bài ${index+1}: ${safeText(activeLesson.title)}</h3>${lines.map(([who,line])=>`<div class="dialogue-line"><b>${who}:</b> ${safeText(line)} <button class="btn ghost" onclick="speak('${safeText(line)}')">🔊</button></div>`).join('')}<p class="small muted">Bấm biểu tượng loa để nghe từng câu và luyện đọc theo.</p>`;
  }else{
-  box.innerHTML=`<h3>🎯 Kiểm tra nhanh</h3><p>Chọn nghĩa đúng của từ 你好.</p><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chưa đúng, hãy thử lại nhé.</p>')">Tạm biệt</button><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chính xác! 你好 nghĩa là xin chào.</p>')">Xin chào</button><button class="option" onclick="this.insertAdjacentHTML('afterend','<p class=small>Chưa đúng, hãy thử lại nhé.</p>')">Cảm ơn</button>`;
+  const qz = data.quiz;
+  box.innerHTML=`<h3>🎯 Kiểm tra nhanh — Bài ${index+1}: ${safeText(activeLesson.title)}</h3><p><b>${safeText(qz.q)}</b></p>` +
+    qz.opts.map((opt, idx) => `<button class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(b=>b.disabled=true); this.style.background='${idx===qz.ans?'#e2f3e9':'#fae5eb'}'; document.getElementById('lessonQuizFb').textContent='${idx===qz.ans?'Chính xác! ':'Chưa đúng. '}${safeText(qz.exp).replace(/'/g, "\'")}'">${safeText(opt)}</button>`).join('') +
+    `<p id="lessonQuizFb" class="small" style="font-weight:700;margin-top:10px;color:#5d5685"></p>`;
  }
 }
 function startSpeakingPractice(){
@@ -517,7 +748,7 @@ function downloadWriting(){if(!writingCanvas)return;const a=document.createEleme
 function openStudyTab(tab){currentStudyTab=tab;renderStudy();}
 document.querySelectorAll('#studyTabs .study-tab').forEach(b=>b.onclick=()=>openStudyTab(b.dataset.tab));
 document.getElementById('studySystem').onchange=()=>{system=document.getElementById('studySystem').value==='new'?'new':'old';};
-document.getElementById('studyLevel').onchange=()=>{activeLesson.level=+document.getElementById('studyLevel').value;renderStudy();};
+document.getElementById('studyLevel').onchange=()=>{openStudyLesson(+document.getElementById('studyLevel').value, 0);};
 document.getElementById('vocabSystem').onchange=()=>{vocabSystem=document.getElementById('vocabSystem').value;loadVocabulary();};
 document.getElementById('vocabRange').onchange=()=>{vocabRange=document.getElementById('vocabRange').value;loadVocabulary();};
 document.getElementById('topicFilter').onchange=renderVocab;
